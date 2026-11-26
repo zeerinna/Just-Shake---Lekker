@@ -1275,34 +1275,41 @@ function renderPosTransactionHistory() {
   }).join("");
 }
 
-function exportSalesReportCsv() {
-  if (appState.allOrdersHistory.length === 0) {
+async function exportSalesReportCsv() {
+  // Refresh latest orders from Supabase first so data is always up-to-date
+  await fetchOrdersAndStats();
+
+  if (!appState.allOrdersHistory || appState.allOrdersHistory.length === 0) {
     showToast("No transactions available to export yet.");
     return;
   }
 
   const headers = ["Order ID", "Date Time", "Customer Name", "Customer Email", "Pickup Info", "Payment Method", "Status", "Total (IDR)", "Items"];
   const rows = appState.allOrdersHistory.map((o) => [
-    `"${(o.id || "").replace(/"/g, '""')}"`,
-    `"${o.created_at ? new Date(o.created_at).toLocaleString("id-ID") : ""}"`,
-    `"${(o.customer_name || "").replace(/"/g, '""')}"`,
-    `"${(o.customer_email || "").replace(/"/g, '""')}"`,
-    `"${(o.pickup_info || "").replace(/"/g, '""')}"`,
-    `"${(o.payment_method || "").replace(/"/g, '""')}"`,
-    `"${(o.status || "").replace(/"/g, '""')}"`,
+    `"${(o.id || "-").replace(/"/g, '""')}"`,
+    `"${o.created_at ? new Date(o.created_at).toLocaleString("id-ID") : "-"}"`,
+    `"${(o.customer_name || "-").replace(/"/g, '""')}"`,
+    `"${(o.customer_email || "-").replace(/"/g, '""')}"`,
+    `"${(o.pickup_info || "-").replace(/"/g, '""')}"`,
+    `"${(o.payment_method || "-").replace(/"/g, '""')}"`,
+    `"${(o.status || "-").replace(/"/g, '""')}"`,
     Number(o.total || 0),
-    `"${(o.items_summary || "").replace(/"/g, '""')}"`
+    `"${(o.items_summary || "-").replace(/"/g, '""')}"`
   ]);
 
-  const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-  const encodedUri = encodeURI(csvContent);
+  // Use 'sep=,' + UTF-8 BOM + Blob URL so '#' in Order IDs doesn't cut off data and Excel splits columns cleanly
+  const csvString = "\uFEFFsep=,\n" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+  const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+
   const link = document.createElement("a");
   const todayStr = new Date().toISOString().slice(0, 10);
-  link.setAttribute("href", encodedUri);
+  link.href = url;
   link.setAttribute("download", `JustShakeLekker_SalesReport_${todayStr}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+  URL.revokeObjectURL(url);
   showToast("📥 Sales report CSV downloaded!");
 }
 
