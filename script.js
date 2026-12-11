@@ -6,64 +6,64 @@ const SUPABASE_KEY = "sb_publishable_WNsF3m3wbL9wJAQP-dL0gA_Nn0GJvf4";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // =========================================================================
-// MENU DATA (35 VARIANTS)
+// MENU DATA (35 VARIANTS WITH CURATED CAFE & FOOD PHOTOGRAPHY)
 // =========================================================================
 const MENU_DATA = [
   // --- LEKKER (10 VARIANTS) ---
-  { id: 1, name: "Crispy Choco Cheese Lekker", category: "Lekker", price: 12000, prepMins: 6, bestseller: true, emoji: "🥞", desc: "Ultra-crispy Dutch pancake loaded with melted chocolate and grated cheddar cheese." },
-  { id: 2, name: "Nutella Banana Crispy Lekker", category: "Lekker", price: 15000, prepMins: 7, bestseller: true, emoji: "🍌", desc: "Warm crispy lekker filled with authentic Nutella spread and banana slices." },
-  { id: 9, name: "Ovomaltine Crunchy Lekker", category: "Lekker", price: 16000, prepMins: 6, bestseller: false, emoji: "🍫", desc: "Crispy Dutch crepe spread with rich crunchy Swiss Ovomaltine chocolate." },
-  { id: 10, name: "Lotus Biscoff Caramel Lekker", category: "Lekker", price: 17000, prepMins: 6, bestseller: false, emoji: "🍪", desc: "Caramelized Lotus Biscoff spread topped with crushed speculoos biscuits." },
-  { id: 11, name: "Matcha Almond Crispy Lekker", category: "Lekker", price: 15000, prepMins: 6, bestseller: false, emoji: "🍵", desc: "Fragrant Kyoto matcha glaze sprinkled with roasted sliced almonds." },
-  { id: 12, name: "Tiramisu Oreo Crumble Lekker", category: "Lekker", price: 15000, prepMins: 6, bestseller: false, emoji: "☕", desc: "Creamy coffee tiramisu glaze topped with crunchy dark Oreo crumbs." },
-  { id: 13, name: "Strawberry Cream Cheese Lekker", category: "Lekker", price: 16000, prepMins: 7, bestseller: false, emoji: "🍓", desc: "Sweet strawberry compote paired with whipped cream cheese inside a crisp shell." },
-  { id: 14, name: "Classic Sugar Butter Lekker", category: "Lekker", price: 9000, prepMins: 4, bestseller: false, emoji: "🧈", desc: "Traditional Dutch lekker brushed with salted butter and caramelized palm sugar." },
-  { id: 15, name: "Smoked Beef & Mayo Lekker", category: "Lekker", price: 17000, prepMins: 7, bestseller: false, emoji: "🥓", desc: "Savory crispy lekker filled with sliced smoked beef, cheddar, and creamy mayo." },
-  { id: 16, name: "Tuna Melt Savory Lekker", category: "Lekker", price: 18000, prepMins: 7, bestseller: false, emoji: "🐟", desc: "Seasoned flaky tuna mixed with sweet corn, black pepper, and melted cheese." },
+  { id: 1, name: "Crispy Choco Cheese Lekker", category: "Lekker", price: 12000, prepMins: 6, bestseller: true, image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=80", desc: "Ultra-crispy Dutch pancake loaded with melted chocolate and grated cheddar cheese." },
+  { id: 2, name: "Nutella Banana Crispy Lekker", category: "Lekker", price: 15000, prepMins: 7, bestseller: true, image: "https://images.unsplash.com/photo-1504113888839-1c8eb50233d3?auto=format&fit=crop&w=500&q=80", desc: "Warm crispy lekker filled with authentic Nutella spread and banana slices." },
+  { id: 9, name: "Ovomaltine Crunchy Lekker", category: "Lekker", price: 16000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=500&q=80", desc: "Crispy Dutch crepe spread with rich crunchy Swiss Ovomaltine chocolate." },
+  { id: 10, name: "Lotus Biscoff Caramel Lekker", category: "Lekker", price: 17000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80", desc: "Caramelized Lotus Biscoff spread topped with crushed speculoos biscuits." },
+  { id: 11, name: "Matcha Almond Crispy Lekker", category: "Lekker", price: 15000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1565299543923-37dd37887442?auto=format&fit=crop&w=500&q=80", desc: "Fragrant Kyoto matcha glaze sprinkled with roasted sliced almonds." },
+  { id: 12, name: "Tiramisu Oreo Crumble Lekker", category: "Lekker", price: 15000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=500&q=80", desc: "Creamy coffee tiramisu glaze topped with crunchy dark Oreo crumbs." },
+  { id: 13, name: "Strawberry Cream Cheese Lekker", category: "Lekker", price: 16000, prepMins: 7, bestseller: false, image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=500&q=80", desc: "Sweet strawberry compote paired with whipped cream cheese inside a crisp shell." },
+  { id: 14, name: "Classic Sugar Butter Lekker", category: "Lekker", price: 9000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80", desc: "Traditional Dutch lekker brushed with salted butter and caramelized palm sugar." },
+  { id: 15, name: "Smoked Beef & Mayo Lekker", category: "Lekker", price: 17000, prepMins: 7, bestseller: false, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=80", desc: "Savory crispy lekker filled with sliced smoked beef, cheddar, and creamy mayo." },
+  { id: 16, name: "Tuna Melt Savory Lekker", category: "Lekker", price: 18000, prepMins: 7, bestseller: false, image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=500&q=80", desc: "Seasoned flaky tuna mixed with sweet corn, black pepper, and melted cheese." },
 
   // --- RICE BOWL & MAKANAN LAIN (8 VARIANTS) ---
-  { id: 3, name: "Chicken Teriyaki Rice Bowl", category: "Rice Bowl", price: 20000, prepMins: 8, bestseller: true, emoji: "🍚", desc: "Steamed warm rice topped with juicy glazed teriyaki chicken, sesame seeds, and mayo." },
-  { id: 4, name: "Spicy Salted Egg Rice Bowl", category: "Rice Bowl", price: 22000, prepMins: 8, bestseller: false, emoji: "🍛", desc: "Crispy popcorn chicken coated in creamy savory salted egg sauce over fluffy rice." },
-  { id: 17, name: "Chicken Katsu Curry Rice", category: "Rice Bowl", price: 24000, prepMins: 9, bestseller: false, emoji: "🍛", desc: "Golden breaded chicken katsu served with rich Japanese curry sauce and warm rice." },
-  { id: 18, name: "Beef Blackpepper Rice Bowl", category: "Rice Bowl", price: 26000, prepMins: 9, bestseller: false, emoji: "🥩", desc: "Tender sliced beef stir-fried in bold blackpepper garlic sauce over steamed rice." },
-  { id: 19, name: "Chicken Sambal Matah Bowl", category: "Rice Bowl", price: 21000, prepMins: 8, bestseller: false, emoji: "🌶️", desc: "Crispy karaage chicken topped with fresh Balinese lemongrass & chili sambal matah." },
-  { id: 20, name: "Crispy Dory Tartar Rice Bowl", category: "Rice Bowl", price: 23000, prepMins: 8, bestseller: false, emoji: "🐟", desc: "Crunchy battered dory fillet drizzled with zesty homemade tartar sauce." },
-  { id: 21, name: "Korean Gochujang Chicken Bowl", category: "Rice Bowl", price: 22000, prepMins: 8, bestseller: false, emoji: "🍗", desc: "Sweet and spicy Korean glazed crispy chicken topped with toasted sesame." },
-  { id: 22, name: "Creamy Carbonara Spaghetti", category: "Rice Bowl", price: 23000, prepMins: 9, bestseller: false, emoji: "🍝", desc: "Al dente spaghetti tossed in rich parmesan cream sauce with smoked beef bits." },
+  { id: 3, name: "Chicken Teriyaki Rice Bowl", category: "Rice Bowl", price: 20000, prepMins: 8, bestseller: true, image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80", desc: "Steamed warm rice topped with juicy glazed teriyaki chicken, sesame seeds, and mayo." },
+  { id: 4, name: "Spicy Salted Egg Rice Bowl", category: "Rice Bowl", price: 22000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80", desc: "Crispy popcorn chicken coated in creamy savory salted egg sauce over fluffy rice." },
+  { id: 17, name: "Chicken Katsu Curry Rice", category: "Rice Bowl", price: 24000, prepMins: 9, bestseller: false, image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80", desc: "Golden breaded chicken katsu served with rich Japanese curry sauce and warm rice." },
+  { id: 18, name: "Beef Blackpepper Rice Bowl", category: "Rice Bowl", price: 26000, prepMins: 9, bestseller: false, image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80", desc: "Tender sliced beef stir-fried in bold blackpepper garlic sauce over steamed rice." },
+  { id: 19, name: "Chicken Sambal Matah Bowl", category: "Rice Bowl", price: 21000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80", desc: "Crispy karaage chicken topped with fresh Balinese lemongrass & chili sambal matah." },
+  { id: 20, name: "Crispy Dory Tartar Rice Bowl", category: "Rice Bowl", price: 23000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=500&q=80", desc: "Crunchy battered dory fillet drizzled with zesty homemade tartar sauce." },
+  { id: 21, name: "Korean Gochujang Chicken Bowl", category: "Rice Bowl", price: 22000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=500&q=80", desc: "Sweet and spicy Korean glazed crispy chicken topped with toasted sesame." },
+  { id: 22, name: "Creamy Carbonara Spaghetti", category: "Rice Bowl", price: 23000, prepMins: 9, bestseller: false, image: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=500&q=80", desc: "Al dente spaghetti tossed in rich parmesan cream sauce with smoked beef bits." },
 
   // --- SNACKS (7 VARIANTS) ---
-  { id: 5, name: "Crispy Fried Banana (Pisang Goreng)", category: "Snacks", price: 13000, prepMins: 5, bestseller: false, emoji: "🍌", desc: "Golden crunchy fried bananas drizzled with sweet condensed milk and palm sugar." },
-  { id: 6, name: "Garlic Herb French Fries", category: "Snacks", price: 14000, prepMins: 5, bestseller: false, emoji: "🍟", desc: "Crispy shoestring fries tossed in savory garlic seasoning with chili & cheese dip." },
-  { id: 23, name: "Cireng Bumbu Rujak", category: "Snacks", price: 12000, prepMins: 5, bestseller: false, emoji: "🥟", desc: "Crispy chewy tapioca fritters served with sweet & spicy palm sugar tamarind dip." },
-  { id: 24, name: "Cheesy Chicken Popcorn", category: "Snacks", price: 16000, prepMins: 6, bestseller: false, emoji: "🍿", desc: "Bite-sized crunchy chicken tenders drizzled with warm cheddar cheese sauce." },
-  { id: 25, name: "Crispy Onion Rings", category: "Snacks", price: 14000, prepMins: 5, bestseller: false, emoji: "🧅", desc: "Thick-cut sweet onion rings coated in golden seasoned batter with BBQ dip." },
-  { id: 26, name: "Choco Melted Toast (Roti Bakar)", category: "Snacks", price: 14000, prepMins: 6, bestseller: false, emoji: "🍞", desc: "Buttery toasted brioche filled with rich chocolate sprinkles and grated cheese." },
-  { id: 27, name: "Tahu Cabe Garam (Crispy Tofu)", category: "Snacks", price: 13000, prepMins: 5, bestseller: false, emoji: "🌶️", desc: "Crispy golden tofu cubes wok-tossed with garlic, scallions, and bird's eye chili." },
+  { id: 5, name: "Crispy Fried Banana (Pisang Goreng)", category: "Snacks", price: 13000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=500&q=80", desc: "Golden crunchy fried bananas drizzled with sweet condensed milk and palm sugar." },
+  { id: 6, name: "Garlic Herb French Fries", category: "Snacks", price: 14000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80", desc: "Crispy shoestring fries tossed in savory garlic seasoning with chili & cheese dip." },
+  { id: 23, name: "Cireng Bumbu Rujak", category: "Snacks", price: 12000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80", desc: "Crispy chewy tapioca fritters served with sweet & spicy palm sugar tamarind dip." },
+  { id: 24, name: "Cheesy Chicken Popcorn", category: "Snacks", price: 16000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80", desc: "Bite-sized crunchy chicken tenders drizzled with warm cheddar cheese sauce." },
+  { id: 25, name: "Crispy Onion Rings", category: "Snacks", price: 14000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=500&q=80", desc: "Thick-cut sweet onion rings coated in golden seasoned batter with BBQ dip." },
+  { id: 26, name: "Choco Melted Toast (Roti Bakar)", category: "Snacks", price: 14000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=500&q=80", desc: "Buttery toasted brioche filled with rich chocolate sprinkles and grated cheese." },
+  { id: 27, name: "Tahu Cabe Garam (Crispy Tofu)", category: "Snacks", price: 13000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=500&q=80", desc: "Crispy golden tofu cubes wok-tossed with garlic, scallions, and bird's eye chili." },
 
   // --- DRINKS (10 VARIANTS) ---
-  { id: 7, name: "Iced Kopi Susu Jababeka", category: "Drinks", price: 15000, prepMins: 4, bestseller: true, emoji: "☕", desc: "House-blend espresso shaken with creamy fresh milk and organic palm sugar." },
-  { id: 8, name: "Signature Choco Shake", category: "Drinks", price: 16000, prepMins: 4, bestseller: true, emoji: "🥤", desc: "Rich Belgian cocoa milkshake blended smooth and topped with whipped cream." },
-  { id: 28, name: "Caramel Macchiato Iced", category: "Drinks", price: 18000, prepMins: 4, bestseller: false, emoji: "🧋", desc: "Fresh espresso layered over cold vanilla milk and finished with buttery caramel drizzle." },
-  { id: 29, name: "Matcha Cream Latte", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, emoji: "🍵", desc: "Earthy Uji matcha whisked with creamy fresh milk over ice." },
-  { id: 30, name: "Oreo Vanilla Milkshake", category: "Drinks", price: 18000, prepMins: 5, bestseller: false, emoji: "🍪", desc: "Creamy vanilla ice cream shake blended with crunchy Oreo cookies." },
-  { id: 31, name: "Strawberry Smoothie Shake", category: "Drinks", price: 18000, prepMins: 5, bestseller: false, emoji: "🍓", desc: "Refreshing sweet strawberry fruit shake blended with creamy milk." },
-  { id: 32, name: "Brown Sugar Boba Fresh Milk", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, emoji: "🧋", desc: "Warm caramelized brown sugar tapioca pearls swirled in chilled fresh milk." },
-  { id: 33, name: "Iced Lychee Tea", category: "Drinks", price: 13000, prepMins: 3, bestseller: false, emoji: "🍹", desc: "Fragrant jasmine black tea infused with sweet lychee syrup and whole lychee fruits." },
-  { id: 34, name: "Iced Lemon Honey Tea", category: "Drinks", price: 13000, prepMins: 3, bestseller: false, emoji: "🍋", desc: "Chilled brewed tea balanced with fresh squeezed lemon juice and natural honey." },
-  { id: 35, name: "Taro Velvet Milkshake", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, emoji: "🍠", desc: "Sweet nutty purple taro blended creamy and smooth over ice." }
+  { id: 7, name: "Iced Kopi Susu Jababeka", category: "Drinks", price: 15000, prepMins: 4, bestseller: true, image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80", desc: "House-blend espresso shaken with creamy fresh milk and organic palm sugar." },
+  { id: 8, name: "Signature Choco Shake", category: "Drinks", price: 16000, prepMins: 4, bestseller: true, image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80", desc: "Rich Belgian cocoa milkshake blended smooth and topped with whipped cream." },
+  { id: 28, name: "Caramel Macchiato Iced", category: "Drinks", price: 18000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=500&q=80", desc: "Fresh espresso layered over cold vanilla milk and finished with buttery caramel drizzle." },
+  { id: 29, name: "Matcha Cream Latte", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=500&q=80", desc: "Earthy Uji matcha whisked with creamy fresh milk over ice." },
+  { id: 30, name: "Oreo Vanilla Milkshake", category: "Drinks", price: 18000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80", desc: "Creamy vanilla ice cream shake blended with crunchy Oreo cookies." },
+  { id: 31, name: "Strawberry Smoothie Shake", category: "Drinks", price: 18000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=500&q=80", desc: "Refreshing sweet strawberry fruit shake blended with creamy milk." },
+  { id: 32, name: "Brown Sugar Boba Fresh Milk", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=500&q=80", desc: "Warm caramelized brown sugar tapioca pearls swirled in chilled fresh milk." },
+  { id: 33, name: "Iced Lychee Tea", category: "Drinks", price: 13000, prepMins: 3, bestseller: false, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=500&q=80", desc: "Fragrant jasmine black tea infused with sweet lychee syrup and whole lychee fruits." },
+  { id: 34, name: "Iced Lemon Honey Tea", category: "Drinks", price: 13000, prepMins: 3, bestseller: false, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80", desc: "Chilled brewed tea balanced with fresh squeezed lemon juice and natural honey." },
+  { id: 35, name: "Taro Velvet Milkshake", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=500&q=80", desc: "Sweet nutty purple taro blended creamy and smooth over ice." }
 ];
 
 const HERO_BANNERS = [
   {
-    title: "Fast, Tasty, and Hassle-Free Snacks in Jababeka!",
+    title: "Brewed Fresh, Served Warm in Jababeka",
     desc: "Pre-order freshly crisped Lekkers, Rice Bowls, and Iced Coffee—pick up at New Beverly Hills with zero waiting line."
   },
   {
-    title: "Beat the 3:00 PM – 7:00 PM Rush Hour Queue!",
+    title: "Beat the 3:00 PM – 7:00 PM Rush Hour Queue",
     desc: "Schedule your pickup time in advance and show your QR Pass at the counter for instant pickup."
   },
   {
-    title: "Collect 10 Stamps = 1 Free Crispy Lekker!",
+    title: "Collect 10 Stamps = 1 Free Crispy Lekker",
     desc: "Every digital pre-order rewards +1 stamp toward your next favorite snack."
   }
 ];
@@ -103,6 +103,12 @@ let appState = {
 
 const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
+function refreshLucideIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
 // =========================================================================
 // SUPABASE DATA SYNC & REALTIME SUBSCRIPTION
 // =========================================================================
@@ -124,7 +130,6 @@ async function fetchMenuStock() {
 
 async function fetchOrdersAndStats() {
   try {
-    // 1. Fetch active orders
     const { data: activeData } = await supabaseClient
       .from("orders")
       .select("*")
@@ -135,7 +140,6 @@ async function fetchOrdersAndStats() {
       appState.liveOrders = activeData;
     }
 
-    // 2. Fetch all orders for Admin POS Transaction History & CSV Export
     const { data: allOrdersData } = await supabaseClient
       .from("orders")
       .select("*")
@@ -146,7 +150,6 @@ async function fetchOrdersAndStats() {
       appState.allOrdersHistory = allOrdersData;
     }
 
-    // 3. Fetch store stats
     const { data: statsData } = await supabaseClient
       .from("store_stats")
       .select("*")
@@ -158,7 +161,6 @@ async function fetchOrdersAndStats() {
       appState.todayRevenue = statsData.today_revenue;
     }
 
-    // 4. If customer is logged in, fetch their profile stamps & order history
     if (appState.currentUserRole === "customer" && appState.customerId) {
       const { data: prof } = await supabaseClient
         .from("profiles")
@@ -192,6 +194,7 @@ async function fetchOrdersAndStats() {
       syncCustomerLiveOrderUI();
       if (appState.customerSection === "loyalty") renderLoyaltySection();
     }
+    refreshLucideIcons();
   } catch (err) {
     console.error("Supabase sync error:", err);
   }
@@ -203,7 +206,7 @@ function initSupabaseRealtime() {
     .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => {
       fetchOrdersAndStats();
       if (appState.currentUserRole === "seller") {
-        showToast("🔔 Live order queue updated!");
+        showToast("Live order queue updated.");
       }
     })
     .on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, (payload) => {
@@ -245,18 +248,19 @@ function switchLoginRole(role) {
   document.getElementById("seller-login-error").classList.add("hidden");
 
   if (role === "customer") {
-    tabCust.className = "py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition";
-    tabSeller.className = "py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition";
+    tabCust.className = "py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition flex items-center justify-center gap-1.5";
+    tabSeller.className = "py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition flex items-center justify-center gap-1.5";
     formSeller.classList.add("hidden");
     showCustomerAuthView("login");
   } else {
-    tabSeller.className = "py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition";
-    tabCust.className = "py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition";
+    tabSeller.className = "py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition flex items-center justify-center gap-1.5";
+    tabCust.className = "py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition flex items-center justify-center gap-1.5";
     document.getElementById("form-login-customer").classList.add("hidden");
     document.getElementById("form-signup-customer").classList.add("hidden");
     document.getElementById("form-forgot-customer").classList.add("hidden");
     formSeller.classList.remove("hidden");
   }
+  refreshLucideIcons();
 }
 
 async function handleCustomerSignUp(e) {
@@ -286,7 +290,7 @@ async function handleCustomerSignUp(e) {
     );
   }
 
-  showToast("🎉 Account created! Please Sign In.");
+  showToast("Account created! Please Sign In.");
   document.getElementById("login-cust-email").value = email;
   showCustomerAuthView("login");
 }
@@ -340,14 +344,13 @@ async function handleCustomerLogin(e) {
   document.getElementById("customer-subnav").classList.add("md:block");
   document.getElementById("mobile-bottom-nav").classList.remove("hidden");
 
-  document.getElementById("header-role-icon").textContent = "👤";
   document.getElementById("header-user-label").textContent = `Hi, ${appState.customerName}`;
 
   updateStampUI();
   await fetchMenuStock();
   await fetchOrdersAndStats();
   switchCustomerSection("home");
-  showToast(`Welcome back, ${appState.customerName}! (${appState.stamps}/10 Stamps)`);
+  showToast(`Welcome back, ${appState.customerName} (${appState.stamps}/10 Stamps)`);
 }
 
 async function handleCustomerForgotPassword(e) {
@@ -366,7 +369,7 @@ async function handleCustomerForgotPassword(e) {
     return;
   }
 
-  msgEl.textContent = "✅ Password reset link sent! Please check your email inbox.";
+  msgEl.textContent = "Password reset link sent. Please check your email inbox.";
   msgEl.className = "text-xs font-bold text-green-700 text-center";
   msgEl.classList.remove("hidden");
 }
@@ -394,7 +397,6 @@ async function handleSellerLogin(e) {
   document.getElementById("mobile-bottom-nav").classList.add("hidden");
   document.getElementById("workspace-pos").classList.remove("hidden");
 
-  document.getElementById("header-role-icon").textContent = "🧑‍🍳";
   document.getElementById("header-user-label").textContent = "Admin POS";
 
   await fetchMenuStock();
@@ -445,6 +447,7 @@ function switchCustomerSection(sec) {
     fetchOrdersAndStats();
     renderLoyaltySection();
   }
+  refreshLucideIcons();
 }
 
 // =========================================================================
@@ -467,20 +470,22 @@ function renderHomeBestsellers() {
   grid.innerHTML = bests.map((item) => {
     const isSoldOut = appState.soldOutIds.has(item.id);
     return `
-      <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out!')` : `openItemModal(${item.id})`}"
-        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:border-cereja"} bg-white border border-espresso/10 rounded-3xl p-4 shadow-sm transition flex flex-col justify-between space-y-3">
-        <div class="flex items-center gap-3">
-          <div class="w-14 h-14 rounded-2xl bg-linho flex items-center justify-center text-3xl shrink-0">${item.emoji}</div>
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-toffee">${item.category} • ~${item.prepMins}m</span>
-            <h4 class="font-bold text-sm text-espresso leading-snug">${item.name}</h4>
+      <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out.')` : `openItemModal(${item.id})`}"
+        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:bg-white/95 hover:border-toffee/40"} bg-white/70 backdrop-blur-md border border-espresso/10 rounded-3xl p-4 shadow-sm transition flex flex-col justify-between space-y-3 group">
+        <div class="space-y-2.5">
+          <div class="w-full h-32 rounded-2xl overflow-hidden bg-linho relative">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/90 backdrop-blur-sm text-espresso px-2.5 py-0.5 rounded-full">
+              ${item.category} • ~${item.prepMins}m
+            </span>
           </div>
+          <h4 class="font-bold text-sm text-espresso leading-snug">${item.name}</h4>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-espresso/10">
-          <span class="font-extrabold text-sm text-cereja">${formatRp(item.price)}</span>
+          <span class="font-extrabold text-sm text-toffee">${formatRp(item.price)}</span>
           ${isSoldOut
-            ? `<span class="px-2.5 py-1 rounded-xl bg-espresso/15 text-espresso text-xs font-bold">Sold Out</span>`
-            : `<span class="px-3 py-1 rounded-xl bg-espresso text-linho text-xs font-bold">+ Customize</span>`
+            ? `<span class="px-2.5 py-1 rounded-full bg-espresso/10 text-espresso text-xs font-semibold">Sold Out</span>`
+            : `<span class="px-3.5 py-1 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Customize</span>`
           }
         </div>
       </div>
@@ -508,8 +513,8 @@ function selectMenuCategory(cat) {
   document.querySelectorAll(".menu-cat-btn").forEach((btn) => {
     const active = btn.dataset.cat === cat;
     btn.className = active
-      ? "menu-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-espresso text-linho shrink-0"
-      : "menu-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-espresso border border-espresso/15 shrink-0";
+      ? "menu-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho shrink-0 transition"
+      : "menu-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/70 text-espresso border border-espresso/10 hover:bg-white shrink-0 transition";
   });
   renderMenuGrid();
 }
@@ -533,34 +538,34 @@ function renderMenuGrid() {
 
   const grid = document.getElementById("menu-catalog-grid");
   if (items.length === 0) {
-    grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-xs text-espresso/70">No items match your filter.</div>`;
+    grid.innerHTML = `<div class="col-span-full bg-white/75 backdrop-blur-md rounded-3xl p-8 text-center text-xs text-espresso/70">No items match your filter.</div>`;
     return;
   }
 
   grid.innerHTML = items.map((item) => {
     const isSoldOut = appState.soldOutIds.has(item.id);
     return `
-      <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out!')` : `openItemModal(${item.id})`}"
-        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:border-cereja"} bg-white border border-espresso/10 rounded-3xl p-4 shadow-sm transition flex flex-col justify-between space-y-3">
+      <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out.')` : `openItemModal(${item.id})`}"
+        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:bg-white/95 hover:border-toffee/40"} bg-white/70 backdrop-blur-md border border-espresso/10 rounded-3xl p-4 shadow-sm transition flex flex-col justify-between space-y-3 group">
         <div>
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-toffee">${item.category} • ~${item.prepMins}m</span>
+          <div class="w-full h-36 rounded-2xl overflow-hidden bg-linho relative">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/90 backdrop-blur-sm text-espresso px-2.5 py-0.5 rounded-full">
+              ${item.category} • ~${item.prepMins}m
+            </span>
             ${isSoldOut
-              ? `<span class="text-[10px] font-extrabold bg-cereja text-white px-2 py-0.5 rounded-full">Sold Out</span>`
-              : (item.bestseller ? `<span class="text-[10px] font-bold bg-manteiga text-espresso px-2 py-0.5 rounded-full">Best Seller</span>` : "")
+              ? `<span class="absolute top-2 right-2 text-[10px] font-bold bg-cereja text-white px-2.5 py-0.5 rounded-full">Sold Out</span>`
+              : (item.bestseller ? `<span class="absolute top-2 right-2 text-[10px] font-bold bg-espresso/90 text-manteiga px-2.5 py-0.5 rounded-full">Best Seller</span>` : "")
             }
           </div>
-          <div class="flex items-center gap-3 mt-2">
-            <div class="w-12 h-12 rounded-2xl bg-linho flex items-center justify-center text-2xl shrink-0">${item.emoji}</div>
-            <h4 class="font-bold text-sm text-espresso leading-snug">${item.name}</h4>
-          </div>
-          <p class="text-xs text-espresso/70 mt-2 line-clamp-2">${item.desc}</p>
+          <h4 class="font-bold text-sm text-espresso leading-snug mt-3">${item.name}</h4>
+          <p class="text-xs text-espresso/70 mt-1 line-clamp-2">${item.desc}</p>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-espresso/10">
-          <span class="font-extrabold text-sm text-cereja">${formatRp(item.price)}</span>
+        <div class="flex items-center justify-between pt-2.5 border-t border-espresso/10">
+          <span class="font-extrabold text-sm text-toffee">${formatRp(item.price)}</span>
           ${isSoldOut
-            ? `<span class="px-3 py-1.5 rounded-xl bg-espresso/15 text-espresso/70 text-xs font-bold">Unavailable</span>`
-            : `<button class="px-3 py-1.5 rounded-xl bg-espresso text-linho text-xs font-bold">+ Add</button>`
+            ? `<span class="px-3 py-1.5 rounded-full bg-espresso/10 text-espresso/60 text-xs font-semibold">Unavailable</span>`
+            : `<button class="px-4 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Add</button>`
           }
         </div>
       </div>
@@ -573,14 +578,14 @@ function renderMenuGrid() {
 // =========================================================================
 function openItemModal(id) {
   if (appState.soldOutIds.has(id)) {
-    showToast("This item is currently Sold Out!");
+    showToast("This item is currently Sold Out.");
     return;
   }
   const item = MENU_DATA.find((m) => m.id === id);
   appState.modalItem = item;
   appState.modalQty = 1;
 
-  document.getElementById("m-emoji").textContent = item.emoji;
+  document.getElementById("m-img").src = item.image;
   document.getElementById("m-cat").textContent = item.category;
   document.getElementById("m-name").textContent = item.name;
   document.getElementById("m-price").textContent = formatRp(item.price);
@@ -645,7 +650,7 @@ function addModalItemToCart() {
 
   updateCartBadges();
   closeItemModal();
-  showToast(`Added ${appState.modalQty}x ${item.name} to cart!`);
+  showToast(`Added ${appState.modalQty}x ${item.name} to cart.`);
 }
 
 // =========================================================================
@@ -674,12 +679,12 @@ function setPickupType(type) {
   const slotBox = document.getElementById("cart-slot-wrapper");
 
   if (type === "ASAP") {
-    asap.className = "p-3 rounded-2xl border-2 border-espresso bg-espresso text-linho text-left";
-    sched.className = "p-3 rounded-2xl border border-espresso/20 bg-linho/50 text-espresso text-left";
+    asap.className = "p-3 rounded-2xl border border-espresso bg-espresso text-linho text-left transition";
+    sched.className = "p-3 rounded-2xl border border-espresso/15 bg-white/60 text-espresso text-left transition";
     slotBox.classList.add("hidden");
   } else {
-    sched.className = "p-3 rounded-2xl border-2 border-espresso bg-espresso text-linho text-left";
-    asap.className = "p-3 rounded-2xl border border-espresso/20 bg-linho/50 text-espresso text-left";
+    sched.className = "p-3 rounded-2xl border border-espresso bg-espresso text-linho text-left transition";
+    asap.className = "p-3 rounded-2xl border border-espresso/15 bg-white/60 text-espresso text-left transition";
     slotBox.classList.remove("hidden");
   }
 }
@@ -700,29 +705,30 @@ function formatTime24To12(time24) {
 function setPaymentMethod(method) {
   appState.paymentMethod = method;
   document.getElementById("btn-pay-qris").className = method === "QRIS"
-    ? "p-2.5 rounded-xl border-2 border-cereja bg-linho/40 text-xs font-bold flex items-center gap-2"
-    : "p-2.5 rounded-xl border border-espresso/20 bg-white text-xs font-bold flex items-center gap-2";
+    ? "p-2.5 rounded-xl border-2 border-espresso bg-white/80 text-xs font-bold flex items-center justify-center gap-2"
+    : "p-2.5 rounded-xl border border-espresso/15 bg-white/50 text-xs font-bold flex items-center justify-center gap-2";
   document.getElementById("btn-pay-ewallet").className = method === "E-Wallet"
-    ? "p-2.5 rounded-xl border-2 border-cereja bg-linho/40 text-xs font-bold flex items-center gap-2"
-    : "p-2.5 rounded-xl border border-espresso/20 bg-white text-xs font-bold flex items-center gap-2";
+    ? "p-2.5 rounded-xl border-2 border-espresso bg-white/80 text-xs font-bold flex items-center justify-center gap-2"
+    : "p-2.5 rounded-xl border border-espresso/15 bg-white/50 text-xs font-bold flex items-center justify-center gap-2";
+  refreshLucideIcons();
 }
 
 function renderCartPage() {
   const list = document.getElementById("cart-list-container");
   if (appState.cart.length === 0) {
-    list.innerHTML = `<div class="bg-white rounded-3xl border border-espresso/15 p-8 text-center text-xs text-espresso/70">Your cart is empty. Add items from Menu!</div>`;
+    list.innerHTML = `<div class="bg-white/75 backdrop-blur-md rounded-3xl border border-espresso/10 p-8 text-center text-xs text-espresso/70">Your cart is empty. Add items from Menu.</div>`;
   } else {
     list.innerHTML = appState.cart.map((item, idx) => `
-      <div class="bg-white rounded-2xl border border-espresso/15 p-4 flex items-center justify-between gap-4 shadow-sm">
+      <div class="bg-white/75 backdrop-blur-md rounded-2xl border border-espresso/10 p-4 flex items-center justify-between gap-4 shadow-sm">
         <div>
           <h4 class="font-bold text-sm text-espresso">${item.name}</h4>
           <p class="text-xs text-espresso/65">${item.custom}</p>
-          <p class="text-xs font-extrabold text-cereja mt-1">${item.price === 0 ? "FREE (10 Stamps Reward)" : formatRp(item.price * item.qty)}</p>
+          <p class="text-xs font-extrabold text-toffee mt-1">${item.price === 0 ? "FREE (10 Stamps Reward)" : formatRp(item.price * item.qty)}</p>
         </div>
-        <div class="flex items-center gap-2.5 bg-linho px-3 py-1.5 rounded-xl">
-          <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white font-bold text-xs">-</button>
+        <div class="flex items-center gap-2.5 bg-linho/80 border border-espresso/10 px-3 py-1.5 rounded-full">
+          <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white font-bold text-xs">-</button>
           <span class="text-xs font-extrabold">${item.qty}</span>
-          <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white font-bold text-xs">+</button>
+          <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white font-bold text-xs">+</button>
         </div>
       </div>
     `).join("");
@@ -743,17 +749,18 @@ function renderCartPage() {
   document.getElementById("checkout-subtotal").textContent = formatRp(subtotal);
   document.getElementById("checkout-discount").textContent = `- ${formatRp(discount)}`;
   document.getElementById("checkout-total").textContent = formatRp(Math.max(0, subtotal - discount));
+  refreshLucideIcons();
 }
 
 async function submitCustomerPreOrder() {
   if (appState.cart.length === 0) {
-    showToast("Add at least 1 item to your cart first!");
+    showToast("Add at least 1 item to your cart first.");
     return;
   }
 
   const soldOutInCart = appState.cart.find((i) => appState.soldOutIds.has(i.menuId));
   if (soldOutInCart) {
-    showToast(`Sorry, ${soldOutInCart.name} just went Sold Out! Please remove it.`);
+    showToast(`Sorry, ${soldOutInCart.name} just went Sold Out. Please remove it.`);
     return;
   }
 
@@ -798,7 +805,7 @@ async function submitCustomerPreOrder() {
   appState.cart = [];
   updateCartBadges();
   await fetchOrdersAndStats();
-  showToast(`✅ Order ${orderId} sent to Kitchen!`);
+  showToast(`Order ${orderId} sent to Kitchen.`);
   switchCustomerSection("status");
 }
 
@@ -854,19 +861,16 @@ async function awardStampToCustomer(customerId, customerEmail, fallbackName) {
 }
 
 // =========================================================================
-// LIVE ORDER SYNC (CUSTOMER CAN COLLECT +1 STAMP ONLY AFTER ADMIN VERIFIES QR)
+// LIVE ORDER SYNC
 // =========================================================================
 function getRelevantCustomerOrder() {
-  // 1. Check if user has an ongoing active order
   const active = appState.liveOrders.find(
     (o) => o.is_app_order && o.customer_id === appState.customerId && o.status === "active"
   );
   if (active) return active;
 
-  // 2. If stamps are already 10/10, user must redeem their Free Lekker first before claiming more stamps
   if (appState.stamps >= 10) return null;
 
-  // 3. Otherwise check if user has a completed order verified by Admin whose +1 stamp hasn't been collected yet
   const claimable = appState.pastOrders.find(
     (o) => o.is_app_order && o.status === "completed" && !o.stamp_claimed
   );
@@ -907,7 +911,7 @@ function syncCustomerLiveOrderUI() {
   const stageTitles = [
     "Order Accepted by Counter Staff",
     "Preparing your order (Est. 4 mins)",
-    "🎉 READY FOR PICKUP! Show QR Pass to Admin"
+    "Ready for Pickup — Show QR Pass to Admin"
   ];
 
   document.getElementById("home-active-id").textContent = order.id;
@@ -916,33 +920,32 @@ function syncCustomerLiveOrderUI() {
 
   document.getElementById("status-order-id").textContent = order.id;
   document.getElementById("pass-order-id").textContent = order.id;
-  document.getElementById("status-pickup-badge").textContent = isVerifiedReadyToClaim ? "QR Verified ✅" : order.pickup_info;
+  document.getElementById("status-pickup-badge").textContent = isVerifiedReadyToClaim ? "QR Verified" : order.pickup_info;
   document.getElementById("pass-items-list").textContent = order.items_summary;
 
-  document.getElementById("tracker-step-0").className = order.stage >= 0 ? "p-3.5 rounded-2xl bg-espresso text-linho text-center" : "p-3.5 rounded-2xl bg-linho text-espresso/45 text-center";
-  document.getElementById("tracker-step-1").className = order.stage >= 1 ? "p-3.5 rounded-2xl bg-cereja text-white text-center" : "p-3.5 rounded-2xl bg-linho text-espresso/45 text-center";
-  document.getElementById("tracker-step-2").className = order.stage >= 2 ? "p-3.5 rounded-2xl bg-green-700 text-white text-center" : "p-3.5 rounded-2xl bg-linho text-espresso/45 text-center";
+  document.getElementById("tracker-step-0").className = order.stage >= 0 ? "p-3.5 rounded-2xl bg-espresso text-linho text-center" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center";
+  document.getElementById("tracker-step-1").className = order.stage >= 1 ? "p-3.5 rounded-2xl bg-toffee text-linho text-center" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center";
+  document.getElementById("tracker-step-2").className = order.stage >= 2 ? "p-3.5 rounded-2xl bg-green-800 text-white text-center" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center";
 
   const bannerMsgs = [
-    "✅ Order received! Kitchen will prepare shortly.",
-    "🍳 Preparing your order (Est. 4 mins).",
-    "🛍️ Order READY at counter! Show QR Pass to Admin."
+    "Order received. Kitchen will prepare shortly.",
+    "Preparing your order (Est. 4 mins).",
+    "Order READY at counter. Show QR Pass to Admin."
   ];
   document.getElementById("status-banner-msg").textContent = isVerifiedReadyToClaim
-    ? "🎉 Admin verified your QR Pass! Tap 'Collect +1 Stamp' below to claim your stamp."
+    ? "Admin verified your QR Pass. Tap 'Collect +1 Stamp' below to claim your stamp."
     : bannerMsgs[order.stage];
 
-  // Enable "Collect +1 Stamp" button ONLY after Admin has clicked "Verify QR & Complete"
   const collectBtn = document.getElementById("btn-cust-collect-stamp");
   if (collectBtn) {
     if (isVerifiedReadyToClaim) {
       collectBtn.disabled = false;
-      collectBtn.textContent = "Collect +1 Stamp ⭐";
-      collectBtn.className = "w-full py-3.5 rounded-2xl bg-cereja text-white font-display font-bold text-sm shadow-md hover:opacity-95 transition animate-pulse";
+      collectBtn.textContent = "Collect +1 Stamp";
+      collectBtn.className = "w-full py-3.5 rounded-full bg-linho text-espresso font-semibold text-sm shadow-md hover:bg-manteiga transition";
     } else {
       collectBtn.disabled = true;
       collectBtn.textContent = "Waiting Admin QR Verification...";
-      collectBtn.className = "w-full py-3.5 rounded-2xl bg-white/15 text-manteiga/70 font-display font-bold text-xs cursor-not-allowed";
+      collectBtn.className = "w-full py-3.5 rounded-full bg-white/15 text-manteiga/70 font-semibold text-xs cursor-not-allowed";
     }
   }
 }
@@ -957,11 +960,10 @@ async function customerCollectStamp() {
     (o) => o.is_app_order && o.status === "completed" && !o.stamp_claimed
   );
   if (!claimable) {
-    showToast("Please ask Admin to verify your QR Pass first!");
+    showToast("Please ask Admin to verify your QR Pass first.");
     return;
   }
 
-  // Mark stamp_claimed = true so user can only claim +1 stamp once for this order
   await supabaseClient.from("orders").update({ stamp_claimed: true }).eq("id", claimable.id);
 
   const updatedStamps = await awardStampToCustomer(
@@ -973,15 +975,15 @@ async function customerCollectStamp() {
 
   await fetchOrdersAndStats();
   if (appState.stamps >= 10) {
-    showToast("🎉 10/10 Stamps Reached! Claim your FREE Crispy Lekker!");
+    showToast("10/10 Stamps Reached! Claim your FREE Crispy Lekker.");
   } else {
-    showToast(`⭐ +1 Stamp collected (${appState.stamps}/10)!`);
+    showToast(`+1 Stamp collected (${appState.stamps}/10).`);
   }
   switchCustomerSection("loyalty");
 }
 
 // =========================================================================
-// LOYALTY STAMPS (WITH 10-STAMP FREE LEKKER REWARD), VOUCHERS & HISTORY
+// LOYALTY STAMPS, VOUCHERS & HISTORY
 // =========================================================================
 function updateStampUI() {
   const headerStamp = document.getElementById("header-stamp-count");
@@ -994,11 +996,10 @@ function updateStampUI() {
 
 async function redeemFreeStampLekker() {
   if (appState.stamps < 10) {
-    showToast("Collect 10 stamps first to unlock Free Crispy Lekker!");
+    showToast("Collect 10 stamps first to unlock Free Crispy Lekker.");
     return;
   }
 
-  // Mark any leftover unclaimed completed orders as claimed so they don't block the next stamp cycle
   await supabaseClient
     .from("orders")
     .update({ stamp_claimed: true })
@@ -1027,12 +1028,12 @@ async function redeemFreeStampLekker() {
     name: "Crispy Choco Cheese Lekker",
     qty: 1,
     price: 0,
-    custom: "🎁 Free 10-Stamps Loyalty Reward"
+    custom: "Free 10-Stamps Loyalty Reward"
   });
 
   updateCartBadges();
   await fetchOrdersAndStats();
-  showToast("🎉 Redeemed! 1x Free Crispy Lekker added to Cart!");
+  showToast("Redeemed! 1x Free Crispy Lekker added to Cart.");
   switchCustomerSection("cart");
 }
 
@@ -1042,7 +1043,7 @@ function claimLoyaltyVoucher(vId) {
   v.claimed = true;
   appState.appliedVoucherId = vId;
   renderLoyaltySection();
-  showToast(`🎟️ Voucher ${v.code} claimed & applied!`);
+  showToast(`Voucher ${v.code} claimed & applied.`);
 }
 
 function reorderFromHistory(idx) {
@@ -1060,7 +1061,7 @@ function reorderFromHistory(idx) {
     });
   });
   updateCartBadges();
-  showToast(`Added items from ${past.id} to cart!`);
+  showToast(`Added items from ${past.id} to cart.`);
   switchCustomerSection("cart");
 }
 
@@ -1071,37 +1072,35 @@ function renderLoyaltySection() {
   for (let i = 1; i <= 10; i++) {
     const filled = i <= appState.stamps;
     html += `
-      <div class="aspect-square rounded-2xl flex items-center justify-center text-sm font-bold ${
-        filled ? "bg-manteiga text-espresso shadow" : "bg-white/10 text-white/40 border border-dashed border-white/25"
+      <div class="aspect-square rounded-2xl flex items-center justify-center text-xs font-bold ${
+        filled ? "bg-manteiga text-espresso shadow-sm" : "bg-white/10 text-white/45 border border-dashed border-white/25"
       }">
-        ${filled ? "🥞" : i}
+        ${filled ? "✓" : i}
       </div>
     `;
   }
 
-  // Check if user has a verified order waiting for them to collect +1 stamp
   const pendingClaimOrder = appState.pastOrders.find(
     (o) => o.is_app_order && o.status === "completed" && !o.stamp_claimed
   );
 
   let actionBtnHtml = "";
-  // PRIORITIZE 10/10 FREE LEKKER REWARD FIRST!
   if (appState.stamps >= 10) {
     actionBtnHtml = `
-      <button onclick="redeemFreeStampLekker()" class="col-span-5 mt-2 w-full py-3 rounded-2xl bg-cereja text-white font-display font-bold text-sm shadow-lg animate-pulse hover:opacity-95 transition">
-        🎁 Claim Free Crispy Lekker (Rp 0) →
+      <button onclick="redeemFreeStampLekker()" class="col-span-5 mt-2 w-full py-3 rounded-full bg-linho text-espresso font-semibold text-xs shadow-lg hover:bg-manteiga transition">
+        Claim Free Crispy Lekker (Rp 0) →
       </button>
     `;
   } else if (pendingClaimOrder) {
     actionBtnHtml = `
-      <button onclick="customerCollectStamp()" class="col-span-5 mt-2 w-full py-3 rounded-2xl bg-manteiga text-espresso font-display font-bold text-sm shadow-lg animate-pulse hover:opacity-95 transition">
-        Collect +1 Stamp ⭐ (Order ${pendingClaimOrder.id})
+      <button onclick="customerCollectStamp()" class="col-span-5 mt-2 w-full py-3 rounded-full bg-manteiga text-espresso font-semibold text-xs shadow-lg hover:bg-linho transition">
+        Collect +1 Stamp (Order ${pendingClaimOrder.id})
       </button>
     `;
   } else {
     actionBtnHtml = `
       <p class="col-span-5 mt-2 text-center text-[11px] text-manteiga/85">
-        Collect <strong>${10 - appState.stamps} more stamp(s)</strong> to unlock 1 Free Crispy Lekker!
+        Collect <strong>${10 - appState.stamps} more stamp(s)</strong> to unlock 1 Free Crispy Lekker.
       </p>
     `;
   }
@@ -1109,16 +1108,16 @@ function renderLoyaltySection() {
   grid.innerHTML = html + actionBtnHtml;
 
   document.getElementById("loyalty-vouchers-list").innerHTML = VOUCHERS_DATA.map((v) => `
-    <div class="p-3.5 rounded-2xl bg-linho/70 border border-espresso/15 flex items-center justify-between gap-2">
+    <div class="p-3.5 rounded-2xl bg-linho/70 border border-espresso/10 flex items-center justify-between gap-2">
       <div>
-        <span class="text-[10px] font-extrabold uppercase bg-white text-cereja px-2 py-0.5 rounded">${v.code}</span>
+        <span class="text-[10px] font-bold uppercase bg-white/80 text-toffee px-2 py-0.5 rounded-full">${v.code}</span>
         <h4 class="font-bold text-xs text-espresso mt-1">${v.title}</h4>
         <p class="text-[11px] text-espresso/65">${v.desc}</p>
       </div>
-      <button onclick="claimLoyaltyVoucher('${v.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 ${
-        v.claimed ? "bg-white text-espresso/60" : "bg-cereja text-white shadow"
+      <button onclick="claimLoyaltyVoucher('${v.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${
+        v.claimed ? "bg-white/60 text-espresso/55" : "bg-espresso text-linho shadow-sm hover:bg-toffee"
       }">
-        ${v.claimed ? "Claimed ✓" : "Claim"}
+        ${v.claimed ? "Claimed" : "Claim"}
       </button>
     </div>
   `).join("");
@@ -1127,17 +1126,17 @@ function renderLoyaltySection() {
     document.getElementById("loyalty-history-list").innerHTML = `<p class="text-xs text-espresso/60 text-center py-4">No past orders yet.</p>`;
   } else {
     document.getElementById("loyalty-history-list").innerHTML = appState.pastOrders.map((o, idx) => `
-      <div class="p-3.5 rounded-2xl bg-linho/70 border border-espresso/15 flex items-center justify-between gap-2">
+      <div class="p-3.5 rounded-2xl bg-linho/70 border border-espresso/10 flex items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-xs text-espresso">${o.id}</span>
             <span class="text-[10px] text-espresso/60">${new Date(o.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
           </div>
           <p class="text-[11px] text-espresso/80 mt-0.5">${o.items_summary}</p>
-          <p class="text-xs font-extrabold text-cereja mt-0.5">${o.total === 0 ? "FREE REWARD" : formatRp(o.total)}</p>
+          <p class="text-xs font-extrabold text-toffee mt-0.5">${o.total === 0 ? "FREE REWARD" : formatRp(o.total)}</p>
         </div>
-        <button onclick="reorderFromHistory(${idx})" class="px-3 py-1.5 rounded-xl bg-espresso text-linho text-xs font-bold shrink-0">
-          Reorder ↻
+        <button onclick="reorderFromHistory(${idx})" class="px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold shrink-0 hover:bg-toffee transition">
+          Reorder
         </button>
       </div>
     `).join("");
@@ -1145,7 +1144,7 @@ function renderLoyaltySection() {
 }
 
 // =========================================================================
-// KITCHEN & STAFF POS DASHBOARD LOGIC (BOARD, HISTORY, CSV EXPORT, STOCK)
+// KITCHEN & STAFF POS DASHBOARD LOGIC
 // =========================================================================
 function switchPosSubTab(tab) {
   appState.posSubTab = tab;
@@ -1156,8 +1155,8 @@ function switchPosSubTab(tab) {
   document.querySelectorAll(".pos-subtab-btn").forEach((btn) => {
     const active = btn.dataset.postab === tab;
     btn.className = active
-      ? "pos-subtab-btn px-4 py-2 rounded-xl text-xs font-bold bg-espresso text-linho transition"
-      : "pos-subtab-btn px-4 py-2 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition";
+      ? "pos-subtab-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho transition"
+      : "pos-subtab-btn px-4 py-2 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition";
   });
 
   if (tab === "history") renderPosTransactionHistory();
@@ -1178,11 +1177,10 @@ async function advanceKitchenTicket(orderId) {
     const nextStage = order.stage + 1;
     await supabaseClient.from("orders").update({ stage: nextStage }).eq("id", orderId);
     showToast(nextStage === 2
-      ? `🔔 ${order.id} marked READY! Customer notified.`
-      : `🍳 ${order.id} moved to Preparing.`
+      ? `${order.id} marked READY. Customer notified.`
+      : `${order.id} moved to Preparing.`
     );
   } else {
-    // Admin verifies QR & marks order Done; customer can now click "Collect +1 Stamp" on their dashboard
     await supabaseClient
       .from("orders")
       .update({ status: "completed", stage: 2, stamp_claimed: false })
@@ -1194,7 +1192,7 @@ async function advanceKitchenTicket(orderId) {
       .update({ completed_today: appState.completedTodayCount })
       .eq("id", 1);
 
-    showToast(`✅ ${order.id} QR verified & marked DONE! Customer can now collect +1 Stamp.`);
+    showToast(`${order.id} QR verified & marked DONE.`);
   }
 
   await fetchOrdersAndStats();
@@ -1208,27 +1206,27 @@ function renderKitchenPosBoard() {
     document.getElementById(`col-count-${stageNum}`).textContent = orders.length;
 
     if (orders.length === 0) {
-      col.innerHTML = `<div class="p-6 rounded-2xl border border-dashed border-espresso/20 text-center text-xs text-espresso/50">No tickets in this stage</div>`;
+      col.innerHTML = `<div class="p-6 rounded-2xl border border-dashed border-espresso/15 text-center text-xs text-espresso/50">No tickets in this stage</div>`;
       return;
     }
 
     const btnLabels = [
-      "Start Preparing 🍳 →",
-      "Mark Ready & Notify 🔔 →",
-      "Verify QR & Complete ✅"
+      "Start Preparing →",
+      "Mark Ready →",
+      "Verify QR & Done"
     ];
 
     col.innerHTML = orders.map((o) => `
-      <div class="p-4 rounded-2xl bg-linho/75 border border-espresso/15 space-y-2.5 shadow-sm">
+      <div class="p-4 rounded-2xl bg-linho/70 border border-espresso/10 space-y-2.5 shadow-sm">
         <div class="flex items-center justify-between">
           <span class="font-display font-bold text-base text-espresso">${o.id}</span>
-          <span class="text-[10px] font-extrabold bg-white text-espresso px-2 py-0.5 rounded-full border border-espresso/15">${o.pickup_info}</span>
+          <span class="text-[10px] font-bold bg-white/80 text-espresso px-2.5 py-0.5 rounded-full border border-espresso/10">${o.pickup_info}</span>
         </div>
-        <p class="text-xs font-bold text-cereja">${o.customer_name} • ${o.payment_method}</p>
-        <p class="text-xs text-espresso/85 bg-white p-2.5 rounded-xl border border-espresso/10">${o.items_summary}</p>
+        <p class="text-xs font-bold text-toffee">${o.customer_name} • ${o.payment_method}</p>
+        <p class="text-xs text-espresso/85 bg-white/80 p-2.5 rounded-xl border border-espresso/10">${o.items_summary}</p>
         <div class="flex items-center justify-between pt-1">
           <span class="text-xs font-extrabold text-espresso">${o.total === 0 ? "FREE (10 Stamps)" : formatRp(o.total)}</span>
-          <button onclick="advanceKitchenTicket('${o.id}')" class="px-3 py-1.5 rounded-xl bg-espresso text-linho text-xs font-bold hover:opacity-95">
+          <button onclick="advanceKitchenTicket('${o.id}')" class="px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold hover:bg-toffee transition">
             ${btnLabels[stageNum]}
           </button>
         </div>
@@ -1258,25 +1256,24 @@ function renderPosTransactionHistory() {
     const dt = o.created_at ? new Date(o.created_at).toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) : "-";
     const isCompleted = o.status === "completed";
     return `
-      <tr class="hover:bg-linho/40">
+      <tr class="hover:bg-white/50">
         <td class="py-2.5 px-3 font-extrabold text-espresso">${o.id}</td>
         <td class="py-2.5 px-3 text-espresso/75">${dt}</td>
         <td class="py-2.5 px-3 font-bold text-espresso">${o.customer_name}</td>
         <td class="py-2.5 px-3 text-espresso/80 max-w-xs truncate">${o.items_summary}</td>
         <td class="py-2.5 px-3 font-semibold">${o.payment_method}</td>
         <td class="py-2.5 px-3">
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isCompleted ? "bg-green-100 text-green-800" : "bg-manteiga text-espresso"}">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isCompleted ? "bg-green-100 text-green-800" : "bg-manteiga text-espresso"}">
             ${isCompleted ? "Completed" : "Active"}
           </span>
         </td>
-        <td class="py-2.5 px-3 text-right font-extrabold text-cereja">${formatRp(o.total)}</td>
+        <td class="py-2.5 px-3 text-right font-extrabold text-toffee">${formatRp(o.total)}</td>
       </tr>
     `;
   }).join("");
 }
 
 async function exportSalesReportCsv() {
-  // Refresh latest orders from Supabase first so data is always up-to-date
   await fetchOrdersAndStats();
 
   if (!appState.allOrdersHistory || appState.allOrdersHistory.length === 0) {
@@ -1297,7 +1294,6 @@ async function exportSalesReportCsv() {
     `"${(o.items_summary || "-").replace(/"/g, '""')}"`
   ]);
 
-  // Use 'sep=,' + UTF-8 BOM + Blob URL so '#' in Order IDs doesn't cut off data and Excel splits columns cleanly
   const csvString = "\uFEFFsep=,\n" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
   const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -1310,7 +1306,7 @@ async function exportSalesReportCsv() {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
-  showToast("📥 Sales report CSV downloaded!");
+  showToast("Sales report CSV downloaded.");
 }
 
 // --- MENU STOCK CONTROL (SOLD OUT TOGGLE) ---
@@ -1326,18 +1322,18 @@ function renderPosStockManager() {
   grid.innerHTML = filtered.map((m) => {
     const isSoldOut = appState.soldOutIds.has(m.id);
     return `
-      <div class="p-3.5 rounded-2xl border ${isSoldOut ? "border-cereja/40 bg-cereja/5" : "border-espresso/15 bg-linho/40"} flex items-center justify-between gap-3">
+      <div class="p-3.5 rounded-2xl border ${isSoldOut ? "border-cereja/30 bg-cereja/5" : "border-espresso/10 bg-linho/50"} flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="text-2xl shrink-0">${m.emoji}</span>
+          <img src="${m.image}" alt="${m.name}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
           <div class="truncate">
             <p class="font-bold text-xs text-espresso truncate">${m.name}</p>
             <p class="text-[10px] text-espresso/65">${m.category} • ${formatRp(m.price)}</p>
           </div>
         </div>
-        <button onclick="toggleMenuItemStock(${m.id})" class="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition ${
-          isSoldOut ? "bg-cereja text-white shadow" : "bg-green-700 text-white"
+        <button onclick="toggleMenuItemStock(${m.id})" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold shrink-0 transition ${
+          isSoldOut ? "bg-cereja text-white shadow-sm" : "bg-espresso text-linho"
         }">
-          ${isSoldOut ? "Sold Out ✕" : "Available ✓"}
+          ${isSoldOut ? "Sold Out" : "Available"}
         </button>
       </div>
     `;
@@ -1361,7 +1357,7 @@ async function toggleMenuItemStock(menuId) {
   );
 
   const item = MENU_DATA.find((m) => m.id === menuId);
-  showToast(nextSoldOut ? `⚠️ ${item.name} marked Sold Out` : `✅ ${item.name} is Available again`);
+  showToast(nextSoldOut ? `${item.name} marked Sold Out.` : `${item.name} is Available again.`);
 }
 
 function openWalkInPosModal() {
@@ -1403,7 +1399,7 @@ async function createWalkInPosOrder() {
 
   closeWalkInPosModal();
   await fetchOrdersAndStats();
-  showToast(`🧾 Walk-In ticket ${newId} added!`);
+  showToast(`Walk-In ticket ${newId} added.`);
 }
 
 // =========================================================================
@@ -1421,6 +1417,7 @@ renderHomeBestsellers();
 renderMenuGrid();
 updateCartBadges();
 updateStampUI();
+refreshLucideIcons();
 initSupabaseRealtime();
 fetchMenuStock();
 fetchOrdersAndStats();
