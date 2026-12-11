@@ -55,15 +55,15 @@ const MENU_DATA = [
 
 const HERO_BANNERS = [
   {
-    title: "Brewed Fresh, Served Warm in Jababeka",
+    htmlTitle: `Brewed Fresh, <span class="italic font-semibold text-manteiga">Served Warm</span> in Jababeka`,
     desc: "Pre-order freshly crisped Lekkers, Rice Bowls, and Iced Coffee—pick up at New Beverly Hills with zero waiting line."
   },
   {
-    title: "Beat the 3:00 PM – 7:00 PM Rush Hour Queue",
+    htmlTitle: `Beat the <span class="italic font-semibold text-manteiga">Afternoon</span> Rush Hour Queue`,
     desc: "Schedule your pickup time in advance and show your QR Pass at the counter for instant pickup."
   },
   {
-    title: "Collect 10 Stamps = 1 Free Crispy Lekker",
+    htmlTitle: `Collect 10 Stamps = <span class="italic font-semibold text-manteiga">1 Free</span> Crispy Lekker`,
     desc: "Every digital pre-order rewards +1 stamp toward your next favorite snack."
   }
 ];
@@ -107,6 +107,54 @@ function refreshLucideIcons() {
   if (window.lucide) {
     window.lucide.createIcons();
   }
+}
+
+// =========================================================================
+// SCROLL REVEAL & STICKY HEADER SHADOW OBSERVER
+// =========================================================================
+let scrollRevealObserver = null;
+
+function initScrollEffects() {
+  // 1. Sticky Header Scroll Shadow
+  const headerEl = document.getElementById("main-sticky-header");
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!headerEl) return;
+      if (window.scrollY > 12) {
+        headerEl.classList.add("header-scrolled");
+      } else {
+        headerEl.classList.remove("header-scrolled");
+      }
+    },
+    { passive: true }
+  );
+
+  // 2. Intersection Observer for Fade-In Scroll Reveal
+  if ("IntersectionObserver" in window) {
+    scrollRevealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            scrollRevealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+  }
+  observeScrollElements();
+}
+
+function observeScrollElements() {
+  document.querySelectorAll(".reveal-on-scroll").forEach((el) => {
+    if (scrollRevealObserver) {
+      scrollRevealObserver.observe(el);
+    } else {
+      el.classList.add("is-visible");
+    }
+  });
 }
 
 // =========================================================================
@@ -248,13 +296,13 @@ function switchLoginRole(role) {
   document.getElementById("seller-login-error").classList.add("hidden");
 
   if (role === "customer") {
-    tabCust.className = "py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition flex items-center justify-center gap-1.5";
-    tabSeller.className = "py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition flex items-center justify-center gap-1.5";
+    tabCust.className = "btn-tactile py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition flex items-center justify-center gap-1.5";
+    tabSeller.className = "btn-tactile py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition flex items-center justify-center gap-1.5";
     formSeller.classList.add("hidden");
     showCustomerAuthView("login");
   } else {
-    tabSeller.className = "py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition flex items-center justify-center gap-1.5";
-    tabCust.className = "py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition flex items-center justify-center gap-1.5";
+    tabSeller.className = "btn-tactile py-2.5 rounded-xl text-xs font-bold bg-espresso text-linho shadow-sm transition flex items-center justify-center gap-1.5";
+    tabCust.className = "btn-tactile py-2.5 rounded-xl text-xs font-bold text-espresso/70 hover:text-espresso transition flex items-center justify-center gap-1.5";
     document.getElementById("form-login-customer").classList.add("hidden");
     document.getElementById("form-signup-customer").classList.add("hidden");
     document.getElementById("form-forgot-customer").classList.add("hidden");
@@ -428,7 +476,15 @@ async function logoutUser() {
 function switchCustomerSection(sec) {
   appState.customerSection = sec;
   ["home", "menu", "cart", "status", "loyalty"].forEach((s) => {
-    document.getElementById(`sec-${s}`).classList.toggle("hidden", s !== sec);
+    const el = document.getElementById(`sec-${s}`);
+    if (s === sec) {
+      el.classList.remove("hidden");
+      el.classList.remove("section-enter");
+      void el.offsetWidth;
+      el.classList.add("section-enter");
+    } else {
+      el.classList.add("hidden");
+    }
   });
 
   document.querySelectorAll(".cust-nav-btn").forEach((btn) => {
@@ -438,6 +494,8 @@ function switchCustomerSection(sec) {
   });
 
   window.scrollTo({ top: 0, behavior: "smooth" });
+  if (sec === "home") observeScrollElements();
+  if (sec === "menu") renderMenuGrid();
   if (sec === "cart") renderCartPage();
   if (sec === "status") {
     fetchOrdersAndStats();
@@ -454,9 +512,19 @@ function switchCustomerSection(sec) {
 // HOME SECTION
 // =========================================================================
 function cycleHeroBanner() {
-  appState.bannerIdx = (appState.bannerIdx + 1) % HERO_BANNERS.length;
-  document.getElementById("hero-banner-title").textContent = HERO_BANNERS[appState.bannerIdx].title;
-  document.getElementById("hero-banner-desc").textContent = HERO_BANNERS[appState.bannerIdx].desc;
+  const titleEl = document.getElementById("hero-banner-title");
+  const descEl = document.getElementById("hero-banner-desc");
+
+  titleEl.style.opacity = "0";
+  descEl.style.opacity = "0";
+
+  setTimeout(() => {
+    appState.bannerIdx = (appState.bannerIdx + 1) % HERO_BANNERS.length;
+    titleEl.innerHTML = HERO_BANNERS[appState.bannerIdx].htmlTitle;
+    descEl.textContent = HERO_BANNERS[appState.bannerIdx].desc;
+    titleEl.style.opacity = "1";
+    descEl.style.opacity = "1";
+  }, 180);
 }
 
 function jumpToMenuCategory(cat) {
@@ -467,25 +535,27 @@ function jumpToMenuCategory(cat) {
 function renderHomeBestsellers() {
   const grid = document.getElementById("home-bestseller-grid");
   const bests = MENU_DATA.filter((m) => m.bestseller).slice(0, 4);
-  grid.innerHTML = bests.map((item) => {
+  grid.innerHTML = bests.map((item, idx) => {
     const isSoldOut = appState.soldOutIds.has(item.id);
+    const delay = idx * 65;
     return `
       <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out.')` : `openItemModal(${item.id})`}"
-        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:bg-white/95 hover:border-toffee/40"} bg-white/70 backdrop-blur-md border border-espresso/10 rounded-3xl p-4 shadow-sm transition flex flex-col justify-between space-y-3 group">
+        style="animation-delay: ${delay}ms"
+        class="card-stagger glass-card glass-shimmer ${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer glass-card-hover"} rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
         <div class="space-y-2.5">
           <div class="w-full h-32 rounded-2xl overflow-hidden bg-linho relative">
-            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <img src="${item.image}" alt="${item.name}" loading="lazy" onload="this.classList.add('img-loaded')" class="img-fade w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/90 backdrop-blur-sm text-espresso px-2.5 py-0.5 rounded-full">
               ${item.category} • ~${item.prepMins}m
             </span>
           </div>
           <h4 class="font-bold text-sm text-espresso leading-snug">${item.name}</h4>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-espresso/10">
+        <div class="flex items-center justify-between pt-2 border-t border-espresso/10 tabular-nums">
           <span class="font-extrabold text-sm text-toffee">${formatRp(item.price)}</span>
           ${isSoldOut
             ? `<span class="px-2.5 py-1 rounded-full bg-espresso/10 text-espresso text-xs font-semibold">Sold Out</span>`
-            : `<span class="px-3.5 py-1 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Customize</span>`
+            : `<span class="btn-tactile px-3.5 py-1 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Customize</span>`
           }
         </div>
       </div>
@@ -513,8 +583,8 @@ function selectMenuCategory(cat) {
   document.querySelectorAll(".menu-cat-btn").forEach((btn) => {
     const active = btn.dataset.cat === cat;
     btn.className = active
-      ? "menu-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho shrink-0 transition"
-      : "menu-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/70 text-espresso border border-espresso/10 hover:bg-white shrink-0 transition";
+      ? "menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho shrink-0 transition"
+      : "menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/75 text-espresso border border-espresso/10 hover:bg-white shrink-0 transition";
   });
   renderMenuGrid();
 }
@@ -538,18 +608,20 @@ function renderMenuGrid() {
 
   const grid = document.getElementById("menu-catalog-grid");
   if (items.length === 0) {
-    grid.innerHTML = `<div class="col-span-full bg-white/75 backdrop-blur-md rounded-3xl p-8 text-center text-xs text-espresso/70">No items match your filter.</div>`;
+    grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center text-xs text-espresso/70">No items match your filter.</div>`;
     return;
   }
 
-  grid.innerHTML = items.map((item) => {
+  grid.innerHTML = items.map((item, idx) => {
     const isSoldOut = appState.soldOutIds.has(item.id);
+    const delay = Math.min(idx * 40, 480);
     return `
       <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out.')` : `openItemModal(${item.id})`}"
-        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:bg-white/95 hover:border-toffee/40"} bg-white/70 backdrop-blur-md border border-espresso/10 rounded-3xl p-4 shadow-sm transition flex flex-col justify-between space-y-3 group">
+        style="animation-delay: ${delay}ms"
+        class="card-stagger glass-card glass-shimmer ${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer glass-card-hover"} rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
         <div>
           <div class="w-full h-36 rounded-2xl overflow-hidden bg-linho relative">
-            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <img src="${item.image}" alt="${item.name}" loading="lazy" onload="this.classList.add('img-loaded')" class="img-fade w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/90 backdrop-blur-sm text-espresso px-2.5 py-0.5 rounded-full">
               ${item.category} • ~${item.prepMins}m
             </span>
@@ -561,11 +633,11 @@ function renderMenuGrid() {
           <h4 class="font-bold text-sm text-espresso leading-snug mt-3">${item.name}</h4>
           <p class="text-xs text-espresso/70 mt-1 line-clamp-2">${item.desc}</p>
         </div>
-        <div class="flex items-center justify-between pt-2.5 border-t border-espresso/10">
+        <div class="flex items-center justify-between pt-2.5 border-t border-espresso/10 tabular-nums">
           <span class="font-extrabold text-sm text-toffee">${formatRp(item.price)}</span>
           ${isSoldOut
             ? `<span class="px-3 py-1.5 rounded-full bg-espresso/10 text-espresso/60 text-xs font-semibold">Unavailable</span>`
-            : `<button class="px-4 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Add</button>`
+            : `<button class="btn-tactile px-4 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Add</button>`
           }
         </div>
       </div>
@@ -622,6 +694,16 @@ function recalcModalPrice() {
   document.getElementById("m-total").textContent = formatRp((appState.modalItem.price + extra) * appState.modalQty);
 }
 
+function pulseCartNavBadge() {
+  ["nav-cart-btn", "mobile-cart-btn"].forEach((btnId) => {
+    const el = document.getElementById(btnId);
+    if (!el) return;
+    el.classList.remove("cart-pulse");
+    void el.offsetWidth;
+    el.classList.add("cart-pulse");
+  });
+}
+
 function addModalItemToCart() {
   const item = appState.modalItem;
   let extra = 0;
@@ -649,6 +731,7 @@ function addModalItemToCart() {
   });
 
   updateCartBadges();
+  pulseCartNavBadge();
   closeItemModal();
   showToast(`Added ${appState.modalQty}x ${item.name} to cart.`);
 }
@@ -679,12 +762,12 @@ function setPickupType(type) {
   const slotBox = document.getElementById("cart-slot-wrapper");
 
   if (type === "ASAP") {
-    asap.className = "p-3 rounded-2xl border border-espresso bg-espresso text-linho text-left transition";
-    sched.className = "p-3 rounded-2xl border border-espresso/15 bg-white/60 text-espresso text-left transition";
+    asap.className = "btn-tactile p-3 rounded-2xl border border-espresso bg-espresso text-linho text-left transition";
+    sched.className = "btn-tactile p-3 rounded-2xl border border-espresso/15 bg-white/60 text-espresso text-left transition";
     slotBox.classList.add("hidden");
   } else {
-    sched.className = "p-3 rounded-2xl border border-espresso bg-espresso text-linho text-left transition";
-    asap.className = "p-3 rounded-2xl border border-espresso/15 bg-white/60 text-espresso text-left transition";
+    sched.className = "btn-tactile p-3 rounded-2xl border border-espresso bg-espresso text-linho text-left transition";
+    asap.className = "btn-tactile p-3 rounded-2xl border border-espresso/15 bg-white/60 text-espresso text-left transition";
     slotBox.classList.remove("hidden");
   }
 }
@@ -705,30 +788,30 @@ function formatTime24To12(time24) {
 function setPaymentMethod(method) {
   appState.paymentMethod = method;
   document.getElementById("btn-pay-qris").className = method === "QRIS"
-    ? "p-2.5 rounded-xl border-2 border-espresso bg-white/80 text-xs font-bold flex items-center justify-center gap-2"
-    : "p-2.5 rounded-xl border border-espresso/15 bg-white/50 text-xs font-bold flex items-center justify-center gap-2";
+    ? "btn-tactile p-2.5 rounded-xl border-2 border-espresso bg-white/80 text-xs font-bold flex items-center justify-center gap-2"
+    : "btn-tactile p-2.5 rounded-xl border border-espresso/15 bg-white/50 text-xs font-bold flex items-center justify-center gap-2";
   document.getElementById("btn-pay-ewallet").className = method === "E-Wallet"
-    ? "p-2.5 rounded-xl border-2 border-espresso bg-white/80 text-xs font-bold flex items-center justify-center gap-2"
-    : "p-2.5 rounded-xl border border-espresso/15 bg-white/50 text-xs font-bold flex items-center justify-center gap-2";
+    ? "btn-tactile p-2.5 rounded-xl border-2 border-espresso bg-white/80 text-xs font-bold flex items-center justify-center gap-2"
+    : "btn-tactile p-2.5 rounded-xl border border-espresso/15 bg-white/50 text-xs font-bold flex items-center justify-center gap-2";
   refreshLucideIcons();
 }
 
 function renderCartPage() {
   const list = document.getElementById("cart-list-container");
   if (appState.cart.length === 0) {
-    list.innerHTML = `<div class="bg-white/75 backdrop-blur-md rounded-3xl border border-espresso/10 p-8 text-center text-xs text-espresso/70">Your cart is empty. Add items from Menu.</div>`;
+    list.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-xs text-espresso/70">Your cart is empty. Add items from Menu.</div>`;
   } else {
     list.innerHTML = appState.cart.map((item, idx) => `
-      <div class="bg-white/75 backdrop-blur-md rounded-2xl border border-espresso/10 p-4 flex items-center justify-between gap-4 shadow-sm">
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-4">
         <div>
           <h4 class="font-bold text-sm text-espresso">${item.name}</h4>
           <p class="text-xs text-espresso/65">${item.custom}</p>
-          <p class="text-xs font-extrabold text-toffee mt-1">${item.price === 0 ? "FREE (10 Stamps Reward)" : formatRp(item.price * item.qty)}</p>
+          <p class="text-xs font-extrabold text-toffee mt-1 tabular-nums">${item.price === 0 ? "FREE (10 Stamps Reward)" : formatRp(item.price * item.qty)}</p>
         </div>
-        <div class="flex items-center gap-2.5 bg-linho/80 border border-espresso/10 px-3 py-1.5 rounded-full">
-          <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white font-bold text-xs">-</button>
+        <div class="flex items-center gap-2.5 bg-linho/85 border border-espresso/10 px-3 py-1.5 rounded-full tabular-nums">
+          <button onclick="changeCartQty(${idx}, -1)" class="btn-tactile w-6 h-6 rounded-full bg-white font-bold text-xs">-</button>
           <span class="text-xs font-extrabold">${item.qty}</span>
-          <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white font-bold text-xs">+</button>
+          <button onclick="changeCartQty(${idx}, 1)" class="btn-tactile w-6 h-6 rounded-full bg-white font-bold text-xs">+</button>
         </div>
       </div>
     `).join("");
@@ -923,9 +1006,9 @@ function syncCustomerLiveOrderUI() {
   document.getElementById("status-pickup-badge").textContent = isVerifiedReadyToClaim ? "QR Verified" : order.pickup_info;
   document.getElementById("pass-items-list").textContent = order.items_summary;
 
-  document.getElementById("tracker-step-0").className = order.stage >= 0 ? "p-3.5 rounded-2xl bg-espresso text-linho text-center" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center";
-  document.getElementById("tracker-step-1").className = order.stage >= 1 ? "p-3.5 rounded-2xl bg-toffee text-linho text-center" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center";
-  document.getElementById("tracker-step-2").className = order.stage >= 2 ? "p-3.5 rounded-2xl bg-green-800 text-white text-center" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center";
+  document.getElementById("tracker-step-0").className = order.stage >= 0 ? "p-3.5 rounded-2xl bg-espresso text-linho text-center transition-all duration-300" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center transition-all duration-300";
+  document.getElementById("tracker-step-1").className = order.stage >= 1 ? "p-3.5 rounded-2xl bg-toffee text-linho text-center transition-all duration-300" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center transition-all duration-300";
+  document.getElementById("tracker-step-2").className = order.stage >= 2 ? "p-3.5 rounded-2xl bg-green-800 text-white text-center transition-all duration-300" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center transition-all duration-300";
 
   const bannerMsgs = [
     "Order received. Kitchen will prepare shortly.",
@@ -941,7 +1024,7 @@ function syncCustomerLiveOrderUI() {
     if (isVerifiedReadyToClaim) {
       collectBtn.disabled = false;
       collectBtn.textContent = "Collect +1 Stamp";
-      collectBtn.className = "w-full py-3.5 rounded-full bg-linho text-espresso font-semibold text-sm shadow-md hover:bg-manteiga transition";
+      collectBtn.className = "btn-tactile w-full py-3.5 rounded-full bg-linho text-espresso font-semibold text-sm shadow-md hover:bg-manteiga transition";
     } else {
       collectBtn.disabled = true;
       collectBtn.textContent = "Waiting Admin QR Verification...";
@@ -1032,6 +1115,7 @@ async function redeemFreeStampLekker() {
   });
 
   updateCartBadges();
+  pulseCartNavBadge();
   await fetchOrdersAndStats();
   showToast("Redeemed! 1x Free Crispy Lekker added to Cart.");
   switchCustomerSection("cart");
@@ -1061,6 +1145,7 @@ function reorderFromHistory(idx) {
     });
   });
   updateCartBadges();
+  pulseCartNavBadge();
   showToast(`Added items from ${past.id} to cart.`);
   switchCustomerSection("cart");
 }
@@ -1072,8 +1157,8 @@ function renderLoyaltySection() {
   for (let i = 1; i <= 10; i++) {
     const filled = i <= appState.stamps;
     html += `
-      <div class="aspect-square rounded-2xl flex items-center justify-center text-xs font-bold ${
-        filled ? "bg-manteiga text-espresso shadow-sm" : "bg-white/10 text-white/45 border border-dashed border-white/25"
+      <div class="aspect-square rounded-2xl flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+        filled ? "bg-manteiga text-espresso shadow-sm scale-100" : "bg-white/10 text-white/45 border border-dashed border-white/25"
       }">
         ${filled ? "✓" : i}
       </div>
@@ -1087,13 +1172,13 @@ function renderLoyaltySection() {
   let actionBtnHtml = "";
   if (appState.stamps >= 10) {
     actionBtnHtml = `
-      <button onclick="redeemFreeStampLekker()" class="col-span-5 mt-2 w-full py-3 rounded-full bg-linho text-espresso font-semibold text-xs shadow-lg hover:bg-manteiga transition">
+      <button onclick="redeemFreeStampLekker()" class="btn-tactile col-span-5 mt-2 w-full py-3 rounded-full bg-linho text-espresso font-semibold text-xs shadow-lg hover:bg-manteiga transition">
         Claim Free Crispy Lekker (Rp 0) →
       </button>
     `;
   } else if (pendingClaimOrder) {
     actionBtnHtml = `
-      <button onclick="customerCollectStamp()" class="col-span-5 mt-2 w-full py-3 rounded-full bg-manteiga text-espresso font-semibold text-xs shadow-lg hover:bg-linho transition">
+      <button onclick="customerCollectStamp()" class="btn-tactile col-span-5 mt-2 w-full py-3 rounded-full bg-manteiga text-espresso font-semibold text-xs shadow-lg hover:bg-linho transition">
         Collect +1 Stamp (Order ${pendingClaimOrder.id})
       </button>
     `;
@@ -1108,13 +1193,13 @@ function renderLoyaltySection() {
   grid.innerHTML = html + actionBtnHtml;
 
   document.getElementById("loyalty-vouchers-list").innerHTML = VOUCHERS_DATA.map((v) => `
-    <div class="p-3.5 rounded-2xl bg-linho/70 border border-espresso/10 flex items-center justify-between gap-2">
+    <div class="p-3.5 rounded-2xl bg-linho/75 border border-espresso/10 flex items-center justify-between gap-2">
       <div>
-        <span class="text-[10px] font-bold uppercase bg-white/80 text-toffee px-2 py-0.5 rounded-full">${v.code}</span>
+        <span class="text-[10px] font-bold uppercase bg-white/85 text-toffee px-2 py-0.5 rounded-full">${v.code}</span>
         <h4 class="font-bold text-xs text-espresso mt-1">${v.title}</h4>
         <p class="text-[11px] text-espresso/65">${v.desc}</p>
       </div>
-      <button onclick="claimLoyaltyVoucher('${v.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${
+      <button onclick="claimLoyaltyVoucher('${v.id}')" class="btn-tactile px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${
         v.claimed ? "bg-white/60 text-espresso/55" : "bg-espresso text-linho shadow-sm hover:bg-toffee"
       }">
         ${v.claimed ? "Claimed" : "Claim"}
@@ -1126,7 +1211,7 @@ function renderLoyaltySection() {
     document.getElementById("loyalty-history-list").innerHTML = `<p class="text-xs text-espresso/60 text-center py-4">No past orders yet.</p>`;
   } else {
     document.getElementById("loyalty-history-list").innerHTML = appState.pastOrders.map((o, idx) => `
-      <div class="p-3.5 rounded-2xl bg-linho/70 border border-espresso/10 flex items-center justify-between gap-2">
+      <div class="p-3.5 rounded-2xl bg-linho/75 border border-espresso/10 flex items-center justify-between gap-2 tabular-nums">
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-xs text-espresso">${o.id}</span>
@@ -1135,7 +1220,7 @@ function renderLoyaltySection() {
           <p class="text-[11px] text-espresso/80 mt-0.5">${o.items_summary}</p>
           <p class="text-xs font-extrabold text-toffee mt-0.5">${o.total === 0 ? "FREE REWARD" : formatRp(o.total)}</p>
         </div>
-        <button onclick="reorderFromHistory(${idx})" class="px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold shrink-0 hover:bg-toffee transition">
+        <button onclick="reorderFromHistory(${idx})" class="btn-tactile px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold shrink-0 hover:bg-toffee transition">
           Reorder
         </button>
       </div>
@@ -1155,8 +1240,8 @@ function switchPosSubTab(tab) {
   document.querySelectorAll(".pos-subtab-btn").forEach((btn) => {
     const active = btn.dataset.postab === tab;
     btn.className = active
-      ? "pos-subtab-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho transition"
-      : "pos-subtab-btn px-4 py-2 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition";
+      ? "pos-subtab-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho transition"
+      : "pos-subtab-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition";
   });
 
   if (tab === "history") renderPosTransactionHistory();
@@ -1217,16 +1302,16 @@ function renderKitchenPosBoard() {
     ];
 
     col.innerHTML = orders.map((o) => `
-      <div class="p-4 rounded-2xl bg-linho/70 border border-espresso/10 space-y-2.5 shadow-sm">
+      <div class="p-4 rounded-2xl bg-linho/75 border border-espresso/10 space-y-2.5 shadow-sm tabular-nums animate-fade-in">
         <div class="flex items-center justify-between">
           <span class="font-display font-bold text-base text-espresso">${o.id}</span>
-          <span class="text-[10px] font-bold bg-white/80 text-espresso px-2.5 py-0.5 rounded-full border border-espresso/10">${o.pickup_info}</span>
+          <span class="text-[10px] font-bold bg-white/85 text-espresso px-2.5 py-0.5 rounded-full border border-espresso/10">${o.pickup_info}</span>
         </div>
         <p class="text-xs font-bold text-toffee">${o.customer_name} • ${o.payment_method}</p>
-        <p class="text-xs text-espresso/85 bg-white/80 p-2.5 rounded-xl border border-espresso/10">${o.items_summary}</p>
+        <p class="text-xs text-espresso/85 bg-white/85 p-2.5 rounded-xl border border-espresso/10">${o.items_summary}</p>
         <div class="flex items-center justify-between pt-1">
           <span class="text-xs font-extrabold text-espresso">${o.total === 0 ? "FREE (10 Stamps)" : formatRp(o.total)}</span>
-          <button onclick="advanceKitchenTicket('${o.id}')" class="px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold hover:bg-toffee transition">
+          <button onclick="advanceKitchenTicket('${o.id}')" class="btn-tactile px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold hover:bg-toffee transition">
             ${btnLabels[stageNum]}
           </button>
         </div>
@@ -1256,7 +1341,7 @@ function renderPosTransactionHistory() {
     const dt = o.created_at ? new Date(o.created_at).toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) : "-";
     const isCompleted = o.status === "completed";
     return `
-      <tr class="hover:bg-white/50">
+      <tr class="hover:bg-white/60 transition">
         <td class="py-2.5 px-3 font-extrabold text-espresso">${o.id}</td>
         <td class="py-2.5 px-3 text-espresso/75">${dt}</td>
         <td class="py-2.5 px-3 font-bold text-espresso">${o.customer_name}</td>
@@ -1322,15 +1407,15 @@ function renderPosStockManager() {
   grid.innerHTML = filtered.map((m) => {
     const isSoldOut = appState.soldOutIds.has(m.id);
     return `
-      <div class="p-3.5 rounded-2xl border ${isSoldOut ? "border-cereja/30 bg-cereja/5" : "border-espresso/10 bg-linho/50"} flex items-center justify-between gap-3">
+      <div class="p-3.5 rounded-2xl border ${isSoldOut ? "border-cereja/30 bg-cereja/5" : "border-espresso/10 bg-linho/55"} flex items-center justify-between gap-3 tabular-nums">
         <div class="flex items-center gap-2.5 min-w-0">
-          <img src="${m.image}" alt="${m.name}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+          <img src="${m.image}" alt="${m.name}" onload="this.classList.add('img-loaded')" class="img-fade w-10 h-10 rounded-xl object-cover shrink-0" />
           <div class="truncate">
             <p class="font-bold text-xs text-espresso truncate">${m.name}</p>
             <p class="text-[10px] text-espresso/65">${m.category} • ${formatRp(m.price)}</p>
           </div>
         </div>
-        <button onclick="toggleMenuItemStock(${m.id})" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold shrink-0 transition ${
+        <button onclick="toggleMenuItemStock(${m.id})" class="btn-tactile px-3.5 py-1.5 rounded-full text-[11px] font-semibold shrink-0 transition ${
           isSoldOut ? "bg-cereja text-white shadow-sm" : "bg-espresso text-linho"
         }">
           ${isSoldOut ? "Sold Out" : "Available"}
@@ -1405,19 +1490,26 @@ async function createWalkInPosOrder() {
 // =========================================================================
 // GLOBAL TOAST & INIT
 // =========================================================================
+let toastTimeout = null;
 function showToast(msg) {
   const toast = document.getElementById("global-toast");
   toast.textContent = msg;
   toast.classList.remove("hidden");
-  setTimeout(() => toast.classList.add("hidden"), 2800);
+  toast.classList.remove("animate-toast-in");
+  void toast.offsetWidth;
+  toast.classList.add("animate-toast-in");
+
+  if (toastTimeout) clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.add("hidden"), 2800);
 }
 
-// Initial Render & Start Realtime
+// Initial Render & Start Realtime + Scroll Effects
 renderHomeBestsellers();
 renderMenuGrid();
 updateCartBadges();
 updateStampUI();
 refreshLucideIcons();
+initScrollEffects();
 initSupabaseRealtime();
 fetchMenuStock();
 fetchOrdersAndStats();
