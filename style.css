@@ -1,5 +1,14 @@
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #F4EFE6;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(230, 213, 184, 0.45) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(124, 84, 62, 0.14) 0px, transparent 55%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -13,12 +22,13 @@ body {
 
 /* Active Customer Navigation Tab */
 .active-cust-nav {
-  background-color: #442d1d !important;
-  color: #f9eed9 !important;
+  background-color: #3B261D !important;
+  color: #F4EFE6 !important;
 }
 
 /* Active Quick Filter Chip */
 .active-qf {
-  background-color: #442d1d;
-  color: #f9eed9;
+  background-color: #3B261D;
+  color: #F4EFE6;
+  border-color: #3B261D;
 }
