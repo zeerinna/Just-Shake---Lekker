@@ -1,14 +1,31 @@
+/* =========================================================================
+   1. TYPOGRAPHY & BASE SURFACE
+   ========================================================================= */
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   background-color: #F4EFE6;
   background-image:
-    radial-gradient(at 0% 0%, rgba(230, 213, 184, 0.45) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(124, 84, 62, 0.14) 0px, transparent 55%);
+    radial-gradient(at 0% 0%, rgba(230, 213, 184, 0.50) 0px, transparent 52%),
+    radial-gradient(at 100% 100%, rgba(124, 84, 62, 0.16) 0px, transparent 58%);
   background-attachment: fixed;
 }
 
 .font-display {
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Artisanal Subtle Paper Grain Overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -20,15 +37,189 @@ body {
   scrollbar-width: none;
 }
 
-/* Active Customer Navigation Tab */
+/* =========================================================================
+   2. GLASSMORPHISM CARDS & SHIMMER RIM
+   ========================================================================= */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(59, 38, 29, 0.09);
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px -6px rgba(59, 38, 29, 0.06);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.28s ease,
+              border-color 0.28s ease;
+}
+
+.glass-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.glass-shimmer:hover::after {
+  left: 140%;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(124, 84, 62, 0.32);
+  box-shadow: 0 16px 32px -10px rgba(59, 38, 29, 0.14);
+}
+
+/* =========================================================================
+   3. TACTILE PRESS & NAVIGATION STATES
+   ========================================================================= */
+.btn-tactile {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              box-shadow 0.22s ease,
+              opacity 0.2s ease;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
 .active-cust-nav {
   background-color: #3B261D !important;
   color: #F4EFE6 !important;
+  box-shadow: 0 4px 12px rgba(59, 38, 29, 0.18);
 }
 
-/* Active Quick Filter Chip */
 .active-qf {
   background-color: #3B261D;
   color: #F4EFE6;
   border-color: #3B261D;
+}
+
+/* Sticky Header Scroll Elevation */
+.header-scrolled {
+  box-shadow: 0 10px 28px -8px rgba(59, 38, 29, 0.12);
+  background-color: rgba(244, 239, 230, 0.94);
+}
+
+/* =========================================================================
+   4. SCROLL REVEAL, STAGGERED CARDS & MODAL ANIMATIONS
+   ========================================================================= */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes cardStaggerUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-stagger {
+  opacity: 0;
+  animation: cardStaggerUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-enter {
+  animation: sectionEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cartPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.cart-pulse {
+  animation: cartPulse 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth Image Fade-In */
+.img-fade {
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-fade.img-loaded {
+  opacity: 1;
 }
