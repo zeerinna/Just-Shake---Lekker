@@ -6,51 +6,366 @@ const SUPABASE_KEY = "sb_publishable_WNsF3m3wbL9wJAQP-dL0gA_Nn0GJvf4";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // =========================================================================
-// MENU DATA (35 VARIANTS WITH CURATED CAFE & FOOD PHOTOGRAPHY)
+// MENU DATA (35 VARIANTS WITH ACCURATELY MATCHED FOOD & DRINK PHOTOGRAPHY)
 // =========================================================================
 const MENU_DATA = [
   // --- LEKKER (10 VARIANTS) ---
-  { id: 1, name: "Crispy Choco Cheese Lekker", category: "Lekker", price: 12000, prepMins: 6, bestseller: true, image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=80", desc: "Ultra-crispy Dutch pancake loaded with melted chocolate and grated cheddar cheese." },
-  { id: 2, name: "Nutella Banana Crispy Lekker", category: "Lekker", price: 15000, prepMins: 7, bestseller: true, image: "https://images.unsplash.com/photo-1504113888839-1c8eb50233d3?auto=format&fit=crop&w=500&q=80", desc: "Warm crispy lekker filled with authentic Nutella spread and banana slices." },
-  { id: 9, name: "Ovomaltine Crunchy Lekker", category: "Lekker", price: 16000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=500&q=80", desc: "Crispy Dutch crepe spread with rich crunchy Swiss Ovomaltine chocolate." },
-  { id: 10, name: "Lotus Biscoff Caramel Lekker", category: "Lekker", price: 17000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80", desc: "Caramelized Lotus Biscoff spread topped with crushed speculoos biscuits." },
-  { id: 11, name: "Matcha Almond Crispy Lekker", category: "Lekker", price: 15000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1565299543923-37dd37887442?auto=format&fit=crop&w=500&q=80", desc: "Fragrant Kyoto matcha glaze sprinkled with roasted sliced almonds." },
-  { id: 12, name: "Tiramisu Oreo Crumble Lekker", category: "Lekker", price: 15000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=500&q=80", desc: "Creamy coffee tiramisu glaze topped with crunchy dark Oreo crumbs." },
-  { id: 13, name: "Strawberry Cream Cheese Lekker", category: "Lekker", price: 16000, prepMins: 7, bestseller: false, image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=500&q=80", desc: "Sweet strawberry compote paired with whipped cream cheese inside a crisp shell." },
-  { id: 14, name: "Classic Sugar Butter Lekker", category: "Lekker", price: 9000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80", desc: "Traditional Dutch lekker brushed with salted butter and caramelized palm sugar." },
-  { id: 15, name: "Smoked Beef & Mayo Lekker", category: "Lekker", price: 17000, prepMins: 7, bestseller: false, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=80", desc: "Savory crispy lekker filled with sliced smoked beef, cheddar, and creamy mayo." },
-  { id: 16, name: "Tuna Melt Savory Lekker", category: "Lekker", price: 18000, prepMins: 7, bestseller: false, image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=500&q=80", desc: "Seasoned flaky tuna mixed with sweet corn, black pepper, and melted cheese." },
+  {
+    id: 1,
+    name: "Crispy Choco Cheese Lekker",
+    category: "Lekker",
+    price: 12000,
+    prepMins: 6,
+    bestseller: true,
+    image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=85",
+    desc: "Ultra-crispy Dutch pancake loaded with melted chocolate and grated cheddar cheese."
+  },
+  {
+    id: 2,
+    name: "Nutella Banana Crispy Lekker",
+    category: "Lekker",
+    price: 15000,
+    prepMins: 7,
+    bestseller: true,
+    image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=85",
+    desc: "Warm crispy lekker filled with authentic Nutella chocolate spread and fresh banana slices."
+  },
+  {
+    id: 9,
+    name: "Ovomaltine Crunchy Lekker",
+    category: "Lekker",
+    price: 16000,
+    prepMins: 6,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1504113888839-1c8eb50233d3?auto=format&fit=crop&w=600&q=85",
+    desc: "Crispy Dutch crepe spread with rich crunchy Swiss Ovomaltine chocolate malt."
+  },
+  {
+    id: 10,
+    name: "Lotus Biscoff Caramel Lekker",
+    category: "Lekker",
+    price: 17000,
+    prepMins: 6,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=85",
+    desc: "Golden crispy wafer crepe spread with caramelized Lotus Biscoff and crushed biscuits."
+  },
+  {
+    id: 11,
+    name: "Matcha Almond Crispy Lekker",
+    category: "Lekker",
+    price: 15000,
+    prepMins: 6,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=85",
+    desc: "Fragrant green Kyoto matcha glaze sprinkled with roasted sliced almonds."
+  },
+  {
+    id: 12,
+    name: "Tiramisu Oreo Crumble Lekker",
+    category: "Lekker",
+    price: 15000,
+    prepMins: 6,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=85",
+    desc: "Creamy coffee tiramisu glaze topped with crunchy dark Oreo cookie crumbs."
+  },
+  {
+    id: 13,
+    name: "Strawberry Cream Cheese Lekker",
+    category: "Lekker",
+    price: 16000,
+    prepMins: 7,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&q=85",
+    desc: "Sweet strawberry compote paired with whipped cream cheese inside a crisp golden shell."
+  },
+  {
+    id: 14,
+    name: "Classic Sugar Butter Lekker",
+    category: "Lekker",
+    price: 9000,
+    prepMins: 4,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=85",
+    desc: "Traditional Dutch lekker brushed with salted butter and caramelized palm sugar."
+  },
+  {
+    id: 15,
+    name: "Smoked Beef & Mayo Lekker",
+    category: "Lekker",
+    price: 17000,
+    prepMins: 7,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=85",
+    desc: "Savory crispy lekker filled with sliced smoked beef, cheddar cheese, and creamy mayo."
+  },
+  {
+    id: 16,
+    name: "Tuna Melt Savory Lekker",
+    category: "Lekker",
+    price: 18000,
+    prepMins: 7,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=85",
+    desc: "Seasoned flaky tuna mixed with sweet corn, black pepper, and melted mozzarella."
+  },
 
   // --- RICE BOWL & MAKANAN LAIN (8 VARIANTS) ---
-  { id: 3, name: "Chicken Teriyaki Rice Bowl", category: "Rice Bowl", price: 20000, prepMins: 8, bestseller: true, image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80", desc: "Steamed warm rice topped with juicy glazed teriyaki chicken, sesame seeds, and mayo." },
-  { id: 4, name: "Spicy Salted Egg Rice Bowl", category: "Rice Bowl", price: 22000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80", desc: "Crispy popcorn chicken coated in creamy savory salted egg sauce over fluffy rice." },
-  { id: 17, name: "Chicken Katsu Curry Rice", category: "Rice Bowl", price: 24000, prepMins: 9, bestseller: false, image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80", desc: "Golden breaded chicken katsu served with rich Japanese curry sauce and warm rice." },
-  { id: 18, name: "Beef Blackpepper Rice Bowl", category: "Rice Bowl", price: 26000, prepMins: 9, bestseller: false, image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80", desc: "Tender sliced beef stir-fried in bold blackpepper garlic sauce over steamed rice." },
-  { id: 19, name: "Chicken Sambal Matah Bowl", category: "Rice Bowl", price: 21000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80", desc: "Crispy karaage chicken topped with fresh Balinese lemongrass & chili sambal matah." },
-  { id: 20, name: "Crispy Dory Tartar Rice Bowl", category: "Rice Bowl", price: 23000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=500&q=80", desc: "Crunchy battered dory fillet drizzled with zesty homemade tartar sauce." },
-  { id: 21, name: "Korean Gochujang Chicken Bowl", category: "Rice Bowl", price: 22000, prepMins: 8, bestseller: false, image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=500&q=80", desc: "Sweet and spicy Korean glazed crispy chicken topped with toasted sesame." },
-  { id: 22, name: "Creamy Carbonara Spaghetti", category: "Rice Bowl", price: 23000, prepMins: 9, bestseller: false, image: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=500&q=80", desc: "Al dente spaghetti tossed in rich parmesan cream sauce with smoked beef bits." },
+  {
+    id: 3,
+    name: "Chicken Teriyaki Rice Bowl",
+    category: "Rice Bowl",
+    price: 20000,
+    prepMins: 8,
+    bestseller: true,
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=85",
+    desc: "Steamed warm rice topped with juicy glazed teriyaki chicken, sesame seeds, and mayo."
+  },
+  {
+    id: 4,
+    name: "Spicy Salted Egg Rice Bowl",
+    category: "Rice Bowl",
+    price: 22000,
+    prepMins: 8,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=85",
+    desc: "Crispy popcorn chicken coated in creamy savory salted egg sauce over fluffy rice."
+  },
+  {
+    id: 17,
+    name: "Chicken Katsu Curry Rice",
+    category: "Rice Bowl",
+    price: 24000,
+    prepMins: 9,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=85",
+    desc: "Golden breaded chicken katsu served with rich Japanese curry sauce and warm rice."
+  },
+  {
+    id: 18,
+    name: "Beef Blackpepper Rice Bowl",
+    category: "Rice Bowl",
+    price: 26000,
+    prepMins: 9,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=85",
+    desc: "Tender sliced beef stir-fried in bold blackpepper garlic sauce over steamed rice."
+  },
+  {
+    id: 19,
+    name: "Chicken Sambal Matah Bowl",
+    category: "Rice Bowl",
+    price: 21000,
+    prepMins: 8,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=85",
+    desc: "Crispy karaage chicken topped with fresh Balinese lemongrass & chili sambal matah."
+  },
+  {
+    id: 20,
+    name: "Crispy Dory Tartar Rice Bowl",
+    category: "Rice Bowl",
+    price: 23000,
+    prepMins: 8,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=600&q=85",
+    desc: "Crunchy battered dory fish fillet drizzled with zesty homemade tartar sauce over rice."
+  },
+  {
+    id: 21,
+    name: "Korean Gochujang Chicken Bowl",
+    category: "Rice Bowl",
+    price: 22000,
+    prepMins: 8,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=85",
+    desc: "Sweet and spicy Korean glazed crispy chicken topped with toasted sesame seeds."
+  },
+  {
+    id: 22,
+    name: "Creamy Carbonara Spaghetti",
+    category: "Rice Bowl",
+    price: 23000,
+    prepMins: 9,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=600&q=85",
+    desc: "Al dente spaghetti tossed in rich parmesan cream sauce with smoked beef bits."
+  },
 
   // --- SNACKS (7 VARIANTS) ---
-  { id: 5, name: "Crispy Fried Banana (Pisang Goreng)", category: "Snacks", price: 13000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=500&q=80", desc: "Golden crunchy fried bananas drizzled with sweet condensed milk and palm sugar." },
-  { id: 6, name: "Garlic Herb French Fries", category: "Snacks", price: 14000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80", desc: "Crispy shoestring fries tossed in savory garlic seasoning with chili & cheese dip." },
-  { id: 23, name: "Cireng Bumbu Rujak", category: "Snacks", price: 12000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80", desc: "Crispy chewy tapioca fritters served with sweet & spicy palm sugar tamarind dip." },
-  { id: 24, name: "Cheesy Chicken Popcorn", category: "Snacks", price: 16000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80", desc: "Bite-sized crunchy chicken tenders drizzled with warm cheddar cheese sauce." },
-  { id: 25, name: "Crispy Onion Rings", category: "Snacks", price: 14000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=500&q=80", desc: "Thick-cut sweet onion rings coated in golden seasoned batter with BBQ dip." },
-  { id: 26, name: "Choco Melted Toast (Roti Bakar)", category: "Snacks", price: 14000, prepMins: 6, bestseller: false, image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=500&q=80", desc: "Buttery toasted brioche filled with rich chocolate sprinkles and grated cheese." },
-  { id: 27, name: "Tahu Cabe Garam (Crispy Tofu)", category: "Snacks", price: 13000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=500&q=80", desc: "Crispy golden tofu cubes wok-tossed with garlic, scallions, and bird's eye chili." },
+  {
+    id: 5,
+    name: "Crispy Fried Banana (Pisang Goreng)",
+    category: "Snacks",
+    price: 13000,
+    prepMins: 5,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=600&q=85",
+    desc: "Golden crunchy fried bananas drizzled with sweet condensed milk and palm sugar."
+  },
+  {
+    id: 6,
+    name: "Garlic Herb French Fries",
+    category: "Snacks",
+    price: 14000,
+    prepMins: 5,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=85",
+    desc: "Crispy shoestring french fries tossed in savory garlic herb seasoning with dip."
+  },
+  {
+    id: 23,
+    name: "Cireng Bumbu Rujak",
+    category: "Snacks",
+    price: 12000,
+    prepMins: 5,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=85",
+    desc: "Crispy chewy tapioca fritters served with sweet & spicy palm sugar tamarind dip."
+  },
+  {
+    id: 24,
+    name: "Cheesy Chicken Popcorn",
+    category: "Snacks",
+    price: 16000,
+    prepMins: 6,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=85",
+    desc: "Bite-sized golden crunchy chicken popcorn drizzled with warm cheddar cheese sauce."
+  },
+  {
+    id: 25,
+    name: "Crispy Onion Rings",
+    category: "Snacks",
+    price: 14000,
+    prepMins: 5,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=600&q=85",
+    desc: "Thick-cut sweet onion rings coated in golden seasoned batter with smoky BBQ dip."
+  },
+  {
+    id: 26,
+    name: "Choco Melted Toast (Roti Bakar)",
+    category: "Snacks",
+    price: 14000,
+    prepMins: 6,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=85",
+    desc: "Buttery toasted thick brioche filled with rich melted chocolate and grated cheese."
+  },
+  {
+    id: 27,
+    name: "Tahu Cabe Garam (Crispy Tofu)",
+    category: "Snacks",
+    price: 13000,
+    prepMins: 5,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=85",
+    desc: "Crispy golden tofu cubes wok-tossed with garlic, scallions, and bird's eye chili."
+  },
 
   // --- DRINKS (10 VARIANTS) ---
-  { id: 7, name: "Iced Kopi Susu Jababeka", category: "Drinks", price: 15000, prepMins: 4, bestseller: true, image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80", desc: "House-blend espresso shaken with creamy fresh milk and organic palm sugar." },
-  { id: 8, name: "Signature Choco Shake", category: "Drinks", price: 16000, prepMins: 4, bestseller: true, image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80", desc: "Rich Belgian cocoa milkshake blended smooth and topped with whipped cream." },
-  { id: 28, name: "Caramel Macchiato Iced", category: "Drinks", price: 18000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=500&q=80", desc: "Fresh espresso layered over cold vanilla milk and finished with buttery caramel drizzle." },
-  { id: 29, name: "Matcha Cream Latte", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=500&q=80", desc: "Earthy Uji matcha whisked with creamy fresh milk over ice." },
-  { id: 30, name: "Oreo Vanilla Milkshake", category: "Drinks", price: 18000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80", desc: "Creamy vanilla ice cream shake blended with crunchy Oreo cookies." },
-  { id: 31, name: "Strawberry Smoothie Shake", category: "Drinks", price: 18000, prepMins: 5, bestseller: false, image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=500&q=80", desc: "Refreshing sweet strawberry fruit shake blended with creamy milk." },
-  { id: 32, name: "Brown Sugar Boba Fresh Milk", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=500&q=80", desc: "Warm caramelized brown sugar tapioca pearls swirled in chilled fresh milk." },
-  { id: 33, name: "Iced Lychee Tea", category: "Drinks", price: 13000, prepMins: 3, bestseller: false, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=500&q=80", desc: "Fragrant jasmine black tea infused with sweet lychee syrup and whole lychee fruits." },
-  { id: 34, name: "Iced Lemon Honey Tea", category: "Drinks", price: 13000, prepMins: 3, bestseller: false, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80", desc: "Chilled brewed tea balanced with fresh squeezed lemon juice and natural honey." },
-  { id: 35, name: "Taro Velvet Milkshake", category: "Drinks", price: 17000, prepMins: 4, bestseller: false, image: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=500&q=80", desc: "Sweet nutty purple taro blended creamy and smooth over ice." }
+  {
+    id: 7,
+    name: "Iced Kopi Susu Jababeka",
+    category: "Drinks",
+    price: 15000,
+    prepMins: 4,
+    bestseller: true,
+    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=85",
+    desc: "House-blend espresso shaken with creamy fresh milk and organic palm sugar."
+  },
+  {
+    id: 8,
+    name: "Signature Choco Shake",
+    category: "Drinks",
+    price: 16000,
+    prepMins: 4,
+    bestseller: true,
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=85",
+    desc: "Rich Belgian cocoa milkshake blended smooth and topped with whipped cream."
+  },
+  {
+    id: 28,
+    name: "Caramel Macchiato Iced",
+    category: "Drinks",
+    price: 18000,
+    prepMins: 4,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=85",
+    desc: "Fresh espresso layered over cold vanilla milk and finished with buttery caramel drizzle."
+  },
+  {
+    id: 29,
+    name: "Matcha Cream Latte",
+    category: "Drinks",
+    price: 17000,
+    prepMins: 4,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=85",
+    desc: "Earthy Uji green matcha whisked with creamy fresh milk over crystal ice."
+  },
+  {
+    id: 30,
+    name: "Oreo Vanilla Milkshake",
+    category: "Drinks",
+    price: 18000,
+    prepMins: 5,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=85",
+    desc: "Creamy vanilla ice cream shake blended with crunchy dark Oreo cookies."
+  },
+  {
+    id: 31,
+    name: "Strawberry Smoothie Shake",
+    category: "Drinks",
+    price: 18000,
+    prepMins: 5,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=85",
+    desc: "Refreshing sweet pink strawberry fruit shake blended with creamy milk."
+  },
+  {
+    id: 32,
+    name: "Brown Sugar Boba Fresh Milk",
+    category: "Drinks",
+    price: 17000,
+    prepMins: 4,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=85",
+    desc: "Warm caramelized brown sugar tapioca boba pearls swirled in chilled fresh milk."
+  },
+  {
+    id: 33,
+    name: "Iced Lychee Tea",
+    category: "Drinks",
+    price: 13000,
+    prepMins: 3,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=85",
+    desc: "Fragrant jasmine iced tea infused with sweet lychee syrup and whole lychee fruits."
+  },
+  {
+    id: 34,
+    name: "Iced Lemon Honey Tea",
+    category: "Drinks",
+    price: 13000,
+    prepMins: 3,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=85",
+    desc: "Chilled brewed tea balanced with fresh squeezed yellow lemon slices and natural honey."
+  },
+  {
+    id: 35,
+    name: "Taro Velvet Milkshake",
+    category: "Drinks",
+    price: 17000,
+    prepMins: 4,
+    bestseller: false,
+    image: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=85",
+    desc: "Sweet nutty purple taro blended creamy and smooth over ice."
+  }
 ];
 
 const HERO_BANNERS = [
@@ -115,7 +430,6 @@ function refreshLucideIcons() {
 let scrollRevealObserver = null;
 
 function initScrollEffects() {
-  // 1. Sticky Header Scroll Shadow
   const headerEl = document.getElementById("main-sticky-header");
   window.addEventListener(
     "scroll",
@@ -130,7 +444,6 @@ function initScrollEffects() {
     { passive: true }
   );
 
-  // 2. Intersection Observer for Fade-In Scroll Reveal
   if ("IntersectionObserver" in window) {
     scrollRevealObserver = new IntersectionObserver(
       (entries) => {
@@ -543,9 +856,9 @@ function renderHomeBestsellers() {
         style="animation-delay: ${delay}ms"
         class="card-stagger glass-card glass-shimmer ${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer glass-card-hover"} rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
         <div class="space-y-2.5">
-          <div class="w-full h-32 rounded-2xl overflow-hidden bg-linho relative">
+          <div class="w-full h-32 rounded-2xl overflow-hidden bg-espresso/5 relative">
             <img src="${item.image}" alt="${item.name}" loading="lazy" onload="this.classList.add('img-loaded')" class="img-fade w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/90 backdrop-blur-sm text-espresso px-2.5 py-0.5 rounded-full">
+            <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/85 backdrop-blur-md text-espresso px-2.5 py-0.5 rounded-full">
               ${item.category} • ~${item.prepMins}m
             </span>
           </div>
@@ -620,9 +933,9 @@ function renderMenuGrid() {
         style="animation-delay: ${delay}ms"
         class="card-stagger glass-card glass-shimmer ${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer glass-card-hover"} rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
         <div>
-          <div class="w-full h-36 rounded-2xl overflow-hidden bg-linho relative">
+          <div class="w-full h-36 rounded-2xl overflow-hidden bg-espresso/5 relative">
             <img src="${item.image}" alt="${item.name}" loading="lazy" onload="this.classList.add('img-loaded')" class="img-fade w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/90 backdrop-blur-sm text-espresso px-2.5 py-0.5 rounded-full">
+            <span class="absolute top-2 left-2 text-[10px] font-semibold uppercase tracking-wider bg-linho/85 backdrop-blur-md text-espresso px-2.5 py-0.5 rounded-full">
               ${item.category} • ~${item.prepMins}m
             </span>
             ${isSoldOut
@@ -808,10 +1121,10 @@ function renderCartPage() {
           <p class="text-xs text-espresso/65">${item.custom}</p>
           <p class="text-xs font-extrabold text-toffee mt-1 tabular-nums">${item.price === 0 ? "FREE (10 Stamps Reward)" : formatRp(item.price * item.qty)}</p>
         </div>
-        <div class="flex items-center gap-2.5 bg-linho/85 border border-espresso/10 px-3 py-1.5 rounded-full tabular-nums">
-          <button onclick="changeCartQty(${idx}, -1)" class="btn-tactile w-6 h-6 rounded-full bg-white font-bold text-xs">-</button>
+        <div class="flex items-center gap-2.5 bg-linho/80 border border-espresso/10 px-3 py-1.5 rounded-full tabular-nums">
+          <button onclick="changeCartQty(${idx}, -1)" class="btn-tactile w-6 h-6 rounded-full bg-white/80 font-bold text-xs">-</button>
           <span class="text-xs font-extrabold">${item.qty}</span>
-          <button onclick="changeCartQty(${idx}, 1)" class="btn-tactile w-6 h-6 rounded-full bg-white font-bold text-xs">+</button>
+          <button onclick="changeCartQty(${idx}, 1)" class="btn-tactile w-6 h-6 rounded-full bg-white/80 font-bold text-xs">+</button>
         </div>
       </div>
     `).join("");

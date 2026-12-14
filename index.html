@@ -31,7 +31,14 @@
     };
   </script>
 </head>
-<body class="bg-linho text-espresso font-sans antialiased min-h-screen flex flex-col relative selection:bg-toffee selection:text-linho">
+<body class="bg-linho text-espresso font-sans antialiased min-h-screen flex flex-col relative selection:bg-toffee selection:text-linho overflow-x-hidden">
+
+  <!-- Ambient Floating Orbs Backdrop for Real Glassmorphism Refraction -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-caramel"></div>
+    <div class="ambient-orb orb-espresso"></div>
+    <div class="ambient-orb orb-gold"></div>
+  </div>
 
   <!-- Subtle Artisanal Paper Grain Overlay -->
   <div class="paper-grain" aria-hidden="true"></div>
@@ -169,10 +176,9 @@
   <!-- ===================================================================== -->
   <div id="app-shell" class="hidden flex-1 flex flex-col relative z-10">
 
-    <!-- STICKY TOP NAVBAR (TRANSLUCENT GLASS + DYNAMIC SCROLL SHADOW) -->
-    <header id="main-sticky-header" class="sticky top-0 z-40 bg-linho/85 backdrop-blur-xl text-espresso border-b border-espresso/10 transition-shadow duration-300">
+    <!-- STICKY TOP NAVBAR -->
+    <header id="main-sticky-header" class="sticky top-0 z-40 bg-linho/70 backdrop-blur-xl text-espresso border-b border-espresso/10 transition-shadow duration-300">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <!-- Brand with Custom JS Monogram SVG Logo -->
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-espresso flex items-center justify-center text-linho shadow-sm">
             <svg viewBox="0 0 48 48" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Just Shake: Lekker Logo">
@@ -193,9 +199,8 @@
           </div>
         </div>
 
-        <!-- User Badge & Logout -->
         <div class="flex items-center gap-2.5">
-          <div class="flex items-center gap-2 bg-white/75 backdrop-blur-sm border border-espresso/10 border-t-white px-3 py-1.5 rounded-full text-xs font-semibold text-espresso shadow-2xs">
+          <div class="flex items-center gap-2 bg-white/40 backdrop-blur-md border border-white/60 px-3 py-1.5 rounded-full text-xs font-semibold text-espresso shadow-2xs">
             <span id="header-role-icon" class="w-2 h-2 rounded-full bg-toffee"></span>
             <span id="header-user-label">Hi, User</span>
           </div>
@@ -206,26 +211,26 @@
       </div>
 
       <!-- CUSTOMER SUB-NAVIGATION BAR -->
-      <nav id="customer-subnav" class="bg-white/60 backdrop-blur-md text-espresso border-t border-espresso/10 hidden md:block">
+      <nav id="customer-subnav" class="bg-white/25 backdrop-blur-md text-espresso border-t border-espresso/10 hidden md:block">
         <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-12">
           <div class="flex items-center gap-2">
             <button onclick="switchCustomerSection('home')" data-sec="home" class="cust-nav-btn btn-tactile active-cust-nav px-4 py-1.5 rounded-full text-xs font-semibold transition">
               Home
             </button>
-            <button onclick="switchCustomerSection('menu')" data-sec="menu" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition">
+            <button onclick="switchCustomerSection('menu')" data-sec="menu" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/75 hover:text-espresso transition">
               Menu
             </button>
-            <button id="nav-cart-btn" onclick="switchCustomerSection('cart')" data-sec="cart" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition flex items-center gap-1.5">
+            <button id="nav-cart-btn" onclick="switchCustomerSection('cart')" data-sec="cart" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/75 hover:text-espresso transition flex items-center gap-1.5">
               Cart <span id="header-cart-badge" class="hidden px-1.5 py-0.2 rounded-full bg-toffee text-linho text-[10px] tabular-nums">0</span>
             </button>
-            <button onclick="switchCustomerSection('status')" data-sec="status" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition flex items-center gap-1.5">
+            <button onclick="switchCustomerSection('status')" data-sec="status" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/75 hover:text-espresso transition flex items-center gap-1.5">
               Order Status <span id="header-live-dot" class="hidden w-2 h-2 rounded-full bg-cereja animate-ping"></span>
             </button>
-            <button onclick="switchCustomerSection('loyalty')" data-sec="loyalty" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition">
+            <button onclick="switchCustomerSection('loyalty')" data-sec="loyalty" class="cust-nav-btn btn-tactile px-4 py-1.5 rounded-full text-xs font-semibold text-espresso/75 hover:text-espresso transition">
               Loyalty
             </button>
           </div>
-          <button onclick="switchCustomerSection('loyalty')" class="btn-tactile flex items-center gap-1.5 text-xs font-semibold text-espresso bg-manteiga/60 border border-espresso/10 px-3.5 py-1 rounded-full hover:bg-manteiga transition tabular-nums">
+          <button onclick="switchCustomerSection('loyalty')" class="btn-tactile flex items-center gap-1.5 text-xs font-semibold text-espresso bg-white/45 border border-white/60 px-3.5 py-1 rounded-full hover:bg-white/65 transition tabular-nums">
             <i data-lucide="award" class="w-3.5 h-3.5 text-toffee"></i> <span id="header-stamp-count">0</span>/10 Stamps
           </button>
         </div>
@@ -239,7 +244,6 @@
 
       <!-- SECTION 1: HOME DASHBOARD -->
       <section id="sec-home" class="space-y-6 section-enter">
-        <!-- Hero Banner + Loyalty Card -->
         <div class="grid lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 rounded-3xl text-linho p-6 sm:p-8 shadow-lg flex flex-col justify-between relative overflow-hidden bg-cover bg-center border border-espresso/15 group"
             style="background-image: linear-gradient(95deg, rgba(38, 23, 17, 0.90) 0%, rgba(59, 38, 29, 0.72) 55%, rgba(59, 38, 29, 0.25) 100%), url('https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=1400&q=85');">
@@ -276,19 +280,19 @@
                 <span class="text-[10px] font-bold uppercase tracking-widest text-toffee">Jababeka Member Pass</span>
                 <h2 class="font-display font-bold text-xl text-espresso mt-0.5">Lekker Loyalty Club</h2>
               </div>
-              <span class="w-10 h-10 rounded-2xl bg-manteiga/60 border border-espresso/10 flex items-center justify-center text-espresso">
+              <span class="w-10 h-10 rounded-2xl bg-white/45 border border-white/60 flex items-center justify-center text-espresso">
                 <i data-lucide="award" class="w-5 h-5"></i>
               </span>
             </div>
             <div class="space-y-2">
               <div class="flex justify-between text-xs font-semibold tabular-nums">
-                <span class="text-espresso/75">Stamp Progress</span>
+                <span class="text-espresso/80">Stamp Progress</span>
                 <span class="text-toffee font-bold"><span id="home-card-stamps">0</span> / 10 Stamps</span>
               </div>
-              <div class="w-full h-2.5 rounded-full bg-espresso/10 overflow-hidden">
+              <div class="w-full h-2.5 rounded-full bg-espresso/15 overflow-hidden">
                 <div id="home-card-progress" class="h-full bg-espresso rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
-              <p class="text-[11px] text-espresso/70">Collect 10 stamps to redeem <strong>1 Free Crispy Lekker</strong>.</p>
+              <p class="text-[11px] text-espresso/75">Collect 10 stamps to redeem <strong>1 Free Crispy Lekker</strong>.</p>
             </div>
             <div class="pt-2 border-t border-espresso/10 flex items-center justify-between text-xs font-semibold text-espresso">
               <span>View Vouchers & Stamp Card</span>
@@ -298,7 +302,7 @@
         </div>
 
         <!-- Live Active Order Strip -->
-        <div id="home-active-order-strip" onclick="switchCustomerSection('status')" class="hidden cursor-pointer rounded-2xl bg-espresso/95 backdrop-blur-md text-linho p-4 shadow-md flex items-center justify-between gap-4 animate-fade-in">
+        <div id="home-active-order-strip" onclick="switchCustomerSection('status')" class="hidden cursor-pointer rounded-2xl bg-espresso/90 backdrop-blur-md text-linho p-4 shadow-md flex items-center justify-between gap-4 animate-fade-in">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-manteiga">
               <i data-lucide="clock" class="w-5 h-5"></i>
@@ -313,7 +317,7 @@
         </div>
 
         <!-- Claimable Stamp Notification Strip -->
-        <div id="home-claim-stamp-strip" onclick="switchCustomerSection('status')" class="hidden cursor-pointer rounded-2xl bg-white/85 backdrop-blur-md text-espresso border border-toffee/40 p-4 shadow-md flex items-center justify-between gap-4 animate-fade-in">
+        <div id="home-claim-stamp-strip" onclick="switchCustomerSection('status')" class="hidden cursor-pointer rounded-2xl glass-card text-espresso border-toffee/40 p-4 shadow-md flex items-center justify-between gap-4 animate-fade-in">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-manteiga text-espresso flex items-center justify-center">
               <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -330,32 +334,32 @@
         <div class="space-y-3 reveal-on-scroll">
           <h3 class="font-display font-bold text-xl text-espresso">Browse by Category</h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <button onclick="jumpToMenuCategory('Lekker')" class="glass-card glass-shimmer btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
+            <button onclick="jumpToMenuCategory('Lekker')" class="glass-card glass-shimmer glass-card-hover btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
               <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=200&q=80" alt="Crispy Lekker" onload="this.classList.add('img-loaded')" class="img-fade w-12 h-12 rounded-xl object-cover shrink-0 group-hover:scale-105 transition duration-300" />
               <div>
                 <p class="font-bold text-sm text-espresso">Crispy Lekker</p>
-                <p class="text-[11px] text-espresso/60">10 Variants</p>
+                <p class="text-[11px] text-espresso/65">10 Variants</p>
               </div>
             </button>
-            <button onclick="jumpToMenuCategory('Rice Bowl')" class="glass-card glass-shimmer btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
-              <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=200&q=80" alt="Rice Bowls" onload="this.classList.add('img-loaded')" class="img-fade w-12 h-12 rounded-xl object-cover shrink-0 group-hover:scale-105 transition duration-300" />
+            <button onclick="jumpToMenuCategory('Rice Bowl')" class="glass-card glass-shimmer glass-card-hover btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" alt="Rice Bowls" onload="this.classList.add('img-loaded')" class="img-fade w-12 h-12 rounded-xl object-cover shrink-0 group-hover:scale-105 transition duration-300" />
               <div>
                 <p class="font-bold text-sm text-espresso">Rice Bowls</p>
-                <p class="text-[11px] text-espresso/60">8 Variants</p>
+                <p class="text-[11px] text-espresso/65">8 Variants</p>
               </div>
             </button>
-            <button onclick="jumpToMenuCategory('Snacks')" class="glass-card glass-shimmer btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
+            <button onclick="jumpToMenuCategory('Snacks')" class="glass-card glass-shimmer glass-card-hover btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
               <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=200&q=80" alt="Snacks" onload="this.classList.add('img-loaded')" class="img-fade w-12 h-12 rounded-xl object-cover shrink-0 group-hover:scale-105 transition duration-300" />
               <div>
                 <p class="font-bold text-sm text-espresso">Snacks</p>
-                <p class="text-[11px] text-espresso/60">7 Variants</p>
+                <p class="text-[11px] text-espresso/65">7 Variants</p>
               </div>
             </button>
-            <button onclick="jumpToMenuCategory('Drinks')" class="glass-card glass-shimmer btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
+            <button onclick="jumpToMenuCategory('Drinks')" class="glass-card glass-shimmer glass-card-hover btn-tactile p-3 rounded-2xl flex items-center gap-3 text-left group">
               <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=80" alt="Drinks & Shakes" onload="this.classList.add('img-loaded')" class="img-fade w-12 h-12 rounded-xl object-cover shrink-0 group-hover:scale-105 transition duration-300" />
               <div>
                 <p class="font-bold text-sm text-espresso">Drinks & Shakes</p>
-                <p class="text-[11px] text-espresso/60">10 Variants</p>
+                <p class="text-[11px] text-espresso/65">10 Variants</p>
               </div>
             </button>
           </div>
@@ -376,11 +380,11 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="font-display font-bold text-2xl text-espresso">Full Menu <span class="italic font-semibold text-toffee">(35 Items)</span></h2>
-            <p class="text-xs text-espresso/70">Tap any item to customize toppings, sweetness, and ice level.</p>
+            <p class="text-xs text-espresso/75">Tap any item to customize toppings, sweetness, and ice level.</p>
           </div>
           <div class="flex items-center gap-2">
             <input id="menu-search-input" oninput="renderMenuGrid()" type="text" placeholder="Search lekker, chicken, coffee..."
-              class="w-full sm:w-64 px-4 py-2.5 rounded-full border border-espresso/15 bg-white/75 backdrop-blur-sm text-xs font-medium focus:outline-none focus:border-toffee focus:bg-white transition" />
+              class="w-full sm:w-64 px-4 py-2.5 rounded-full border border-white/60 bg-white/35 backdrop-blur-md text-xs font-medium focus:outline-none focus:border-toffee focus:bg-white/65 transition" />
             <button onclick="toggleMenuFilterPanel()" class="btn-tactile px-4 py-2.5 rounded-full bg-espresso text-linho text-xs font-semibold shrink-0 flex items-center gap-1.5">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filter
             </button>
@@ -395,7 +399,7 @@
             <button onclick="setMenuQuickFilter('budget')" data-qf="budget" class="qf-btn btn-tactile px-3.5 py-1.5 rounded-full text-xs font-semibold border border-espresso/15">Under Rp 15k</button>
             <button onclick="setMenuQuickFilter('fast')" data-qf="fast" class="qf-btn btn-tactile px-3.5 py-1.5 rounded-full text-xs font-semibold border border-espresso/15">≤ 5 Mins Prep</button>
           </div>
-          <select id="menu-sort-select" onchange="renderMenuGrid()" class="px-3.5 py-1.5 rounded-full border border-espresso/15 bg-white/85 text-xs font-semibold focus:outline-none">
+          <select id="menu-sort-select" onchange="renderMenuGrid()" class="px-3.5 py-1.5 rounded-full border border-white/60 bg-white/45 text-xs font-semibold focus:outline-none">
             <option value="default">Sort: Recommended</option>
             <option value="low-high">Price: Low to High</option>
             <option value="high-low">Price: High to Low</option>
@@ -405,10 +409,10 @@
         <!-- Category Tabs -->
         <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           <button onclick="selectMenuCategory('All')" data-cat="All" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho shrink-0">All (35)</button>
-          <button onclick="selectMenuCategory('Lekker')" data-cat="Lekker" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/75 text-espresso border border-espresso/10 shrink-0">Lekker (10)</button>
-          <button onclick="selectMenuCategory('Rice Bowl')" data-cat="Rice Bowl" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/75 text-espresso border border-espresso/10 shrink-0">Rice Bowl (8)</button>
-          <button onclick="selectMenuCategory('Snacks')" data-cat="Snacks" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/75 text-espresso border border-espresso/10 shrink-0">Snacks (7)</button>
-          <button onclick="selectMenuCategory('Drinks')" data-cat="Drinks" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/75 text-espresso border border-espresso/10 shrink-0">Drinks (10)</button>
+          <button onclick="selectMenuCategory('Lekker')" data-cat="Lekker" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/35 text-espresso border border-white/60 shrink-0">Lekker (10)</button>
+          <button onclick="selectMenuCategory('Rice Bowl')" data-cat="Rice Bowl" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/35 text-espresso border border-white/60 shrink-0">Rice Bowl (8)</button>
+          <button onclick="selectMenuCategory('Snacks')" data-cat="Snacks" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/35 text-espresso border border-white/60 shrink-0">Snacks (7)</button>
+          <button onclick="selectMenuCategory('Drinks')" data-cat="Drinks" class="menu-cat-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-white/35 text-espresso border border-white/60 shrink-0">Drinks (10)</button>
         </div>
 
         <div id="menu-catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
@@ -431,17 +435,17 @@
                   <p class="text-xs font-bold">ASAP</p>
                   <p class="text-[10px] opacity-80">Ready in ~6 mins</p>
                 </button>
-                <button id="btn-pickup-sched" onclick="setPickupType('SCHEDULED')" class="btn-tactile p-3 rounded-2xl border border-espresso/15 bg-white/60 text-espresso text-left transition">
+                <button id="btn-pickup-sched" onclick="setPickupType('SCHEDULED')" class="btn-tactile p-3 rounded-2xl border border-white/60 bg-white/35 text-espresso text-left transition">
                   <p class="text-xs font-bold">Schedule</p>
                   <p class="text-[10px] opacity-70">Pick exact time</p>
                 </button>
               </div>
               <div id="cart-slot-wrapper" class="hidden pt-2 space-y-2 animate-fade-in">
-                <input id="cart-custom-time" type="time" value="15:30" class="w-full px-3 py-2 rounded-xl border border-espresso/15 bg-white/80 text-xs font-semibold tabular-nums" />
+                <input id="cart-custom-time" type="time" value="15:30" class="w-full px-3 py-2 rounded-xl border border-white/60 bg-white/45 text-xs font-semibold tabular-nums" />
                 <div class="flex flex-wrap gap-1.5 tabular-nums">
-                  <button type="button" onclick="setQuickPickupTime('12:00')" class="btn-tactile px-2.5 py-1 rounded-full bg-linho text-[11px] font-semibold">12:00 PM</button>
-                  <button type="button" onclick="setQuickPickupTime('15:30')" class="btn-tactile px-2.5 py-1 rounded-full bg-linho text-[11px] font-semibold">03:30 PM</button>
-                  <button type="button" onclick="setQuickPickupTime('18:00')" class="btn-tactile px-2.5 py-1 rounded-full bg-linho text-[11px] font-semibold">06:00 PM</button>
+                  <button type="button" onclick="setQuickPickupTime('12:00')" class="btn-tactile px-2.5 py-1 rounded-full bg-white/45 text-[11px] font-semibold">12:00 PM</button>
+                  <button type="button" onclick="setQuickPickupTime('15:30')" class="btn-tactile px-2.5 py-1 rounded-full bg-white/45 text-[11px] font-semibold">03:30 PM</button>
+                  <button type="button" onclick="setQuickPickupTime('18:00')" class="btn-tactile px-2.5 py-1 rounded-full bg-white/45 text-[11px] font-semibold">06:00 PM</button>
                 </div>
               </div>
             </div>
@@ -449,25 +453,25 @@
             <div class="space-y-2">
               <p class="text-xs font-bold text-espresso">2. Payment Method</p>
               <div class="grid grid-cols-2 gap-2">
-                <button id="btn-pay-qris" onclick="setPaymentMethod('QRIS')" class="btn-tactile p-2.5 rounded-xl border-2 border-espresso bg-white/80 text-xs font-bold flex items-center justify-center gap-2">
+                <button id="btn-pay-qris" onclick="setPaymentMethod('QRIS')" class="btn-tactile p-2.5 rounded-xl border-2 border-espresso bg-white/50 text-xs font-bold flex items-center justify-center gap-2">
                   <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> QRIS
                 </button>
-                <button id="btn-pay-ewallet" onclick="setPaymentMethod('E-Wallet')" class="btn-tactile p-2.5 rounded-xl border border-espresso/15 bg-white/50 text-xs font-bold flex items-center justify-center gap-2">
+                <button id="btn-pay-ewallet" onclick="setPaymentMethod('E-Wallet')" class="btn-tactile p-2.5 rounded-xl border border-white/60 bg-white/30 text-xs font-bold flex items-center justify-center gap-2">
                   <i data-lucide="wallet" class="w-3.5 h-3.5"></i> E-Wallet
                 </button>
               </div>
             </div>
 
-            <div class="p-3 rounded-2xl bg-manteiga/40 border border-espresso/10 flex items-center justify-between">
+            <div class="p-3 rounded-2xl bg-white/35 border border-white/60 flex items-center justify-between">
               <div>
                 <p id="checkout-voucher-name" class="text-xs font-bold text-espresso">No Voucher</p>
-                <p id="checkout-voucher-desc" class="text-[10px] text-espresso/70">Claim in Loyalty tab</p>
+                <p id="checkout-voucher-desc" class="text-[10px] text-espresso/75">Claim in Loyalty tab</p>
               </div>
               <button onclick="switchCustomerSection('loyalty')" class="text-xs font-bold text-toffee underline">Vouchers</button>
             </div>
 
             <div class="border-t border-espresso/10 pt-3 space-y-1.5 text-xs tabular-nums">
-              <div class="flex justify-between text-espresso/75">
+              <div class="flex justify-between text-espresso/80">
                 <span>Subtotal</span>
                 <span id="checkout-subtotal" class="font-bold">Rp 0</span>
               </div>
@@ -492,19 +496,17 @@
       <section id="sec-status" class="hidden space-y-5 section-enter">
         <h2 class="font-display font-bold text-2xl text-espresso">Order Status & Pickup Pass</h2>
 
-        <!-- Empty State -->
         <div id="cust-status-empty" class="glass-card rounded-3xl p-10 text-center space-y-3">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-manteiga/50 flex items-center justify-center text-espresso">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-white/45 border border-white/60 flex items-center justify-center text-espresso">
             <i data-lucide="receipt" class="w-6 h-6"></i>
           </div>
           <h3 class="font-display font-bold text-lg text-espresso">No Active Orders Right Now</h3>
-          <p class="text-xs text-espresso/70 max-w-md mx-auto">Place a pre-order from the Menu, show your QR Pass to Admin at pickup, and collect +1 Loyalty Stamp.</p>
+          <p class="text-xs text-espresso/75 max-w-md mx-auto">Place a pre-order from the Menu, show your QR Pass to Admin at pickup, and collect +1 Loyalty Stamp.</p>
           <button onclick="switchCustomerSection('menu')" class="btn-tactile px-6 py-2.5 rounded-full bg-espresso text-linho text-xs font-semibold hover:bg-toffee transition">
             Browse Menu →
           </button>
         </div>
 
-        <!-- Active / Pending Stamp Claim Order Card -->
         <div id="cust-status-active" class="hidden grid lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 glass-card rounded-3xl p-6 space-y-5">
             <div class="flex items-center justify-between border-b border-espresso/10 pb-3">
@@ -519,21 +521,20 @@
               <div id="tracker-step-0" class="p-3.5 rounded-2xl bg-espresso text-linho text-center transition-all duration-300">
                 <p class="text-xs font-bold">1. Accepted</p>
               </div>
-              <div id="tracker-step-1" class="p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center transition-all duration-300">
+              <div id="tracker-step-1" class="p-3.5 rounded-2xl bg-white/35 text-espresso/45 text-center transition-all duration-300">
                 <p class="text-xs font-bold">2. Preparing</p>
               </div>
-              <div id="tracker-step-2" class="p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center transition-all duration-300">
+              <div id="tracker-step-2" class="p-3.5 rounded-2xl bg-white/35 text-espresso/45 text-center transition-all duration-300">
                 <p class="text-xs font-bold">3. Ready</p>
               </div>
             </div>
 
-            <div id="status-banner-msg" class="p-4 rounded-2xl bg-linho/80 border border-espresso/10 text-xs font-semibold text-espresso">
+            <div id="status-banner-msg" class="p-4 rounded-2xl bg-white/40 border border-white/60 text-xs font-semibold text-espresso">
               Order received. Kitchen will prepare shortly.
             </div>
           </div>
 
-          <!-- Digital Pickup QR Pass + Collect Stamp Button -->
-          <div class="bg-espresso/95 backdrop-blur-md text-linho rounded-3xl p-6 shadow-lg flex flex-col justify-between items-center text-center space-y-4">
+          <div class="bg-espresso/90 backdrop-blur-md text-linho rounded-3xl p-6 shadow-lg flex flex-col justify-between items-center text-center space-y-4">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-widest text-manteiga">Counter Pickup Pass</span>
               <h4 id="pass-order-id" class="font-display font-bold text-2xl mt-0.5 tabular-nums">#JSX-000</h4>
@@ -569,8 +570,7 @@
       <!-- SECTION 5: LOYALTY STAMPS, VOUCHERS & ORDER HISTORY -->
       <section id="sec-loyalty" class="hidden space-y-6 section-enter">
         <div class="grid lg:grid-cols-3 gap-6">
-          <!-- 10-Stamp Card -->
-          <div class="bg-espresso/95 backdrop-blur-md text-linho rounded-3xl p-6 shadow-lg space-y-4">
+          <div class="bg-espresso/90 backdrop-blur-md text-linho rounded-3xl p-6 shadow-lg space-y-4">
             <div class="flex items-center justify-between">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-manteiga">10 Stamps = 1 Free Crispy Lekker</span>
@@ -584,13 +584,11 @@
             <div id="loyalty-stamps-grid" class="grid grid-cols-5 gap-2.5 pt-2 tabular-nums"></div>
           </div>
 
-          <!-- Vouchers -->
           <div class="glass-card rounded-3xl p-6 space-y-4">
             <h3 class="font-display font-bold text-lg text-espresso">Available Vouchers</h3>
             <div id="loyalty-vouchers-list" class="space-y-3"></div>
           </div>
 
-          <!-- Past Orders & 1-Click Reorder -->
           <div class="glass-card rounded-3xl p-6 space-y-4">
             <h3 class="font-display font-bold text-lg text-espresso">Past Orders & Reorder</h3>
             <div id="loyalty-history-list" class="space-y-3"></div>
@@ -605,24 +603,23 @@
     <!-- ===================================================================== -->
     <main id="workspace-pos" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 section-enter">
 
-      <!-- Top Summary KPIs -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
         <div class="glass-card rounded-2xl p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-espresso/60">Active Orders</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-espresso/65">Active Orders</p>
           <p id="pos-stat-active" class="font-sans font-extrabold text-2xl text-cereja mt-1">0</p>
-          <p class="text-[11px] text-espresso/65 mt-0.5">In kitchen queue</p>
+          <p class="text-[11px] text-espresso/70 mt-0.5">In kitchen queue</p>
         </div>
         <div class="glass-card rounded-2xl p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-espresso/60">Completed Today</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-espresso/65">Completed Today</p>
           <p id="pos-stat-completed" class="font-sans font-extrabold text-2xl text-espresso mt-1">24</p>
-          <p class="text-[11px] text-green-700 font-semibold mt-0.5">Orders fulfilled</p>
+          <p class="text-[11px] text-green-800 font-semibold mt-0.5">Orders fulfilled</p>
         </div>
         <div class="glass-card rounded-2xl p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-espresso/60">Today's Revenue</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-espresso/65">Today's Revenue</p>
           <p id="pos-stat-revenue" class="font-sans font-extrabold text-2xl text-espresso mt-1">Rp 645.000</p>
-          <p class="text-[11px] text-espresso/65 mt-0.5">All payment methods</p>
+          <p class="text-[11px] text-espresso/70 mt-0.5">All payment methods</p>
         </div>
-        <div class="bg-espresso/95 backdrop-blur-md text-linho rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+        <div class="bg-espresso/90 backdrop-blur-md text-linho rounded-2xl p-4 shadow-sm flex flex-col justify-between">
           <div>
             <p class="text-[10px] font-bold uppercase tracking-wider text-manteiga">Admin POS</p>
             <p class="font-display font-bold text-base mt-0.5">Counter & Kitchen</p>
@@ -633,16 +630,15 @@
         </div>
       </div>
 
-      <!-- Admin Sub-Tabs Navigation -->
       <div class="flex flex-wrap items-center justify-between gap-3 glass-card p-2 rounded-2xl">
         <div class="flex items-center gap-2">
           <button onclick="switchPosSubTab('board')" data-postab="board" class="pos-subtab-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-linho transition">
             Kitchen Board
           </button>
-          <button onclick="switchPosSubTab('history')" data-postab="history" class="pos-subtab-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition">
+          <button onclick="switchPosSubTab('history')" data-postab="history" class="pos-subtab-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold text-espresso/75 hover:text-espresso transition">
             Transaction History
           </button>
-          <button onclick="switchPosSubTab('stock')" data-postab="stock" class="pos-subtab-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold text-espresso/70 hover:text-espresso transition">
+          <button onclick="switchPosSubTab('stock')" data-postab="stock" class="pos-subtab-btn btn-tactile px-4 py-2 rounded-full text-xs font-semibold text-espresso/75 hover:text-espresso transition">
             Menu Stock
           </button>
         </div>
@@ -651,12 +647,11 @@
         </button>
       </div>
 
-      <!-- TAB A: LIVE KITCHEN BOARD -->
       <div id="pos-tab-board" class="grid lg:grid-cols-3 gap-6">
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-espresso/10 pb-2.5">
             <h3 class="font-display font-bold text-base text-espresso">1. Incoming</h3>
-            <span id="col-count-0" class="text-xs font-bold bg-linho text-espresso px-2.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="col-count-0" class="text-xs font-bold bg-white/50 text-espresso px-2.5 py-0.5 rounded-full tabular-nums">0</span>
           </div>
           <div id="pos-col-0" class="space-y-3 min-h-[240px]"></div>
         </div>
@@ -664,7 +659,7 @@
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-espresso/10 pb-2.5">
             <h3 class="font-display font-bold text-base text-toffee">2. Preparing</h3>
-            <span id="col-count-1" class="text-xs font-bold bg-manteiga/50 text-espresso px-2.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="col-count-1" class="text-xs font-bold bg-white/50 text-espresso px-2.5 py-0.5 rounded-full tabular-nums">0</span>
           </div>
           <div id="pos-col-1" class="space-y-3 min-h-[240px]"></div>
         </div>
@@ -672,22 +667,21 @@
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-espresso/10 pb-2.5">
             <h3 class="font-display font-bold text-base text-green-800">3. Ready</h3>
-            <span id="col-count-2" class="text-xs font-bold bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="col-count-2" class="text-xs font-bold bg-white/50 text-green-800 px-2.5 py-0.5 rounded-full tabular-nums">0</span>
           </div>
           <div id="pos-col-2" class="space-y-3 min-h-[240px]"></div>
         </div>
       </div>
 
-      <!-- TAB B: TRANSACTION HISTORY & SALES REPORT -->
       <div id="pos-tab-history" class="hidden glass-card rounded-3xl p-5 space-y-4 animate-fade-in">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-espresso/10 pb-3">
           <div>
             <h3 class="font-display font-bold text-lg text-espresso">Transaction History</h3>
-            <p class="text-xs text-espresso/70">All completed & active orders recorded in database</p>
+            <p class="text-xs text-espresso/75">All completed & active orders recorded in database</p>
           </div>
           <div class="flex items-center gap-2">
             <input id="pos-history-search" oninput="renderPosTransactionHistory()" type="text" placeholder="Search Order ID or Customer..."
-              class="px-3.5 py-2 rounded-full border border-espresso/15 bg-white/80 text-xs font-medium focus:outline-none focus:border-toffee" />
+              class="px-3.5 py-2 rounded-full border border-white/60 bg-white/45 text-xs font-medium focus:outline-none focus:border-toffee" />
             <button onclick="exportSalesReportCsv()" class="btn-tactile px-4 py-2 rounded-full bg-espresso text-linho text-xs font-semibold shrink-0">
               Download CSV
             </button>
@@ -697,7 +691,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs tabular-nums">
             <thead>
-              <tr class="border-b border-espresso/15 text-espresso/70 uppercase text-[10px]">
+              <tr class="border-b border-espresso/15 text-espresso/75 uppercase text-[10px]">
                 <th class="py-2.5 px-3">Order ID</th>
                 <th class="py-2.5 px-3">Date & Time</th>
                 <th class="py-2.5 px-3">Customer</th>
@@ -712,15 +706,14 @@
         </div>
       </div>
 
-      <!-- TAB C: MENU STOCK CONTROL (SOLD OUT TOGGLE) -->
       <div id="pos-tab-stock" class="hidden glass-card rounded-3xl p-5 space-y-4 animate-fade-in">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-espresso/10 pb-3">
           <div>
             <h3 class="font-display font-bold text-lg text-espresso">Menu Stock Control</h3>
-            <p class="text-xs text-espresso/70">Toggle Sold Out to instantly disable unavailable items on Customer Menu</p>
+            <p class="text-xs text-espresso/75">Toggle Sold Out to instantly disable unavailable items on Customer Menu</p>
           </div>
           <input id="pos-stock-search" oninput="renderPosStockManager()" type="text" placeholder="Filter menu item..."
-            class="px-3.5 py-2 rounded-full border border-espresso/15 bg-white/80 text-xs font-medium focus:outline-none focus:border-toffee" />
+            class="px-3.5 py-2 rounded-full border border-white/60 bg-white/45 text-xs font-medium focus:outline-none focus:border-toffee" />
         </div>
 
         <div id="pos-stock-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -729,7 +722,7 @@
     </main>
 
     <!-- MOBILE BOTTOM NAV (CUSTOMER ONLY) -->
-    <nav id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-linho/90 backdrop-blur-xl border-t border-espresso/10 grid grid-cols-5 py-2.5 text-[11px] font-semibold">
+    <nav id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-linho/80 backdrop-blur-xl border-t border-espresso/10 grid grid-cols-5 py-2.5 text-[11px] font-semibold">
       <button onclick="switchCustomerSection('home')" data-sec="home" class="cust-nav-btn flex flex-col items-center gap-1 text-espresso">
         <i data-lucide="home" class="w-4 h-4"></i><span>Home</span>
       </button>
@@ -747,67 +740,65 @@
       </button>
     </nav>
 
-    <footer class="bg-white/50 backdrop-blur-sm border-t border-espresso/10 py-4 text-center text-xs text-espresso/65 mt-auto">
+    <footer class="bg-white/25 backdrop-blur-md border-t border-espresso/10 py-4 text-center text-xs text-espresso/70 mt-auto">
       Just Shake: Lekker – New Beverly Hills Jababeka, Cikarang • Designed by President University
     </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: CUSTOMIZE PRODUCT MODAL (TRANSLUCENT GLASS + SCALE IN)       -->
+  <!-- MODAL 1: CUSTOMIZE PRODUCT MODAL                                      -->
   <!-- ===================================================================== -->
-  <div id="item-modal" class="hidden fixed inset-0 z-50 bg-espresso/50 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity">
-    <div class="bg-linho/95 backdrop-blur-xl border border-white/70 border-t-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal-in">
+  <div id="item-modal" class="hidden fixed inset-0 z-50 bg-espresso/45 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity">
+    <div class="bg-linho/85 backdrop-blur-2xl border border-white/75 border-t-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal-in">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img id="m-img" src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=200&q=80" alt="Menu Item" class="w-16 h-16 rounded-2xl object-cover border border-espresso/10 shrink-0 shadow-xs" />
+          <img id="m-img" src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=200&q=80" alt="Menu Item" class="w-16 h-16 rounded-2xl object-cover border border-white/60 shrink-0 shadow-xs" />
           <div>
             <span id="m-cat" class="text-[10px] font-bold uppercase tracking-wider text-toffee">Lekker</span>
             <h3 id="m-name" class="font-display font-bold text-lg text-espresso leading-snug">Item Name</h3>
             <p id="m-price" class="text-sm font-extrabold text-toffee tabular-nums">Rp 15.000</p>
           </div>
         </div>
-        <button onclick="closeItemModal()" class="btn-tactile w-8 h-8 rounded-full bg-white/80 text-espresso font-bold hover:bg-white transition">✕</button>
+        <button onclick="closeItemModal()" class="btn-tactile w-8 h-8 rounded-full bg-white/55 text-espresso font-bold hover:bg-white transition">✕</button>
       </div>
-      <p id="m-desc" class="text-xs text-espresso/75 leading-relaxed"></p>
+      <p id="m-desc" class="text-xs text-espresso/80 leading-relaxed"></p>
 
-      <!-- Food Extra Toppings -->
       <div id="m-food-box" class="space-y-2">
         <p class="text-xs font-bold text-espresso">Extra Toppings (Optional)</p>
-        <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/75 border border-espresso/10 text-xs font-semibold cursor-pointer hover:bg-white transition">
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/45 border border-white/60 text-xs font-semibold cursor-pointer hover:bg-white/70 transition">
           <span><input type="checkbox" value="Extra Melted Cheese" data-extra="3000" onchange="recalcModalPrice()" class="m-topping mr-2 accent-espresso" /> Extra Melted Cheese</span>
           <span class="font-bold text-toffee tabular-nums">+Rp 3.000</span>
         </label>
-        <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/75 border border-espresso/10 text-xs font-semibold cursor-pointer hover:bg-white transition">
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/45 border border-white/60 text-xs font-semibold cursor-pointer hover:bg-white/70 transition">
           <span><input type="checkbox" value="Extra Choco Drizzle" data-extra="2000" onchange="recalcModalPrice()" class="m-topping mr-2 accent-espresso" /> Extra Choco Drizzle</span>
           <span class="font-bold text-toffee tabular-nums">+Rp 2.000</span>
         </label>
       </div>
 
-      <!-- Drink Sugar & Ice -->
       <div id="m-drink-box" class="hidden space-y-3">
         <div>
           <p class="text-xs font-bold text-espresso mb-1">Sweetness Level</p>
           <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
-            <label class="p-2 rounded-xl bg-white/75 border border-espresso/10 text-center cursor-pointer hover:bg-white transition"><input type="radio" name="m-sugar" value="Normal Sugar" checked class="mr-1 accent-espresso" /> Normal</label>
-            <label class="p-2 rounded-xl bg-white/75 border border-espresso/10 text-center cursor-pointer hover:bg-white transition"><input type="radio" name="m-sugar" value="Less Sugar" class="mr-1 accent-espresso" /> Less</label>
-            <label class="p-2 rounded-xl bg-white/75 border border-espresso/10 text-center cursor-pointer hover:bg-white transition"><input type="radio" name="m-sugar" value="No Sugar" class="mr-1 accent-espresso" /> No Sugar</label>
+            <label class="p-2 rounded-xl bg-white/45 border border-white/60 text-center cursor-pointer hover:bg-white/70 transition"><input type="radio" name="m-sugar" value="Normal Sugar" checked class="mr-1 accent-espresso" /> Normal</label>
+            <label class="p-2 rounded-xl bg-white/45 border border-white/60 text-center cursor-pointer hover:bg-white/70 transition"><input type="radio" name="m-sugar" value="Less Sugar" class="mr-1 accent-espresso" /> Less</label>
+            <label class="p-2 rounded-xl bg-white/45 border border-white/60 text-center cursor-pointer hover:bg-white/70 transition"><input type="radio" name="m-sugar" value="No Sugar" class="mr-1 accent-espresso" /> No Sugar</label>
           </div>
         </div>
         <div>
           <p class="text-xs font-bold text-espresso mb-1">Ice Level</p>
           <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
-            <label class="p-2 rounded-xl bg-white/75 border border-espresso/10 text-center cursor-pointer hover:bg-white transition"><input type="radio" name="m-ice" value="Normal Ice" checked class="mr-1 accent-espresso" /> Normal</label>
-            <label class="p-2 rounded-xl bg-white/75 border border-espresso/10 text-center cursor-pointer hover:bg-white transition"><input type="radio" name="m-ice" value="Less Ice" class="mr-1 accent-espresso" /> Less</label>
-            <label class="p-2 rounded-xl bg-white/75 border border-espresso/10 text-center cursor-pointer hover:bg-white transition"><input type="radio" name="m-ice" value="No Ice" class="mr-1 accent-espresso" /> No Ice</label>
+            <label class="p-2 rounded-xl bg-white/45 border border-white/60 text-center cursor-pointer hover:bg-white/70 transition"><input type="radio" name="m-ice" value="Normal Ice" checked class="mr-1 accent-espresso" /> Normal</label>
+            <label class="p-2 rounded-xl bg-white/45 border border-white/60 text-center cursor-pointer hover:bg-white/70 transition"><input type="radio" name="m-ice" value="Less Ice" class="mr-1 accent-espresso" /> Less</label>
+            <label class="p-2 rounded-xl bg-white/45 border border-white/60 text-center cursor-pointer hover:bg-white/70 transition"><input type="radio" name="m-ice" value="No Ice" class="mr-1 accent-espresso" /> No Ice</label>
           </div>
         </div>
       </div>
 
       <div class="flex items-center justify-between pt-3 border-t border-espresso/10">
-        <div class="flex items-center gap-3 bg-white/80 border border-espresso/10 px-3 py-1.5 rounded-full tabular-nums">
-          <button onclick="adjustModalQty(-1)" class="btn-tactile w-7 h-7 rounded-full bg-linho font-bold text-sm">-</button>
+        <div class="flex items-center gap-3 bg-white/50 border border-white/60 px-3 py-1.5 rounded-full tabular-nums">
+          <button onclick="adjustModalQty(-1)" class="btn-tactile w-7 h-7 rounded-full bg-white/75 font-bold text-sm">-</button>
           <span id="m-qty" class="font-extrabold text-sm">1</span>
-          <button onclick="adjustModalQty(1)" class="btn-tactile w-7 h-7 rounded-full bg-linho font-bold text-sm">+</button>
+          <button onclick="adjustModalQty(1)" class="btn-tactile w-7 h-7 rounded-full bg-white/75 font-bold text-sm">+</button>
         </div>
         <button onclick="addModalItemToCart()" class="btn-tactile px-6 py-3 rounded-full bg-espresso text-linho font-semibold text-sm shadow-md hover:bg-toffee transition tabular-nums">
           Add • <span id="m-total">Rp 15.000</span>
@@ -819,24 +810,24 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: POS WALK-IN ORDER MODAL (ADMIN ONLY)                         -->
   <!-- ===================================================================== -->
-  <div id="walkin-pos-modal" class="hidden fixed inset-0 z-50 bg-espresso/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-linho/95 backdrop-blur-xl border border-white/70 border-t-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal-in">
+  <div id="walkin-pos-modal" class="hidden fixed inset-0 z-50 bg-espresso/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-linho/85 backdrop-blur-2xl border border-white/75 border-t-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal-in">
       <div class="flex items-center justify-between">
         <h3 class="font-display font-bold text-lg text-espresso">Record Walk-In Counter Order</h3>
-        <button onclick="closeWalkInPosModal()" class="btn-tactile w-8 h-8 rounded-full bg-white/80 font-bold">✕</button>
+        <button onclick="closeWalkInPosModal()" class="btn-tactile w-8 h-8 rounded-full bg-white/55 font-bold">✕</button>
       </div>
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-espresso mb-1">Customer Label</label>
-          <input id="pos-walkin-name" type="text" value="Walk-In Student" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-white/80 text-xs font-semibold" />
+          <input id="pos-walkin-name" type="text" value="Walk-In Student" class="w-full px-3.5 py-2.5 rounded-xl border border-white/60 bg-white/50 text-xs font-semibold" />
         </div>
         <div>
           <label class="block text-xs font-bold text-espresso mb-1">Select Item</label>
-          <select id="pos-walkin-item" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-white/80 text-xs font-semibold"></select>
+          <select id="pos-walkin-item" class="w-full px-3.5 py-2.5 rounded-xl border border-white/60 bg-white/50 text-xs font-semibold"></select>
         </div>
         <div>
           <label class="block text-xs font-bold text-espresso mb-1">Payment Method</label>
-          <select id="pos-walkin-pay" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-white/80 text-xs font-semibold">
+          <select id="pos-walkin-pay" class="w-full px-3.5 py-2.5 rounded-xl border border-white/60 bg-white/50 text-xs font-semibold">
             <option value="Cash">Cash</option>
             <option value="QRIS">QRIS</option>
           </select>
