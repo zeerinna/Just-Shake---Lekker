@@ -413,7 +413,10 @@ let appState = {
   allOrdersHistory: [],
   pastOrders: [],
   modalItem: null,
-  modalQty: 1
+  modalQty: 1,
+  isStockLoading: true,
+  justCollectedStampIndex: null,
+  lastTicketStageMap: {}
 };
 
 const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -431,15 +434,25 @@ let scrollRevealObserver = null;
 
 function initScrollEffects() {
   const headerEl = document.getElementById("main-sticky-header");
+  const heroBgEl = document.getElementById("hero-bg-parallax");
+  let scrollRafPending = false;
+
   window.addEventListener(
     "scroll",
     () => {
-      if (!headerEl) return;
-      if (window.scrollY > 12) {
-        headerEl.classList.add("header-scrolled");
-      } else {
-        headerEl.classList.remove("header-scrolled");
-      }
+      if (scrollRafPending) return;
+      scrollRafPending = true;
+      requestAnimationFrame(() => {
+        scrollRafPending = false;
+        const y = window.scrollY;
+        if (headerEl) {
+          headerEl.classList.toggle("header-scrolled", y > 12);
+        }
+        if (heroBgEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const offset = Math.max(0, Math.min(44, y * 0.14));
+          heroBgEl.style.setProperty("--hero-parallax-y", `${offset.toFixed(1)}px`);
+        }
+      });
     },
     { passive: true }
   );
@@ -474,18 +487,24 @@ function observeScrollElements() {
 // SUPABASE DATA SYNC & REALTIME SUBSCRIPTION
 // =========================================================================
 async function fetchMenuStock() {
-  const { data } = await supabaseClient.from("menu_stock").select("*");
-  if (data) {
-    const soldSet = new Set();
-    data.forEach((row) => {
-      if (row.is_sold_out) soldSet.add(Number(row.menu_id));
-    });
-    appState.soldOutIds = soldSet;
-  }
-  renderHomeBestsellers();
-  renderMenuGrid();
-  if (appState.currentUserRole === "seller") {
-    renderPosStockManager();
+  try {
+    const { data } = await supabaseClient.from("menu_stock").select("*");
+    if (data) {
+      const soldSet = new Set();
+      data.forEach((row) => {
+        if (row.is_sold_out) soldSet.add(Number(row.menu_id));
+      });
+      appState.soldOutIds = soldSet;
+    }
+  } catch (err) {
+    console.warn("Menu stock fetch fallback:", err);
+  } finally {
+    appState.isStockLoading = false;
+    renderHomeBestsellers();
+    renderMenuGrid();
+    if (appState.currentUserRole === "seller") {
+      renderPosStockManager();
+    }
   }
 }
 
@@ -788,6 +807,7 @@ async function logoutUser() {
 // =========================================================================
 function switchCustomerSection(sec) {
   appState.customerSection = sec;
+  MotionUI.resetDolly(true);
   ["home", "menu", "cart", "status", "loyalty"].forEach((s) => {
     const el = document.getElementById(`sec-${s}`);
     if (s === sec) {
@@ -805,6 +825,8 @@ function switchCustomerSection(sec) {
     btn.classList.toggle("active-cust-nav", active);
     btn.classList.toggle("text-espresso/70", !active);
   });
+
+  requestAnimationFrame(() => MotionUI.updateSubnavPill(sec));
 
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (sec === "home") observeScrollElements();
@@ -824,18 +846,26 @@ function switchCustomerSection(sec) {
 // =========================================================================
 // HOME SECTION
 // =========================================================================
+let heroBannerTimer = null;
 function cycleHeroBanner() {
   const titleEl = document.getElementById("hero-banner-title");
   const descEl = document.getElementById("hero-banner-desc");
+  if (!titleEl || !descEl) return;
 
-  titleEl.style.opacity = "0";
+  if (heroBannerTimer) clearTimeout(heroBannerTimer);
+
+  titleEl.classList.remove("hero-kinetic-in");
+  titleEl.classList.add("hero-kinetic-out");
   descEl.style.opacity = "0";
 
-  setTimeout(() => {
+  heroBannerTimer = setTimeout(() => {
     appState.bannerIdx = (appState.bannerIdx + 1) % HERO_BANNERS.length;
     titleEl.innerHTML = HERO_BANNERS[appState.bannerIdx].htmlTitle;
     descEl.textContent = HERO_BANNERS[appState.bannerIdx].desc;
-    titleEl.style.opacity = "1";
+
+    titleEl.classList.remove("hero-kinetic-out");
+    void titleEl.offsetWidth;
+    titleEl.classList.add("hero-kinetic-in");
     descEl.style.opacity = "1";
   }, 180);
 }
@@ -845,16 +875,37 @@ function jumpToMenuCategory(cat) {
   selectMenuCategory(cat);
 }
 
+function renderSkeletonCards(count, imgHeightClass = "h-32") {
+  return Array.from({ length: count }).map(() => `
+    <div class="skeleton-glass-card rounded-3xl p-4 flex flex-col justify-between space-y-3" aria-hidden="true">
+      <div class="space-y-2.5">
+        <div class="skeleton-shimmer-line w-full ${imgHeightClass} rounded-2xl"></div>
+        <div class="skeleton-shimmer-line h-4 w-3/4 rounded-full"></div>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-espresso/10">
+        <div class="skeleton-shimmer-line h-4 w-20 rounded-full"></div>
+        <div class="skeleton-shimmer-line h-7 w-20 rounded-full"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
 function renderHomeBestsellers() {
   const grid = document.getElementById("home-bestseller-grid");
+  if (!grid) return;
+  if (appState.isStockLoading) {
+    grid.innerHTML = renderSkeletonCards(4, "h-32");
+    return;
+  }
   const bests = MENU_DATA.filter((m) => m.bestseller).slice(0, 4);
   grid.innerHTML = bests.map((item, idx) => {
     const isSoldOut = appState.soldOutIds.has(item.id);
     const delay = idx * 65;
     return `
       <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out.')` : `openItemModal(${item.id})`}"
+        data-dolly-modal="${isSoldOut ? "false" : "true"}"
         style="animation-delay: ${delay}ms"
-        class="card-stagger glass-card glass-shimmer ${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer glass-card-hover"} rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
+        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "dolly-card cursor-pointer glass-card-hover"} card-stagger glass-card glass-shimmer rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
         <div class="space-y-2.5">
           <div class="w-full h-32 rounded-2xl overflow-hidden bg-espresso/5 relative">
             <img src="${item.image}" alt="${item.name}" loading="lazy" onload="this.classList.add('img-loaded')" class="img-fade w-full h-full object-cover group-hover:scale-105 transition duration-300" />
@@ -867,8 +918,8 @@ function renderHomeBestsellers() {
         <div class="flex items-center justify-between pt-2 border-t border-espresso/10 tabular-nums">
           <span class="font-extrabold text-sm text-toffee">${formatRp(item.price)}</span>
           ${isSoldOut
-            ? `<span class="px-2.5 py-1 rounded-full bg-espresso/10 text-espresso text-xs font-semibold">Sold Out</span>`
-            : `<span class="btn-tactile px-3.5 py-1 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Customize</span>`
+            ? `<span class="px-2.5 py-1 rounded-full bg-cereja/15 text-cereja text-xs font-semibold">Sold Out</span>`
+            : `<span class="btn-tactile px-3.5 py-1 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-pistachio-light group-hover:text-espresso transition">+ Customize</span>`
           }
         </div>
       </div>
@@ -920,6 +971,11 @@ function renderMenuGrid() {
   if (sort === "high-low") items.sort((a, b) => b.price - a.price);
 
   const grid = document.getElementById("menu-catalog-grid");
+  if (!grid) return;
+  if (appState.isStockLoading) {
+    grid.innerHTML = renderSkeletonCards(8, "h-36");
+    return;
+  }
   if (items.length === 0) {
     grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center text-xs text-espresso/70">No items match your filter.</div>`;
     return;
@@ -930,8 +986,9 @@ function renderMenuGrid() {
     const delay = Math.min(idx * 40, 480);
     return `
       <div onclick="${isSoldOut ? `showToast('Sorry, ${item.name} is currently Sold Out.')` : `openItemModal(${item.id})`}"
+        data-dolly-modal="${isSoldOut ? "false" : "true"}"
         style="animation-delay: ${delay}ms"
-        class="card-stagger glass-card glass-shimmer ${isSoldOut ? "opacity-60 cursor-not-allowed" : "cursor-pointer glass-card-hover"} rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
+        class="${isSoldOut ? "opacity-60 cursor-not-allowed" : "dolly-card cursor-pointer glass-card-hover"} card-stagger glass-card glass-shimmer rounded-3xl p-4 flex flex-col justify-between space-y-3 group">
         <div>
           <div class="w-full h-36 rounded-2xl overflow-hidden bg-espresso/5 relative">
             <img src="${item.image}" alt="${item.name}" loading="lazy" onload="this.classList.add('img-loaded')" class="img-fade w-full h-full object-cover group-hover:scale-105 transition duration-300" />
@@ -949,8 +1006,8 @@ function renderMenuGrid() {
         <div class="flex items-center justify-between pt-2.5 border-t border-espresso/10 tabular-nums">
           <span class="font-extrabold text-sm text-toffee">${formatRp(item.price)}</span>
           ${isSoldOut
-            ? `<span class="px-3 py-1.5 rounded-full bg-espresso/10 text-espresso/60 text-xs font-semibold">Unavailable</span>`
-            : `<button class="btn-tactile px-4 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-toffee transition">+ Add</button>`
+            ? `<span class="px-3 py-1.5 rounded-full bg-cereja/15 text-cereja text-xs font-semibold">Unavailable</span>`
+            : `<button class="btn-tactile px-4 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold group-hover:bg-pistachio-light group-hover:text-espresso transition">+ Add</button>`
           }
         </div>
       </div>
@@ -983,11 +1040,13 @@ function openItemModal(id) {
   document.getElementById("m-drink-box").classList.toggle("hidden", !isDrink);
 
   recalcModalPrice();
+  MotionUI.lockDollyForModal();
   document.getElementById("item-modal").classList.remove("hidden");
 }
 
 function closeItemModal() {
   document.getElementById("item-modal").classList.add("hidden");
+  MotionUI.releaseDollyFromModal();
 }
 
 function adjustModalQty(delta) {
@@ -1004,7 +1063,8 @@ function recalcModalPrice() {
       extra += parseInt(c.dataset.extra, 10);
     });
   }
-  document.getElementById("m-total").textContent = formatRp((appState.modalItem.price + extra) * appState.modalQty);
+  const newText = formatRp((appState.modalItem.price + extra) * appState.modalQty);
+  MotionUI.animateOdometer(document.getElementById("m-total"), newText);
 }
 
 function pulseCartNavBadge() {
@@ -1015,10 +1075,20 @@ function pulseCartNavBadge() {
     void el.offsetWidth;
     el.classList.add("cart-pulse");
   });
+
+  ["header-cart-badge", "mobile-cart-badge"].forEach((badgeId) => {
+    const badge = document.getElementById(badgeId);
+    if (badge && !badge.classList.contains("hidden")) {
+      badge.classList.remove("badge-spring-pop");
+      void badge.offsetWidth;
+      badge.classList.add("badge-spring-pop");
+    }
+  });
 }
 
 function addModalItemToCart() {
   const item = appState.modalItem;
+  if (!item) return;
   let extra = 0;
   let custom = "Standard";
 
@@ -1035,17 +1105,32 @@ function addModalItemToCart() {
     if (tops.length > 0) custom = tops.join(", ");
   }
 
-  appState.cart.push({
-    menuId: item.id,
-    name: item.name,
-    qty: appState.modalQty,
-    price: item.price + extra,
-    custom
-  });
+  const unitPrice = item.price + extra;
+  const imgEl = document.getElementById("m-img");
+  const startRect = imgEl ? imgEl.getBoundingClientRect() : null;
+  const imgSrc = imgEl ? imgEl.src : item.image;
+
+  // Merge identical items (menuId + custom + price)
+  const existing = appState.cart.find(
+    (c) => c.menuId === item.id && c.custom === custom && c.price === unitPrice
+  );
+  if (existing) {
+    existing.qty += appState.modalQty;
+  } else {
+    appState.cart.push({
+      menuId: item.id,
+      name: item.name,
+      qty: appState.modalQty,
+      price: unitPrice,
+      custom
+    });
+  }
 
   updateCartBadges();
-  pulseCartNavBadge();
   closeItemModal();
+  MotionUI.flyIngredientToCart(imgSrc, startRect, () => {
+    pulseCartNavBadge();
+  });
   showToast(`Added ${appState.modalQty}x ${item.name} to cart.`);
 }
 
@@ -1054,10 +1139,32 @@ function addModalItemToCart() {
 // =========================================================================
 function updateCartBadges() {
   const count = appState.cart.reduce((acc, i) => acc + i.qty, 0);
-  const badge = document.getElementById("header-cart-badge");
-  if (badge) {
-    badge.textContent = count;
-    badge.classList.toggle("hidden", count === 0);
+  ["header-cart-badge", "mobile-cart-badge"].forEach((badgeId) => {
+    const badge = document.getElementById(badgeId);
+    if (badge) {
+      badge.textContent = count;
+      badge.classList.toggle("hidden", count === 0);
+    }
+  });
+}
+
+function removeCartItemAnimated(idx, rowEl) {
+  if (idx < 0 || idx >= appState.cart.length) return;
+  const target = rowEl || document.querySelector(`.cart-swipe-row[data-cart-idx="${idx}"]`);
+  const finishRemove = () => {
+    appState.cart.splice(idx, 1);
+    updateCartBadges();
+    renderCartPage();
+    showToast("Item removed from cart.");
+  };
+
+  if (target && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    target.style.maxHeight = `${target.offsetHeight}px`;
+    void target.offsetHeight;
+    target.classList.add("is-collapsing");
+    setTimeout(finishRemove, 250);
+  } else {
+    finishRemove();
   }
 }
 
@@ -1115,16 +1222,25 @@ function renderCartPage() {
     list.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-xs text-espresso/70">Your cart is empty. Add items from Menu.</div>`;
   } else {
     list.innerHTML = appState.cart.map((item, idx) => `
-      <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-4">
-        <div>
-          <h4 class="font-bold text-sm text-espresso">${item.name}</h4>
-          <p class="text-xs text-espresso/65">${item.custom}</p>
-          <p class="text-xs font-extrabold text-toffee mt-1 tabular-nums">${item.price === 0 ? "FREE (10 Stamps Reward)" : formatRp(item.price * item.qty)}</p>
-        </div>
-        <div class="flex items-center gap-2.5 bg-linho/80 border border-espresso/10 px-3 py-1.5 rounded-full tabular-nums">
-          <button onclick="changeCartQty(${idx}, -1)" class="btn-tactile w-6 h-6 rounded-full bg-white/80 font-bold text-xs">-</button>
-          <span class="text-xs font-extrabold">${item.qty}</span>
-          <button onclick="changeCartQty(${idx}, 1)" class="btn-tactile w-6 h-6 rounded-full bg-white/80 font-bold text-xs">+</button>
+      <div class="cart-swipe-row relative overflow-hidden rounded-2xl" data-cart-idx="${idx}">
+        <button type="button" onclick="removeCartItemAnimated(${idx}, this.closest('.cart-swipe-row'))"
+          class="cart-swipe-delete absolute inset-y-0 right-0 w-24 bg-cereja text-white text-xs font-bold flex flex-col items-center justify-center gap-1 rounded-r-2xl hover:brightness-110 transition">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span>Delete</span>
+        </button>
+        <div class="cart-swipe-content glass-card rounded-2xl p-4 flex items-center justify-between gap-4 relative z-10">
+          <div class="min-w-0">
+            <h4 class="font-bold text-sm text-espresso truncate">${item.name}</h4>
+            <p class="text-xs text-espresso/65 truncate">${item.custom}</p>
+            <p class="text-xs font-extrabold text-toffee mt-1 tabular-nums">${item.price === 0 ? "FREE (10 Stamps Reward)" : formatRp(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 bg-linho/80 border border-espresso/10 px-3 py-1.5 rounded-full tabular-nums">
+              <button onclick="changeCartQty(${idx}, -1)" class="btn-tactile w-6 h-6 rounded-full bg-white/80 font-bold text-xs">-</button>
+              <span class="text-xs font-extrabold">${item.qty}</span>
+              <button onclick="changeCartQty(${idx}, 1)" class="btn-tactile w-6 h-6 rounded-full bg-white/80 font-bold text-xs">+</button>
+            </div>
+          </div>
         </div>
       </div>
     `).join("");
@@ -1144,7 +1260,10 @@ function renderCartPage() {
 
   document.getElementById("checkout-subtotal").textContent = formatRp(subtotal);
   document.getElementById("checkout-discount").textContent = `- ${formatRp(discount)}`;
-  document.getElementById("checkout-total").textContent = formatRp(Math.max(0, subtotal - discount));
+  MotionUI.animateOdometer(
+    document.getElementById("checkout-total"),
+    formatRp(Math.max(0, subtotal - discount))
+  );
   refreshLucideIcons();
 }
 
@@ -1323,6 +1442,19 @@ function syncCustomerLiveOrderUI() {
   document.getElementById("tracker-step-1").className = order.stage >= 1 ? "p-3.5 rounded-2xl bg-toffee text-linho text-center transition-all duration-300" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center transition-all duration-300";
   document.getElementById("tracker-step-2").className = order.stage >= 2 ? "p-3.5 rounded-2xl bg-green-800 text-white text-center transition-all duration-300" : "p-3.5 rounded-2xl bg-white/60 text-espresso/45 text-center transition-all duration-300";
 
+  const stepperFill = document.getElementById("order-stepper-fill");
+  if (stepperFill) {
+    const pct = order.stage === 0 ? "33%" : order.stage === 1 ? "67%" : "100%";
+    stepperFill.style.width = pct;
+    stepperFill.classList.toggle("is-preparing", order.stage === 1 && !isVerifiedReadyToClaim);
+    stepperFill.classList.toggle("is-ready", order.stage >= 2 || isVerifiedReadyToClaim);
+  }
+
+  const qrCard = document.getElementById("counter-qr-pass-card");
+  if (qrCard) {
+    qrCard.classList.toggle("qr-holo-ready", order.stage >= 2 || isVerifiedReadyToClaim);
+  }
+
   const bannerMsgs = [
     "Order received. Kitchen will prepare shortly.",
     "Preparing your order (Est. 4 mins).",
@@ -1368,6 +1500,7 @@ async function customerCollectStamp() {
     appState.customerName
   );
   appState.stamps = updatedStamps;
+  appState.justCollectedStampIndex = updatedStamps;
 
   await fetchOrdersAndStats();
   if (appState.stamps >= 10) {
@@ -1466,13 +1599,24 @@ function reorderFromHistory(idx) {
 function renderLoyaltySection() {
   updateStampUI();
   const grid = document.getElementById("loyalty-stamps-grid");
+  const slamTarget = appState.justCollectedStampIndex;
+  appState.justCollectedStampIndex = null;
+
   let html = "";
   for (let i = 1; i <= 10; i++) {
     const filled = i <= appState.stamps;
+    const isMilestone = i === 5 || i === 10;
+    const isSlam = slamTarget === i && filled;
+    let cellClass = "bg-white/10 text-white/45 border border-dashed border-white/25";
+    if (filled && isMilestone) {
+      cellClass = "bg-pistachio-light text-espresso shadow-[0_0_14px_rgba(163,230,53,0.45)] ring-2 ring-pistachio/60 scale-100";
+    } else if (filled) {
+      cellClass = "bg-manteiga text-espresso shadow-sm scale-100";
+    } else if (isMilestone) {
+      cellClass = "bg-white/10 text-pistachio-light border border-dashed border-pistachio-light/60";
+    }
     html += `
-      <div class="aspect-square rounded-2xl flex items-center justify-center text-xs font-bold transition-all duration-300 ${
-        filled ? "bg-manteiga text-espresso shadow-sm scale-100" : "bg-white/10 text-white/45 border border-dashed border-white/25"
-      }">
+      <div data-stamp-slot="${i}" class="relative aspect-square rounded-2xl flex items-center justify-center text-xs font-bold transition-all duration-300 ${cellClass} ${isSlam ? "stamp-slam-in" : ""}">
         ${filled ? "✓" : i}
       </div>
     `;
@@ -1485,13 +1629,13 @@ function renderLoyaltySection() {
   let actionBtnHtml = "";
   if (appState.stamps >= 10) {
     actionBtnHtml = `
-      <button onclick="redeemFreeStampLekker()" class="btn-tactile col-span-5 mt-2 w-full py-3 rounded-full bg-linho text-espresso font-semibold text-xs shadow-lg hover:bg-manteiga transition">
+      <button onclick="redeemFreeStampLekker()" class="btn-tactile cta-accent-pop col-span-5 mt-2 w-full py-3 rounded-full bg-pistachio-light text-espresso font-bold text-xs shadow-lg hover:bg-pistachio transition">
         Claim Free Crispy Lekker (Rp 0) →
       </button>
     `;
   } else if (pendingClaimOrder) {
     actionBtnHtml = `
-      <button onclick="customerCollectStamp()" class="btn-tactile col-span-5 mt-2 w-full py-3 rounded-full bg-manteiga text-espresso font-semibold text-xs shadow-lg hover:bg-linho transition">
+      <button onclick="customerCollectStamp()" class="btn-tactile cta-accent-pop col-span-5 mt-2 w-full py-3 rounded-full bg-pistachio-light text-espresso font-bold text-xs shadow-lg hover:bg-pistachio transition">
         Collect +1 Stamp (Order ${pendingClaimOrder.id})
       </button>
     `;
@@ -1504,16 +1648,22 @@ function renderLoyaltySection() {
   }
 
   grid.innerHTML = html + actionBtnHtml;
+  if (slamTarget) {
+    requestAnimationFrame(() => {
+      const slotEl = grid.querySelector(`[data-stamp-slot="${slamTarget}"]`);
+      MotionUI.emitStampSparkles(slotEl);
+    });
+  }
 
   document.getElementById("loyalty-vouchers-list").innerHTML = VOUCHERS_DATA.map((v) => `
-    <div class="p-3.5 rounded-2xl bg-linho/75 border border-espresso/10 flex items-center justify-between gap-2">
+    <div class="dolly-card glass-card-hover p-3.5 rounded-2xl bg-linho/75 border border-espresso/10 flex items-center justify-between gap-2">
       <div>
         <span class="text-[10px] font-bold uppercase bg-white/85 text-toffee px-2 py-0.5 rounded-full">${v.code}</span>
         <h4 class="font-bold text-xs text-espresso mt-1">${v.title}</h4>
         <p class="text-[11px] text-espresso/65">${v.desc}</p>
       </div>
       <button onclick="claimLoyaltyVoucher('${v.id}')" class="btn-tactile px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${
-        v.claimed ? "bg-white/60 text-espresso/55" : "bg-espresso text-linho shadow-sm hover:bg-toffee"
+        v.claimed ? "bg-pistachio-light/30 text-espresso border border-pistachio/60" : "bg-espresso text-linho shadow-sm hover:bg-pistachio-light hover:text-espresso"
       }">
         ${v.claimed ? "Claimed" : "Claim"}
       </button>
@@ -1524,7 +1674,7 @@ function renderLoyaltySection() {
     document.getElementById("loyalty-history-list").innerHTML = `<p class="text-xs text-espresso/60 text-center py-4">No past orders yet.</p>`;
   } else {
     document.getElementById("loyalty-history-list").innerHTML = appState.pastOrders.map((o, idx) => `
-      <div class="p-3.5 rounded-2xl bg-linho/75 border border-espresso/10 flex items-center justify-between gap-2 tabular-nums">
+      <div class="dolly-card glass-card-hover p-3.5 rounded-2xl bg-linho/75 border border-espresso/10 flex items-center justify-between gap-2 tabular-nums">
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-xs text-espresso">${o.id}</span>
@@ -1533,7 +1683,7 @@ function renderLoyaltySection() {
           <p class="text-[11px] text-espresso/80 mt-0.5">${o.items_summary}</p>
           <p class="text-xs font-extrabold text-toffee mt-0.5">${o.total === 0 ? "FREE REWARD" : formatRp(o.total)}</p>
         </div>
-        <button onclick="reorderFromHistory(${idx})" class="btn-tactile px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold shrink-0 hover:bg-toffee transition">
+        <button onclick="reorderFromHistory(${idx})" class="btn-tactile px-3.5 py-1.5 rounded-full bg-espresso text-linho text-xs font-semibold shrink-0 hover:bg-pistachio-light hover:text-espresso transition">
           Reorder
         </button>
       </div>
@@ -1571,6 +1721,12 @@ async function advanceKitchenTicket(orderId) {
   const order = appState.liveOrders.find((o) => o.id === orderId);
   if (!order) return;
 
+  const ticketEl = document.querySelector(`[data-ticket-id="${orderId}"]`);
+  if (ticketEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    ticketEl.classList.add("pos-ticket-exit");
+    await new Promise((resolve) => setTimeout(resolve, 210));
+  }
+
   if (order.stage < 2) {
     const nextStage = order.stage + 1;
     await supabaseClient.from("orders").update({ stage: nextStage }).eq("id", orderId);
@@ -1598,6 +1754,7 @@ async function advanceKitchenTicket(orderId) {
 
 function renderKitchenPosBoard() {
   updatePosStats();
+  const nextStageMap = {};
   [0, 1, 2].forEach((stageNum) => {
     const col = document.getElementById(`pos-col-${stageNum}`);
     const orders = appState.liveOrders.filter((o) => o.stage === stageNum && o.status === "active");
@@ -1614,8 +1771,12 @@ function renderKitchenPosBoard() {
       "Verify QR & Done"
     ];
 
-    col.innerHTML = orders.map((o) => `
-      <div class="p-4 rounded-2xl bg-linho/75 border border-espresso/10 space-y-2.5 shadow-sm tabular-nums animate-fade-in">
+    col.innerHTML = orders.map((o) => {
+      nextStageMap[o.id] = stageNum;
+      const prevStage = appState.lastTicketStageMap[o.id];
+      const justMoved = prevStage !== undefined && prevStage !== stageNum;
+      return `
+      <div data-ticket-id="${o.id}" class="${justMoved ? "pos-ticket-enter" : "animate-fade-in"} p-4 rounded-2xl bg-linho/75 border border-espresso/10 space-y-2.5 shadow-sm tabular-nums">
         <div class="flex items-center justify-between">
           <span class="font-display font-bold text-base text-espresso">${o.id}</span>
           <span class="text-[10px] font-bold bg-white/85 text-espresso px-2.5 py-0.5 rounded-full border border-espresso/10">${o.pickup_info}</span>
@@ -1629,8 +1790,10 @@ function renderKitchenPosBoard() {
           </button>
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   });
+  appState.lastTicketStageMap = nextStageMap;
 }
 
 // --- TRANSACTION HISTORY & CSV EXPORT ---
@@ -1816,13 +1979,565 @@ function showToast(msg) {
   toastTimeout = setTimeout(() => toast.classList.add("hidden"), 2800);
 }
 
-// Initial Render & Start Realtime + Scroll Effects
+// =========================================================================
+// MODULAR MOTION & INTERACTION ENGINE (DOLLY ZOOM, 3D TILT, LIQUID NAV, MAGNETIC)
+// =========================================================================
+const MotionUI = (() => {
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isReducedMotion = () => reducedMotionQuery.matches;
+
+  let activeDollyCard = null;
+  let activeDollyGrid = null;
+  let dollyLockedByModal = false;
+  let dollyReleaseTimer = null;
+
+  let activeTiltCard = null;
+  let tiltRafId = null;
+
+  let activeMagBtn = null;
+  let magRafId = null;
+
+  let activeHoloCard = null;
+  let swipeState = null;
+
+  function clearStaggerLock(container) {
+    if (!container) return;
+    container.querySelectorAll(".card-stagger").forEach((el) => {
+      el.classList.remove("card-stagger");
+      el.style.opacity = "1";
+    });
+  }
+
+  function resetDolly(force = false) {
+    if (dollyReleaseTimer) {
+      clearTimeout(dollyReleaseTimer);
+      dollyReleaseTimer = null;
+    }
+    if (!force && dollyLockedByModal) return;
+    dollyLockedByModal = false;
+
+    if (activeDollyGrid) {
+      activeDollyGrid.classList.remove("has-dolly-focus");
+      activeDollyGrid.querySelectorAll(".dolly-recede, .dolly-active").forEach((el) => {
+        el.classList.remove("dolly-recede", "dolly-active");
+      });
+    }
+    if (activeDollyCard) {
+      activeDollyCard.classList.remove("dolly-active");
+    }
+    activeDollyCard = null;
+    activeDollyGrid = null;
+  }
+
+  function activateDolly(card) {
+    if (!card || isReducedMotion()) return;
+    const grid = card.closest(".dolly-grid");
+    if (!grid) return;
+
+    if (activeDollyCard && activeDollyCard !== card) {
+      resetDolly(true);
+    }
+    if (dollyReleaseTimer) {
+      clearTimeout(dollyReleaseTimer);
+      dollyReleaseTimer = null;
+    }
+
+    clearStaggerLock(grid);
+    clearTilt(card);
+
+    activeDollyCard = card;
+    activeDollyGrid = grid;
+
+    grid.classList.add("has-dolly-focus");
+    grid.querySelectorAll(".dolly-card").forEach((sibling) => {
+      if (sibling.closest(".dolly-grid") !== grid) return;
+      if (sibling === card) {
+        sibling.classList.add("dolly-active");
+        sibling.classList.remove("dolly-recede");
+      } else {
+        sibling.classList.add("dolly-recede");
+        sibling.classList.remove("dolly-active");
+      }
+    });
+
+    if (card.dataset.dollyModal !== "true") {
+      dollyReleaseTimer = setTimeout(() => resetDolly(true), 420);
+    }
+  }
+
+  function lockDollyForModal() {
+    if (dollyReleaseTimer) {
+      clearTimeout(dollyReleaseTimer);
+      dollyReleaseTimer = null;
+    }
+    dollyLockedByModal = true;
+  }
+
+  function releaseDollyFromModal() {
+    dollyLockedByModal = false;
+    resetDolly(true);
+  }
+
+  function clearTilt(card) {
+    if (!card) return;
+    card.classList.remove("is-tilting");
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
+  }
+
+  function handlePointerTilt(card, clientX, clientY) {
+    if (!card || isReducedMotion() || card.classList.contains("dolly-active") || card.classList.contains("dolly-recede")) {
+      return;
+    }
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const nx = Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1));
+    const ny = Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1));
+
+    const rotateX = (-ny * 5).toFixed(2);
+    const rotateY = (nx * 5).toFixed(2);
+
+    if (activeTiltCard && activeTiltCard !== card) {
+      clearTilt(activeTiltCard);
+    }
+    activeTiltCard = card;
+
+    if (tiltRafId) cancelAnimationFrame(tiltRafId);
+    tiltRafId = requestAnimationFrame(() => {
+      card.classList.add("is-tilting");
+      card.style.setProperty("--mouse-x", `${x.toFixed(1)}px`);
+      card.style.setProperty("--mouse-y", `${y.toFixed(1)}px`);
+      card.style.setProperty("--tilt-x", `${rotateX}deg`);
+      card.style.setProperty("--tilt-y", `${rotateY}deg`);
+    });
+  }
+
+  function clearMagnetic(btn) {
+    if (!btn) return;
+    btn.style.setProperty("--mag-x", "0px");
+    btn.style.setProperty("--mag-y", "0px");
+  }
+
+  function handleMagneticMove(btn, clientX, clientY) {
+    if (!btn || isReducedMotion() || btn.disabled || btn.classList.contains("dolly-card")) return;
+    const rect = btn.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dx = ((clientX - (rect.left + rect.width / 2)) / (rect.width / 2)) * 3;
+    const dy = ((clientY - (rect.top + rect.height / 2)) / (rect.height / 2)) * 3;
+    const clampedX = Math.max(-3, Math.min(3, dx)).toFixed(2);
+    const clampedY = Math.max(-3, Math.min(3, dy)).toFixed(2);
+
+    if (activeMagBtn && activeMagBtn !== btn) {
+      clearMagnetic(activeMagBtn);
+    }
+    activeMagBtn = btn;
+
+    if (magRafId) cancelAnimationFrame(magRafId);
+    magRafId = requestAnimationFrame(() => {
+      btn.style.setProperty("--mag-x", `${clampedX}px`);
+      btn.style.setProperty("--mag-y", `${clampedY}px`);
+    });
+  }
+
+  function emitAccentTapRing(btn) {
+    if (!btn || isReducedMotion() || btn.disabled) return;
+    const existing = btn.querySelector(".accent-tap-ring");
+    if (existing) existing.remove();
+
+    const ring = document.createElement("span");
+    ring.className = "accent-tap-ring";
+    ring.setAttribute("aria-hidden", "true");
+    btn.appendChild(ring);
+    ring.addEventListener("animationend", () => ring.remove(), { once: true });
+    setTimeout(() => {
+      if (ring.parentNode) ring.remove();
+    }, 520);
+  }
+
+  function updateSubnavPill(sec = appState.customerSection) {
+    const track = document.getElementById("customer-subnav-track");
+    const pill = document.getElementById("subnav-liquid-pill");
+    const trail = document.getElementById("subnav-liquid-trail");
+    const rim = document.getElementById("subnav-rim-pill");
+
+    if (track && pill) {
+      const activeBtn = track.querySelector(`.cust-nav-btn[data-sec="${sec}"]`);
+      if (activeBtn) {
+        const trackRect = track.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        if (trackRect.width && btnRect.width) {
+          const offsetX = btnRect.left - trackRect.left;
+          const prevX = parseFloat(pill.dataset.lastX || String(offsetX));
+          const moved = Math.abs(prevX - offsetX) > 2;
+          pill.dataset.lastX = String(offsetX);
+
+          pill.style.width = `${btnRect.width}px`;
+          pill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+          pill.style.opacity = "1";
+
+          if (trail) {
+            trail.style.width = `${Math.max(28, btnRect.width * 0.72)}px`;
+            trail.style.transform = `translate3d(${offsetX + btnRect.width * 0.14}px, 0, 0)`;
+            trail.style.opacity = "1";
+          }
+
+          if (rim) {
+            rim.style.width = `${btnRect.width}px`;
+            rim.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+            rim.style.opacity = "1";
+          }
+
+          if (moved && !isReducedMotion()) {
+            pill.classList.remove("is-bulging");
+            void pill.offsetWidth;
+            pill.classList.add("is-bulging");
+          }
+        }
+      }
+    }
+
+    updateMobileNavBulge(sec);
+  }
+
+  function updateMobileNavBulge(sec = appState.customerSection) {
+    const mobileNav = document.getElementById("mobile-bottom-nav");
+    const bulge = document.getElementById("mobile-nav-bulge");
+    if (!mobileNav || !bulge) return;
+
+    const activeBtn = mobileNav.querySelector(`.cust-nav-btn[data-sec="${sec}"]`);
+    if (!activeBtn) return;
+
+    const navRect = mobileNav.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    if (!navRect.width || !btnRect.width) return;
+
+    const offsetX = btnRect.left - navRect.left;
+    const prevX = parseFloat(bulge.dataset.lastX || String(offsetX));
+    const moved = Math.abs(prevX - offsetX) > 2;
+    bulge.dataset.lastX = String(offsetX);
+
+    bulge.style.width = `${btnRect.width}px`;
+    bulge.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+    bulge.style.opacity = "1";
+
+    if (moved && !isReducedMotion()) {
+      bulge.classList.remove("is-bulging");
+      void bulge.offsetWidth;
+      bulge.classList.add("is-bulging");
+    }
+  }
+
+  function animateOdometer(el, newText) {
+    if (!el) return;
+    const prevText = el.dataset.odometerValue || "";
+    el.dataset.odometerValue = newText;
+
+    if (isReducedMotion() || !prevText || prevText === newText) {
+      el.textContent = newText;
+      return;
+    }
+
+    const chars = Array.from(newText);
+    const prevChars = Array.from(prevText);
+    const offset = chars.length - prevChars.length;
+
+    el.innerHTML = chars
+      .map((ch, i) => {
+        const prevCh = prevChars[i - offset];
+        const changed = ch !== prevCh && /\d/.test(ch);
+        const delay = i * 16;
+        if (!changed) return `<span>${ch}</span>`;
+        return `<span class="odometer-slot"><span class="odometer-digit-roll" style="animation-delay:${delay}ms">${ch}</span></span>`;
+      })
+      .join("");
+  }
+
+  function flyIngredientToCart(imgSrc, startRect, onArrive) {
+    if (isReducedMotion() || !startRect || !startRect.width) {
+      if (onArrive) onArrive();
+      return;
+    }
+
+    const candidates = [
+      document.getElementById("header-cart-badge"),
+      document.getElementById("nav-cart-btn"),
+      document.getElementById("mobile-cart-badge"),
+      document.getElementById("mobile-cart-btn")
+    ];
+    let targetRect = null;
+    for (const el of candidates) {
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        targetRect = r;
+        break;
+      }
+    }
+    if (!targetRect) {
+      if (onArrive) onArrive();
+      return;
+    }
+
+    const size = 44;
+    const startX = startRect.left + startRect.width / 2 - size / 2;
+    const startY = startRect.top + startRect.height / 2 - size / 2;
+    const endX = targetRect.left + targetRect.width / 2 - size / 2;
+    const endY = targetRect.top + targetRect.height / 2 - size / 2;
+
+    const clone = document.createElement("img");
+    clone.src = imgSrc;
+    clone.alt = "";
+    clone.className = "flying-ingredient-clone";
+    clone.style.width = `${size}px`;
+    clone.style.height = `${size}px`;
+    clone.style.left = `${startX}px`;
+    clone.style.top = `${startY}px`;
+    document.body.appendChild(clone);
+
+    const cpX = (startX + endX) / 2 + (endX >= startX ? -40 : 40);
+    const cpY = Math.min(startY, endY) - 110;
+    const duration = 560;
+    const startTime = performance.now();
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const inv = 1 - ease;
+
+      const x = inv * inv * startX + 2 * inv * ease * cpX + ease * ease * endX;
+      const y = inv * inv * startY + 2 * inv * ease * cpY + ease * ease * endY;
+      const scale = 1 - ease * 0.62;
+      const opacity = t > 0.85 ? 1 - (t - 0.85) / 0.15 : 1;
+
+      clone.style.transform = `translate3d(${(x - startX).toFixed(1)}px, ${(y - startY).toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
+      clone.style.opacity = opacity.toFixed(2);
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        clone.remove();
+        if (onArrive) onArrive();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function emitStampSparkles(slotEl) {
+    if (!slotEl || isReducedMotion()) return;
+    const vectors = [
+      [-18, -22], [18, -20], [-24, 4], [24, 6], [0, -26], [-12, 18], [14, 18]
+    ];
+    vectors.forEach(([sx, sy]) => {
+      const dot = document.createElement("span");
+      dot.className = "stamp-sparkle-dot";
+      dot.style.left = "50%";
+      dot.style.top = "50%";
+      dot.style.setProperty("--sx", `${sx}px`);
+      dot.style.setProperty("--sy", `${sy}px`);
+      slotEl.appendChild(dot);
+      setTimeout(() => dot.remove(), 580);
+    });
+  }
+
+  function handleQrHoloTilt(card, clientX, clientY) {
+    if (!card || isReducedMotion()) return;
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const nx = Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1));
+    const ny = Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1));
+    const rx = (-ny * 6).toFixed(2);
+    const ry = (nx * 6).toFixed(2);
+
+    activeHoloCard = card;
+    card.classList.add("is-tilting");
+    card.style.setProperty("--holo-x", `${x.toFixed(1)}px`);
+    card.style.setProperty("--holo-y", `${y.toFixed(1)}px`);
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  }
+
+  function clearQrHoloTilt(card) {
+    if (!card) return;
+    card.classList.remove("is-tilting");
+    card.style.transform = "";
+  }
+
+  function init() {
+    // Release card-stagger animation lock once initial entrance completes
+    document.addEventListener("animationend", (e) => {
+      if (e.animationName === "cardStaggerUp" && e.target.classList.contains("card-stagger")) {
+        e.target.classList.remove("card-stagger");
+        e.target.style.opacity = "1";
+      }
+    });
+
+    // Camera Dolly Zoom, Cart Swipe-to-Delete & Tactile Accent Ripple on pointerdown
+    document.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest(".btn-tactile");
+      if (btn && !btn.disabled) {
+        emitAccentTapRing(btn);
+      }
+
+      const swipeContent = e.target.closest(".cart-swipe-content");
+      if (swipeContent && !e.target.closest("button")) {
+        const currentX = parseFloat(swipeContent.dataset.swipeX || "0");
+        swipeState = {
+          el: swipeContent,
+          startX: e.clientX,
+          startY: e.clientY,
+          baseX: currentX,
+          dx: currentX,
+          locked: false
+        };
+      }
+
+      const card = e.target.closest(".dolly-card");
+      if (card) {
+        activateDolly(card);
+      } else if (!e.target.closest("#item-modal")) {
+        resetDolly(false);
+      }
+    }, { passive: true });
+
+    // Smoothly reset non-modal dolly focus & settle cart swipe after pointer release
+    const handlePointerFinish = () => {
+      if (swipeState) {
+        const { el, dx } = swipeState;
+        el.classList.remove("is-dragging");
+        const snapOpen = dx < -46;
+        const targetX = snapOpen ? -92 : 0;
+        el.dataset.swipeX = String(targetX);
+        el.style.transform = targetX === 0 ? "" : `translate3d(${targetX}px, 0, 0)`;
+        swipeState = null;
+      }
+      if (activeHoloCard) {
+        clearQrHoloTilt(activeHoloCard);
+        activeHoloCard = null;
+      }
+      if (activeTiltCard) {
+        clearTilt(activeTiltCard);
+        activeTiltCard = null;
+      }
+      if (activeDollyCard && !dollyLockedByModal && activeDollyCard.dataset.dollyModal !== "true") {
+        if (dollyReleaseTimer) clearTimeout(dollyReleaseTimer);
+        dollyReleaseTimer = setTimeout(() => resetDolly(true), 240);
+      } else if (activeDollyCard && !dollyLockedByModal && activeDollyCard.dataset.dollyModal === "true") {
+        // Safety cleanup if user dragged/scrolled off a menu card without firing click
+        if (dollyReleaseTimer) clearTimeout(dollyReleaseTimer);
+        dollyReleaseTimer = setTimeout(() => {
+          const modalEl = document.getElementById("item-modal");
+          if (modalEl && modalEl.classList.contains("hidden")) {
+            resetDolly(true);
+          }
+        }, 280);
+      }
+    };
+
+    document.addEventListener("pointerup", handlePointerFinish, { passive: true });
+    document.addEventListener("pointercancel", handlePointerFinish, { passive: true });
+
+    // 3D Glass Tilt, QR Holo Tilt, Cart Swipe & Magnetic Button Pull on pointermove
+    document.addEventListener("pointermove", (e) => {
+      if (swipeState) {
+        const deltaX = e.clientX - swipeState.startX;
+        const deltaY = e.clientY - swipeState.startY;
+        if (!swipeState.locked && Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          swipeState.locked = true;
+          swipeState.el.classList.add("is-dragging");
+        }
+        if (swipeState.locked) {
+          const clamped = Math.max(-104, Math.min(0, swipeState.baseX + deltaX));
+          swipeState.dx = clamped;
+          swipeState.el.style.transform = `translate3d(${clamped.toFixed(1)}px, 0, 0)`;
+          return;
+        }
+      }
+
+      const holoCard = e.target.closest(".qr-holo-card");
+      if (holoCard) {
+        handleQrHoloTilt(holoCard, e.clientX, e.clientY);
+      } else if (activeHoloCard) {
+        clearQrHoloTilt(activeHoloCard);
+        activeHoloCard = null;
+      }
+
+      const tiltCard = e.target.closest(".glass-card-hover");
+      if (tiltCard) {
+        handlePointerTilt(tiltCard, e.clientX, e.clientY);
+      } else if (activeTiltCard) {
+        clearTilt(activeTiltCard);
+        activeTiltCard = null;
+      }
+
+      if (e.pointerType === "mouse") {
+        const magBtn = e.target.closest(".btn-tactile");
+        if (magBtn && !magBtn.classList.contains("dolly-card")) {
+          handleMagneticMove(magBtn, e.clientX, e.clientY);
+        } else if (activeMagBtn) {
+          clearMagnetic(activeMagBtn);
+          activeMagBtn = null;
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerout", (e) => {
+      if (activeHoloCard && !activeHoloCard.contains(e.relatedTarget)) {
+        clearQrHoloTilt(activeHoloCard);
+        activeHoloCard = null;
+      }
+      if (activeTiltCard && !activeTiltCard.contains(e.relatedTarget)) {
+        clearTilt(activeTiltCard);
+        activeTiltCard = null;
+      }
+      if (activeMagBtn && !activeMagBtn.contains(e.relatedTarget)) {
+        clearMagnetic(activeMagBtn);
+        activeMagBtn = null;
+      }
+    });
+
+    // Escape key closes item modal & releases dolly focus
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const modalEl = document.getElementById("item-modal");
+        if (modalEl && !modalEl.classList.contains("hidden")) {
+          closeItemModal();
+        }
+      }
+    });
+
+    // Keep sliding sub-nav pill aligned on resize
+    window.addEventListener("resize", () => updateSubnavPill(), { passive: true });
+    updateSubnavPill();
+  }
+
+  return {
+    init,
+    activateDolly,
+    resetDolly,
+    lockDollyForModal,
+    releaseDollyFromModal,
+    updateSubnavPill,
+    updateMobileNavBulge,
+    animateOdometer,
+    flyIngredientToCart,
+    emitStampSparkles
+  };
+})();
+
+// Initial Render & Start Realtime + Scroll Effects + MotionUI
 renderHomeBestsellers();
 renderMenuGrid();
 updateCartBadges();
 updateStampUI();
 refreshLucideIcons();
 initScrollEffects();
+MotionUI.init();
 initSupabaseRealtime();
 fetchMenuStock();
 fetchOrdersAndStats();

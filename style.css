@@ -1,4 +1,39 @@
 /* =========================================================================
+   0. 60-30-10 DESIGN TOKENS & MOTION VARIABLES
+   ========================================================================= */
+:root {
+  /* 60% Primary Base */
+  --base-linho: #F4EFE6;
+  --base-manteiga: #E6D5B8;
+
+  /* 30% Secondary Structure & Typography */
+  --sec-espresso: #3B261D;
+  --sec-toffee: #7C543E;
+
+  /* 10% Unique Pop Accent: Matcha Pistachio */
+  --accent-pop: #84CC16;
+  --accent-pop-bright: #A3E635;
+  --accent-pop-deep: #65A30D;
+  --accent-pop-rgb: 132, 204, 22;
+  --accent-pop-bright-rgb: 163, 230, 53;
+
+  /* Semantic Error / Sold Out / Delete */
+  --semantic-cereja: #963A2F;
+
+  /* Motion Curves */
+  --dolly-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.svg-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* =========================================================================
    1. TYPOGRAPHY & WARM CAFE BASE SURFACE
    ========================================================================= */
 body {
@@ -17,7 +52,7 @@ body {
 }
 
 /* =========================================================================
-   2. FLOATING AMBIENT ORBS (REFRACTS THROUGH FROSTED GLASS CARDS)
+   2. FLOATING AMBIENT ORBS & HERO PARALLAX
    ========================================================================= */
 .ambient-canvas {
   position: fixed;
@@ -77,6 +112,12 @@ body {
   100% { transform: translate(75px, -80px) scale(1.14); }
 }
 
+.hero-bg-parallax {
+  transform: translate3d(0, var(--hero-parallax-y, 0px), 0) scale(1.08);
+  will-change: transform;
+  transition: transform 80ms linear;
+}
+
 /* Artisanal Subtle Paper Grain Overlay */
 .paper-grain {
   position: fixed;
@@ -97,9 +138,10 @@ body {
 }
 
 /* =========================================================================
-   3. ULTRA-TRANSLUCENT FROSTED GLASS CARDS
+   3. ULTRA-TRANSLUCENT FROSTED GLASS CARDS & 3D TILT + SPOTLIGHT
    ========================================================================= */
 .glass-card {
+  position: relative;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.28) 0%,
@@ -113,8 +155,8 @@ body {
   box-shadow:
     0 12px 32px -8px rgba(59, 38, 29, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.28s var(--dolly-ease),
+              box-shadow 0.28s var(--dolly-ease),
               background 0.28s ease,
               border-color 0.28s ease;
 }
@@ -138,25 +180,61 @@ body {
     transparent 100%
   );
   transform: skewX(-20deg);
-  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 0.65s var(--dolly-ease);
   pointer-events: none;
+  z-index: 2;
 }
 
 .glass-shimmer:hover::after {
   left: 140%;
 }
 
+.glass-card-hover {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Pointer-following 10% Accent Spotlight Glare */
+.glass-card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  background: radial-gradient(
+    260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(var(--accent-pop-bright-rgb), 0.24) 0%,
+    rgba(var(--accent-pop-rgb), 0.09) 42%,
+    transparent 74%
+  );
+  transition: opacity 0.26s var(--dolly-ease);
+}
+
+.glass-card-hover.is-tilting::before {
+  opacity: 1;
+}
+
 .glass-card-hover:hover {
-  transform: translateY(-4px);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px);
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.44) 0%,
     rgba(255, 255, 255, 0.20) 100%
   );
-  border-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(var(--accent-pop-rgb), 0.45);
   box-shadow:
     0 20px 40px -10px rgba(59, 38, 29, 0.16),
+    0 0 0 1px rgba(var(--accent-pop-rgb), 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.glass-card-hover.is-tilting {
+  transition: transform 0.08s linear,
+              box-shadow 0.28s var(--dolly-ease),
+              background 0.28s ease,
+              border-color 0.28s ease;
 }
 
 /* Inner Ticket & Pill Translucent Overrides */
@@ -178,17 +256,201 @@ body {
 }
 
 /* =========================================================================
-   4. TACTILE PRESS & NAVIGATION STATES
+   4. CORE INTERACTION: CINEMATIC CAMERA DOLLY ZOOM
+   ========================================================================= */
+.dolly-card {
+  position: relative;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  transition: transform 380ms var(--dolly-ease),
+              opacity 380ms var(--dolly-ease),
+              filter 380ms var(--dolly-ease),
+              box-shadow 380ms var(--dolly-ease),
+              border-color 380ms var(--dolly-ease);
+}
+
+.dolly-grid.has-dolly-focus .dolly-card.card-stagger {
+  animation: none !important;
+  opacity: 1;
+}
+
+.dolly-card.dolly-active {
+  z-index: 20;
+  transform: scale(1.05) translateY(-4px) translateZ(0) !important;
+  opacity: 1 !important;
+  filter: blur(0px) !important;
+  border-color: var(--accent-pop) !important;
+  box-shadow:
+    0 0 0 2px var(--accent-pop),
+    0 24px 48px -12px rgba(59, 38, 29, 0.28),
+    0 0 30px -2px rgba(var(--accent-pop-rgb), 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  transition: transform 380ms var(--dolly-ease),
+              opacity 380ms var(--dolly-ease),
+              filter 380ms var(--dolly-ease),
+              box-shadow 380ms var(--dolly-ease),
+              border-color 380ms var(--dolly-ease) !important;
+}
+
+.dolly-card.dolly-active::before {
+  opacity: 1;
+}
+
+.dolly-card.dolly-recede {
+  transform: scale(0.96) translateZ(0) !important;
+  opacity: 0.68 !important;
+  filter: blur(1.5px) !important;
+  pointer-events: auto;
+  transition: transform 380ms var(--dolly-ease),
+              opacity 380ms var(--dolly-ease),
+              filter 380ms var(--dolly-ease),
+              box-shadow 380ms var(--dolly-ease),
+              border-color 380ms var(--dolly-ease) !important;
+}
+
+/* =========================================================================
+   5. TACTILE MAGNETIC PRESS, ACCENT RIPPLE & LIQUID-BULGE TAB BAR
    ========================================================================= */
 .btn-tactile {
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+  position: relative;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform 0.22s var(--dolly-ease),
               background-color 0.22s ease,
+              border-color 0.22s ease,
               box-shadow 0.22s ease,
+              color 0.2s ease,
               opacity 0.2s ease;
 }
 
 .btn-tactile:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.95);
+}
+
+.accent-tap-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid var(--accent-pop-bright);
+  pointer-events: none;
+  z-index: 30;
+  animation: accentRingBurst 480ms var(--dolly-ease) forwards;
+}
+
+@keyframes accentRingBurst {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 rgba(var(--accent-pop-rgb), 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16, 1.24);
+    box-shadow: 0 0 14px 4px rgba(var(--accent-pop-rgb), 0);
+  }
+}
+
+.cta-accent-pop {
+  box-shadow: 0 8px 22px -6px rgba(59, 38, 29, 0.28),
+              0 0 0 1px rgba(var(--accent-pop-rgb), 0.35);
+}
+
+.cta-accent-pop:hover:not(:disabled) {
+  box-shadow: 0 12px 26px -6px rgba(59, 38, 29, 0.32),
+              0 0 0 1.5px var(--accent-pop),
+              0 0 18px -2px rgba(var(--accent-pop-rgb), 0.4);
+}
+
+/* Gooey SVG Metaball Liquid-Bulge Sub-Nav */
+#customer-subnav-track {
+  position: relative;
+}
+
+.subnav-goo-layer {
+  position: absolute;
+  inset: -6px -10px;
+  padding: 6px 10px;
+  pointer-events: none;
+  z-index: 0;
+  filter: url(#liquid-goo);
+  -webkit-filter: url(#liquid-goo);
+}
+
+.subnav-liquid-pill,
+.subnav-liquid-trail {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  height: calc(100% - 12px);
+  border-radius: 9999px;
+  background-color: var(--sec-espresso);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.subnav-liquid-pill {
+  transition: transform 480ms var(--spring-ease),
+              width 480ms var(--spring-ease),
+              opacity 200ms ease;
+}
+
+.subnav-liquid-trail {
+  transition: transform 560ms var(--dolly-ease),
+              width 420ms var(--dolly-ease),
+              opacity 260ms ease;
+}
+
+.subnav-liquid-pill.is-bulging {
+  animation: liquidPillBulge 480ms var(--spring-ease);
+}
+
+@keyframes liquidPillBulge {
+  0%   { scale: 1 1; }
+  38%  { scale: 1.12 1.22; }
+  72%  { scale: 0.97 0.95; }
+  100% { scale: 1 1; }
+}
+
+/* Crisp Rim Highlight + 2px Pop Indicator (outside SVG filter so edges stay razor-sharp) */
+.subnav-rim-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  box-shadow:
+    0 4px 14px rgba(59, 38, 29, 0.2),
+    0 0 0 1.5px rgba(var(--accent-pop-rgb), 0.5);
+  will-change: transform, width;
+  transition: transform 480ms var(--spring-ease),
+              width 480ms var(--spring-ease),
+              opacity 200ms ease;
+}
+
+.subnav-rim-pill::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent-pop-bright);
+  box-shadow: 0 0 8px rgba(var(--accent-pop-rgb), 0.85);
+}
+
+#customer-subnav-track .cust-nav-btn {
+  position: relative;
+  z-index: 10;
+}
+
+#customer-subnav-track .cust-nav-btn.active-cust-nav {
+  background-color: transparent !important;
+  color: var(--base-linho) !important;
+  box-shadow: none !important;
 }
 
 .active-cust-nav {
@@ -197,10 +459,61 @@ body {
   box-shadow: 0 4px 12px rgba(59, 38, 29, 0.18);
 }
 
+/* Mobile Bottom Nav Upward Radial Liquid Bulge */
+.mobile-nav-bulge {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  height: calc(100% + 10px);
+  border-radius: 9999px 9999px 0 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 85% 95% at 50% 60%,
+    rgba(var(--accent-pop-bright-rgb), 0.34) 0%,
+    rgba(59, 38, 29, 0.12) 55%,
+    transparent 82%
+  );
+  box-shadow: inset 0 2px 0 rgba(var(--accent-pop-rgb), 0.55);
+  will-change: transform, width;
+  transition: transform 480ms var(--spring-ease),
+              width 480ms var(--spring-ease),
+              opacity 200ms ease;
+}
+
+.mobile-nav-bulge.is-bulging {
+  animation: mobileBulgePop 480ms var(--spring-ease);
+}
+
+@keyframes mobileBulgePop {
+  0%   { scale: 1 0.92; }
+  45%  { scale: 1.12 1.18; }
+  100% { scale: 1 1; }
+}
+
+#mobile-bottom-nav .cust-nav-btn.active-cust-nav {
+  background-color: transparent !important;
+  color: var(--sec-espresso) !important;
+  box-shadow: none !important;
+}
+
+#mobile-bottom-nav .cust-nav-btn.active-cust-nav::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  width: 18px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent-pop);
+  box-shadow: 0 0 6px rgba(var(--accent-pop-rgb), 0.75);
+}
+
 .active-qf {
   background-color: #3B261D;
   color: #F4EFE6;
-  border-color: #3B261D;
+  border-color: var(--accent-pop);
+  box-shadow: 0 0 0 1px rgba(var(--accent-pop-rgb), 0.45);
 }
 
 /* Sticky Header Translucent Glass */
@@ -220,13 +533,366 @@ body {
 }
 
 /* =========================================================================
-   5. SCROLL REVEAL, STAGGERED CARDS & MODAL ANIMATIONS
+   6. ORDERING, CART FLY-ARC, ODOMETER & SWIPE-TO-DELETE
    ========================================================================= */
+.flying-ingredient-clone {
+  position: fixed;
+  z-index: 95;
+  border-radius: 9999px;
+  object-fit: cover;
+  pointer-events: none;
+  border: 2px solid var(--accent-pop-bright);
+  box-shadow:
+    0 12px 26px rgba(59, 38, 29, 0.34),
+    0 0 16px rgba(var(--accent-pop-rgb), 0.65);
+  will-change: transform, opacity;
+}
+
+.odometer-slot {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.15;
+}
+
+.odometer-digit-roll {
+  display: inline-block;
+  animation: odometerRollUp 320ms var(--dolly-ease) both;
+}
+
+@keyframes odometerRollUp {
+  0% {
+    opacity: 0;
+    transform: translateY(85%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cart-swipe-row {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  max-height: 180px;
+  transition: max-height 260ms var(--dolly-ease),
+              opacity 220ms ease,
+              margin 260ms var(--dolly-ease);
+}
+
+.cart-swipe-row.is-collapsing {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  pointer-events: none;
+}
+
+.cart-swipe-content {
+  touch-action: pan-y;
+  will-change: transform;
+  transition: transform 280ms var(--dolly-ease);
+}
+
+.cart-swipe-content.is-dragging {
+  transition: none !important;
+}
+
+/* =========================================================================
+   7. LOYALTY SLAM, LIQUID PROGRESS, QR HOLOGRAM, STEPPER & POS MOTION
+   ========================================================================= */
+.liquid-stamp-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-stamp-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: liquidWaveShimmer 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes liquidWaveShimmer {
+  0%   { transform: translateX(-100%); }
+  65%,
+  100% { transform: translateX(140%); }
+}
+
+.stamp-slam-in {
+  animation: stampSlam 480ms var(--spring-ease) both;
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  82% {
+    transform: scale(1.06) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.stamp-sparkle-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent-pop-bright);
+  box-shadow: 0 0 8px rgba(var(--accent-pop-rgb), 0.9);
+  pointer-events: none;
+  z-index: 30;
+  animation: stampSparkle 560ms var(--dolly-ease) forwards;
+}
+
+@keyframes stampSparkle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx, 0px), var(--sy, -18px)) scale(0.2);
+  }
+}
+
+/* 3D Holographic Counter QR Pass */
+.qr-holo-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 240ms var(--dolly-ease),
+              box-shadow 300ms var(--dolly-ease);
+}
+
+.qr-holo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  background: radial-gradient(
+    240px circle at var(--holo-x, 50%) var(--holo-y, 50%),
+    rgba(var(--accent-pop-bright-rgb), 0.25) 0%,
+    rgba(230, 213, 184, 0.14) 40%,
+    transparent 72%
+  );
+  transition: opacity 240ms ease;
+}
+
+.qr-holo-card.is-tilting::before {
+  opacity: 1;
+}
+
+.qr-holo-card.qr-holo-ready {
+  box-shadow:
+    0 20px 44px -10px rgba(59, 38, 29, 0.4),
+    0 0 0 1.5px rgba(var(--accent-pop-rgb), 0.65),
+    0 0 28px rgba(var(--accent-pop-rgb), 0.28);
+}
+
+.qr-holo-card.qr-holo-ready .qr-code-frame::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(var(--accent-pop-bright-rgb), 0.38) 46%,
+    rgba(255, 255, 255, 0.52) 52%,
+    rgba(var(--accent-pop-rgb), 0.28) 58%,
+    transparent 75%
+  );
+  transform: translateX(-120%) rotate(8deg);
+  animation: qrHoloSweep 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes qrHoloSweep {
+  0%   { transform: translateX(-120%) rotate(8deg); }
+  55%,
+  100% { transform: translateX(130%) rotate(8deg); }
+}
+
+/* Order Status Stepper Pulse */
+#order-stepper-fill.is-preparing {
+  background: linear-gradient(90deg, var(--sec-espresso) 0%, var(--sec-toffee) 55%, var(--accent-pop) 100%);
+  animation: stepperPulse 1.6s ease-in-out infinite;
+}
+
+#order-stepper-fill.is-ready {
+  background: linear-gradient(90deg, var(--sec-espresso) 0%, var(--accent-pop) 100%);
+  box-shadow: 0 0 12px rgba(var(--accent-pop-rgb), 0.65);
+}
+
+@keyframes stepperPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-pop-rgb), 0.45);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgba(var(--accent-pop-rgb), 0.72);
+    filter: brightness(1.12);
+  }
+}
+
+/* Kitchen POS Ticket Stage Flow */
+.pos-ticket-enter {
+  animation: posTicketSlideIn 320ms var(--dolly-ease) both;
+}
+
+.pos-ticket-exit {
+  animation: posTicketSlideOut 220ms var(--dolly-ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes posTicketSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes posTicketSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+/* Warm Manteiga-tinted Glass Skeleton Loaders */
+.skeleton-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(230, 213, 184, 0.34) 0%,
+    rgba(244, 239, 230, 0.22) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  position: relative;
+}
+
+.skeleton-shimmer-line {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(230, 213, 184, 0.52);
+}
+
+.skeleton-shimmer-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 239, 230, 0.75) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: skeletonSweep 1.35s ease-in-out infinite;
+}
+
+@keyframes skeletonSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(120%); }
+}
+
+/* =========================================================================
+   8. KINETIC HERO TEXT, CART SPRING BADGE & SCROLL/MODAL ANIMATIONS
+   ========================================================================= */
+.hero-title-mask {
+  overflow: hidden;
+}
+
+@keyframes heroClipReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroClipExit {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(-10px);
+  }
+}
+
+.hero-kinetic-in {
+  animation: heroClipReveal 440ms var(--dolly-ease) forwards;
+}
+
+.hero-kinetic-out {
+  animation: heroClipExit 180ms var(--dolly-ease) forwards;
+}
+
+@keyframes badgeSpringPop {
+  0% {
+    transform: scale(0.75);
+    box-shadow: 0 0 0 0 rgba(var(--accent-pop-rgb), 0.85);
+  }
+  45% {
+    transform: scale(1.38);
+    box-shadow: 0 0 0 8px rgba(var(--accent-pop-rgb), 0.35);
+  }
+  75% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px rgba(var(--accent-pop-rgb), 0);
+  }
+}
+
+.badge-spring-pop {
+  animation: badgeSpringPop 560ms var(--spring-ease);
+}
+
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.6s var(--dolly-ease),
+              transform 0.6s var(--dolly-ease);
 }
 
 .reveal-on-scroll.is-visible {
@@ -247,7 +913,7 @@ body {
 
 .card-stagger {
   opacity: 0;
-  animation: cardStaggerUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardStaggerUp 0.45s var(--dolly-ease) forwards;
 }
 
 @keyframes sectionEnter {
@@ -262,7 +928,7 @@ body {
 }
 
 .section-enter {
-  animation: sectionEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sectionEnter 0.35s var(--dolly-ease) forwards;
 }
 
 @keyframes modalScaleIn {
@@ -277,7 +943,7 @@ body {
 }
 
 .animate-modal-in {
-  animation: modalScaleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: modalScaleIn 0.28s var(--dolly-ease) forwards;
 }
 
 @keyframes fadeIn {
@@ -301,7 +967,7 @@ body {
 }
 
 .animate-toast-in {
-  animation: toastSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: toastSlideUp 0.25s var(--dolly-ease) forwards;
 }
 
 @keyframes cartPulse {
@@ -311,14 +977,77 @@ body {
 }
 
 .cart-pulse {
-  animation: cartPulse 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cartPulse 0.4s var(--dolly-ease);
 }
 
 .img-fade {
   opacity: 0;
-  transition: opacity 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s ease, transform 0.35s var(--dolly-ease);
 }
 
 .img-fade.img-loaded {
   opacity: 1;
+}
+
+/* =========================================================================
+   9. MOBILE GPU OPTIMIZATION & REDUCED MOTION ACCESSIBILITY
+   ========================================================================= */
+@media (max-width: 767px) {
+  .glass-card,
+  #main-sticky-header,
+  #mobile-bottom-nav,
+  .bg-white\/75,
+  .bg-white\/80,
+  .bg-white\/85,
+  .bg-white\/60,
+  .bg-linho\/75,
+  .bg-linho\/80,
+  .bg-linho\/55 {
+    backdrop-filter: blur(12px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-orb,
+  .liquid-stamp-bar::after,
+  .qr-holo-card.qr-holo-ready .qr-code-frame::after,
+  .skeleton-shimmer-line::after,
+  #order-stepper-fill.is-preparing {
+    animation: none !important;
+  }
+
+  .reveal-on-scroll,
+  .card-stagger,
+  .img-fade {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .glass-card-hover:hover,
+  .qr-holo-card {
+    transform: none !important;
+  }
+
+  .hero-bg-parallax {
+    transform: scale(1.08) !important;
+  }
+
+  .dolly-card.dolly-active {
+    transform: none !important;
+  }
+
+  .dolly-card.dolly-recede {
+    transform: none !important;
+    filter: none !important;
+  }
 }
