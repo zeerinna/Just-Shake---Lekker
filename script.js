@@ -17,7 +17,7 @@ const MENU_DATA = [
     price: 12000,
     prepMins: 6,
     bestseller: true,
-    image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/31856262/pexels-photo-31856262/free-photo-of-delicious-chocolate-drizzled-crepe-on-brown-paper.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Ultra-crispy Dutch pancake loaded with melted chocolate and grated cheddar cheese."
   },
   {
@@ -27,7 +27,7 @@ const MENU_DATA = [
     price: 15000,
     prepMins: 7,
     bestseller: true,
-    image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/39037870/pexels-photo-39037870/free-photo-of-banana-crepes-with-chocolate-drizzle-and-coffee.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Warm crispy lekker filled with authentic Nutella chocolate spread and fresh banana slices."
   },
   {
@@ -37,7 +37,7 @@ const MENU_DATA = [
     price: 16000,
     prepMins: 6,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1504113888839-1c8eb50233d3?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/39083062/pexels-photo-39083062.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Crispy Dutch crepe spread with rich crunchy Swiss Ovomaltine chocolate malt."
   },
   {
@@ -47,7 +47,7 @@ const MENU_DATA = [
     price: 17000,
     prepMins: 6,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=85",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Biscoff_spread_%26_biscuits_-_Oui_Cr%C3%AAperie_2024-03-18.jpg/960px-Biscoff_spread_%26_biscuits_-_Oui_Cr%C3%AAperie_2024-03-18.jpg",
     desc: "Golden crispy wafer crepe spread with caramelized Lotus Biscoff and crushed biscuits."
   },
   {
@@ -57,7 +57,7 @@ const MENU_DATA = [
     price: 15000,
     prepMins: 6,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=85",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Matcha_Mille_Crepe_with_Ice_Cream.jpg/960px-Matcha_Mille_Crepe_with_Ice_Cream.jpg",
     desc: "Fragrant green Kyoto matcha glaze sprinkled with roasted sliced almonds."
   },
   {
@@ -67,7 +67,7 @@ const MENU_DATA = [
     price: 15000,
     prepMins: 6,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1566704296228-2bee2f5832ca?auto=format&fit=crop&w=600&q=85",
     desc: "Creamy coffee tiramisu glaze topped with crunchy dark Oreo cookie crumbs."
   },
   {
@@ -77,7 +77,7 @@ const MENU_DATA = [
     price: 16000,
     prepMins: 7,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/31262976/pexels-photo-31262976.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Sweet strawberry compote paired with whipped cream cheese inside a crisp golden shell."
   },
   {
@@ -87,7 +87,7 @@ const MENU_DATA = [
     price: 9000,
     prepMins: 4,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1777891257768-2e51e805c3ae?auto=format&fit=crop&w=600&q=85",
     desc: "Traditional Dutch lekker brushed with salted butter and caramelized palm sugar."
   },
   {
@@ -97,7 +97,7 @@ const MENU_DATA = [
     price: 17000,
     prepMins: 7,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=85",
+    image: "https://upload.wikimedia.org/wikipedia/commons/5/58/Loaded_Gianniotiki_Savory_Crepe_%28Almyri_Krepa_Gianniotiki%29.png",
     desc: "Savory crispy lekker filled with sliced smoked beef, cheddar cheese, and creamy mayo."
   },
   {
@@ -107,7 +107,7 @@ const MENU_DATA = [
     price: 18000,
     prepMins: 7,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/29143160/pexels-photo-29143160/free-photo-of-close-up-of-savory-meat-filled-crepes-on-plate.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Seasoned flaky tuna mixed with sweet corn, black pepper, and melted mozzarella."
   },
 
@@ -119,7 +119,7 @@ const MENU_DATA = [
     price: 20000,
     prepMins: 8,
     bestseller: true,
-    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1791386804685-01b06b13a722?auto=format&fit=crop&w=600&q=85",
     desc: "Steamed warm rice topped with juicy glazed teriyaki chicken, sesame seeds, and mayo."
   },
   {
@@ -129,7 +129,7 @@ const MENU_DATA = [
     price: 22000,
     prepMins: 8,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=85",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Salted_Egg_Chicken_from_BOK_Korean_Fried_Chicken_in_Talamban_%282026-07-19%29.jpg/960px-Salted_Egg_Chicken_from_BOK_Korean_Fried_Chicken_in_Talamban_%282026-07-19%29.jpg",
     desc: "Crispy popcorn chicken coated in creamy savory salted egg sauce over fluffy rice."
   },
   {
@@ -139,7 +139,7 @@ const MENU_DATA = [
     price: 24000,
     prepMins: 9,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1784955725783-76d170a05619?auto=format&fit=crop&w=600&q=85",
     desc: "Golden breaded chicken katsu served with rich Japanese curry sauce and warm rice."
   },
   {
@@ -149,7 +149,7 @@ const MENU_DATA = [
     price: 26000,
     prepMins: 9,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/16569553/pexels-photo-16569553/free-photo-of-meal-in-bowl.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Tender sliced beef stir-fried in bold blackpepper garlic sauce over steamed rice."
   },
   {
@@ -159,7 +159,7 @@ const MENU_DATA = [
     price: 21000,
     prepMins: 8,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1791800935942-72ce26ebc0b2?auto=format&fit=crop&w=600&q=85",
     desc: "Crispy karaage chicken topped with fresh Balinese lemongrass & chili sambal matah."
   },
   {
@@ -169,7 +169,7 @@ const MENU_DATA = [
     price: 23000,
     prepMins: 8,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1761314026108-09a62aa78ae3?auto=format&fit=crop&w=600&q=85",
     desc: "Crunchy battered dory fish fillet drizzled with zesty homemade tartar sauce over rice."
   },
   {
@@ -179,7 +179,7 @@ const MENU_DATA = [
     price: 22000,
     prepMins: 8,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/6368740/pexels-photo-6368740.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Sweet and spicy Korean glazed crispy chicken topped with toasted sesame seeds."
   },
   {
@@ -201,7 +201,7 @@ const MENU_DATA = [
     price: 13000,
     prepMins: 5,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/35215476/pexels-photo-35215476/free-photo-of-crispy-fried-bananas-on-plate-with-dip.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Golden crunchy fried bananas drizzled with sweet condensed milk and palm sugar."
   },
   {
@@ -221,7 +221,7 @@ const MENU_DATA = [
     price: 12000,
     prepMins: 5,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=85",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cireng_di_kafe.jpg/960px-Cireng_di_kafe.jpg",
     desc: "Crispy chewy tapioca fritters served with sweet & spicy palm sugar tamarind dip."
   },
   {
@@ -231,7 +231,7 @@ const MENU_DATA = [
     price: 16000,
     prepMins: 6,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/33254639/pexels-photo-33254639/free-photo-of-close-up-of-crispy-fried-chicken-on-plate.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Bite-sized golden crunchy chicken popcorn drizzled with warm cheddar cheese sauce."
   },
   {
@@ -251,7 +251,7 @@ const MENU_DATA = [
     price: 14000,
     prepMins: 6,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1693835791992-ae0c42f7074d?auto=format&fit=crop&w=600&q=85",
     desc: "Buttery toasted thick brioche filled with rich melted chocolate and grated cheese."
   },
   {
@@ -261,7 +261,7 @@ const MENU_DATA = [
     price: 13000,
     prepMins: 5,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.pexels.com/photos/36010457/pexels-photo-36010457/free-photo-of-appetizing-fried-tofu-with-red-chili-peppers.jpeg?auto=compress&cs=tinysrgb&w=600",
     desc: "Crispy golden tofu cubes wok-tossed with garlic, scallions, and bird's eye chili."
   },
 
@@ -293,7 +293,7 @@ const MENU_DATA = [
     price: 18000,
     prepMins: 4,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1738704772924-42239b1b36cf?auto=format&fit=crop&w=600&q=85",
     desc: "Fresh espresso layered over cold vanilla milk and finished with buttery caramel drizzle."
   },
   {
@@ -303,7 +303,7 @@ const MENU_DATA = [
     price: 17000,
     prepMins: 4,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&fit=crop&w=600&q=85",
     desc: "Earthy Uji green matcha whisked with creamy fresh milk over crystal ice."
   },
   {
@@ -313,7 +313,7 @@ const MENU_DATA = [
     price: 18000,
     prepMins: 5,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1641665271888-575e46923776?auto=format&fit=crop&w=600&q=85",
     desc: "Creamy vanilla ice cream shake blended with crunchy dark Oreo cookies."
   },
   {
@@ -323,7 +323,7 @@ const MENU_DATA = [
     price: 18000,
     prepMins: 5,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1686638745403-d21193f16b2f?auto=format&fit=crop&w=600&q=85",
     desc: "Refreshing sweet pink strawberry fruit shake blended with creamy milk."
   },
   {
@@ -343,7 +343,7 @@ const MENU_DATA = [
     price: 13000,
     prepMins: 3,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1785950179234-7aee375c02f7?auto=format&fit=crop&w=600&q=85",
     desc: "Fragrant jasmine iced tea infused with sweet lychee syrup and whole lychee fruits."
   },
   {
@@ -353,7 +353,7 @@ const MENU_DATA = [
     price: 13000,
     prepMins: 3,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=85",
+    image: "https://images.unsplash.com/photo-1758705206938-a196ac3ae3bb?auto=format&fit=crop&w=600&q=85",
     desc: "Chilled brewed tea balanced with fresh squeezed yellow lemon slices and natural honey."
   },
   {
@@ -363,7 +363,7 @@ const MENU_DATA = [
     price: 17000,
     prepMins: 4,
     bestseller: false,
-    image: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=85",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Ube_Latte_in_plastic_cup.jpg/960px-Ube_Latte_in_plastic_cup.jpg",
     desc: "Sweet nutty purple taro blended creamy and smooth over ice."
   }
 ];
